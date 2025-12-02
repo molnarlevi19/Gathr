@@ -1,0 +1,10 @@
+node_modules/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+.db
+build
+*.log
+npm-debug.log

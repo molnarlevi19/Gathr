@@ -1,0 +1,9 @@
+node_modules/
+dist
+logs
+*.log
+npm-debug.log*
+/src/generated/prisma
+/generated/prisma
+/storage
+/coverage
