@@ -1,0 +1,397 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_CONNECTION_STRING")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum AppLanguage {
+  ENGLISH
+  GERMAN
+  HUNGARIAN
+  SPANISH
+}
+
+enum MemberRole {
+  OWNER
+  MEMBER
+  VOLUNTEER
+}
+
+enum EventCategory {
+  CHARITY
+  SPORTS
+  CULTURAL
+  EDUCATION
+}
+
+enum FundraiserStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+  CLOSED
+}
+
+enum EventStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum TicketStatus {
+  AVAILABLE
+  RESERVED
+  PURCHASED
+  CANCELLED
+  USED
+}
+
+enum ResponseType {
+  INTERESTED
+  GOING
+}
+
+enum DonationStatus {
+  PENDING
+  COMPLETED
+  REFUNDED
+}
+
+model User {
+  id                    Int                  @id @db.UnsignedInt @default(autoincrement())
+  full_name             String               @db.VarChar(50)
+  email                 String               @unique @db.VarChar(50)
+  role                  UserRole
+  created_organizations Organization[]       @relation("OrganizationCreator")
+  fundraisers           Fundraiser[]
+  tickets               Ticket[]
+  donations             Donation[]           @relation("UserDonations")
+  messages_sent         Message[]            @relation("MessageSender")
+  messages_received     Message[]            @relation("MessageReceiver")
+  event_responses       EventUserResponse[]
+  bearer_token          String?              @db.VarChar(50)
+  theme                 String?              @db.VarChar(50)
+  organization_members  OrganizationMember[]
+  premium               Boolean              @default(false)
+  email_verified        DateTime?
+  app_language          AppLanguage          @default(ENGLISH)
+  user_image            UserImage[]
+  created_at            DateTime             @default(now())
+  updated_at            DateTime             @updatedAt
+
+  @@index([bearer_token])
+}
+
+model Message {
+  id           Int       @id @db.UnsignedInt @default(autoincrement())
+  subject      String    @db.VarChar(50)
+  message      String    @db.Text
+  sender_id    Int       @db.UnsignedInt
+  sender       User      @relation("MessageSender", fields: [sender_id], references: [id])
+  recipient_id Int       @db.UnsignedInt
+  receiver     User      @relation("MessageReceiver", fields: [recipient_id], references: [id])
+  is_read      Boolean   @default(false)
+  read_at      DateTime?
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+}
+
+model OrganizationType {
+  id            Int            @id @db.UnsignedInt @default(autoincrement())
+  name          String         @db.Char(50)
+  organizations Organization[]
+  created_at    DateTime       @default(now())
+  updated_at    DateTime       @updatedAt
+}
+
+model Organization {
+  id                   Int                  @id @db.UnsignedInt @default(autoincrement())
+  name                 String               @db.VarChar(50) @unique
+  organization_type_id Int                  @db.UnsignedInt
+  organization_type    OrganizationType     @relation(fields: [organization_type_id], references: [id])
+  contact_name         String               @db.VarChar(50)
+  contact_number       String               @db.VarChar(50)
+  address              String               @db.VarChar(50)
+  story                String               @db.Text
+  website              String               @db.VarChar(50)
+  fundraisers          Fundraiser[]
+  donations            Donation[]           @relation("OrganizationDonations")
+  events               Event[]
+  creator_id           Int                  @db.UnsignedInt
+  created_by           User                 @relation("OrganizationCreator", fields: [creator_id], references: [id])
+  members              OrganizationMember[]
+  organization_image   OrganizationImage[]
+  created_at           DateTime             @default(now())
+  updated_at           DateTime             @updatedAt
+}
+
+model OrganizationMember {
+  id              Int          @id @db.UnsignedInt @default(autoincrement())
+  organization_id Int          @db.UnsignedInt
+  organization    Organization @relation(fields: [organization_id], references: [id])
+  user_id         Int          @db.UnsignedInt
+  user            User         @relation(fields: [user_id], references: [id])
+  role            MemberRole
+  joined_at       DateTime
+  is_active       Boolean      @default(true)
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+
+  @@unique([organization_id, user_id])
+}
+
+model Event {
+  id                    Int                         @id @db.UnsignedInt @default(autoincrement())
+  title                 String                      @db.VarChar(50)
+  description           String                      @db.Text
+  category              EventCategory
+  is_public             Boolean                     @default(false)
+  organization_id       Int                         @db.UnsignedInt
+  organization          Organization                @relation(fields: [organization_id], references: [id])
+  supported_fundraisers FundraiserSupportingEvent[]
+  event_occurences      EventOccurrences[]
+  tags                  EventTag[]
+  event_image           EventImage[]
+  created_at            DateTime                    @default(now())
+  updated_at            DateTime                    @updatedAt
+
+  @@index([category])
+}
+
+model EventUserResponse {
+  id                 Int              @id @db.UnsignedInt @default(autoincrement())
+  user_id            Int              @db.UnsignedInt
+  user               User             @relation(fields: [user_id], references: [id])
+  event_occurence_id Int              @db.UnsignedInt
+  event_occurence    EventOccurrences @relation(fields: [event_occurence_id], references: [id])
+  response_type      ResponseType
+  created_at         DateTime         @default(now())
+  updated_at         DateTime         @updatedAt
+
+  @@unique([user_id, event_occurence_id])
+}
+
+model EventOccurrences {
+  id              Int                 @id @db.UnsignedInt @default(autoincrement())
+  title           String              @db.VarChar(50)
+  description     String              @db.Text
+  price           Int
+  event_id        Int                 @db.UnsignedInt
+  event           Event               @relation(fields: [event_id], references: [id])
+  status          EventStatus
+  location        String              @db.VarChar(50)
+  ticket_quota    Int
+  tickets         Ticket[]
+  currency_code   String              @db.VarChar(3)
+  currency        Currency            @relation(fields: [currency_code], references: [code])
+  purchase_start  DateTime
+  purchase_end    DateTime
+  event_start     DateTime
+  event_end       DateTime
+  created_at      DateTime            @default(now())
+  updated_at      DateTime            @updatedAt
+  event_responses EventUserResponse[]
+
+  @@index([event_start])
+  @@index([status])
+}
+
+model FundraiserSupportingEvent {
+  id            Int         @id @db.UnsignedInt @default(autoincrement())
+  event_id      Int         @db.UnsignedInt
+  event         Event?      @relation(fields: [event_id], references: [id])
+  fundraiser_id Int         @db.UnsignedInt
+  fundraiser    Fundraiser? @relation(fields: [fundraiser_id], references: [id])
+  created_at    DateTime    @default(now())
+  updated_at    DateTime    @updatedAt
+}
+
+model Ticket {
+  id                  Int              @id @db.UnsignedInt @default(autoincrement())
+  price               Int
+  ticket_code         String           @unique
+  event_occurences_id Int              @db.UnsignedInt
+  event_occurence     EventOccurrences @relation(fields: [event_occurences_id], references: [id])
+  purchase_date       DateTime
+  user_id             Int              @db.UnsignedInt
+  user                User             @relation(fields: [user_id], references: [id])
+  status              TicketStatus
+  currency_id         Int              @db.UnsignedInt
+  currency            Currency         @relation(fields: [currency_id], references: [id])
+  created_at          DateTime         @default(now())
+  updated_at          DateTime         @updatedAt
+
+  @@index([user_id, status])
+}
+
+model Currency {
+  id             Int                @id @db.UnsignedInt @default(autoincrement())
+  code           String             @unique @db.VarChar(3)
+  name           String             @db.VarChar(50)
+  symbol         String?            @db.VarChar(10)
+  decimal_places Int                @default(2)
+  event_prices   EventOccurrences[]
+  fundraisers    Fundraiser[]
+  tickets        Ticket[]
+  donations      Donation[]
+  created_at     DateTime           @default(now())
+  updated_at     DateTime           @updatedAt
+}
+
+model Donation {
+  id                    Int            @id @db.UnsignedInt @default(autoincrement())
+  fundraiser_id         Int            @db.UnsignedInt
+  fundraiser            Fundraiser     @relation(fields: [fundraiser_id], references: [id])
+  donor_user_id         Int?           @db.UnsignedInt
+  donor_user            User?          @relation("UserDonations", fields: [donor_user_id], references: [id])
+  donor_organization_id Int?           @db.UnsignedInt
+  donor_organization    Organization?  @relation("OrganizationDonations", fields: [donor_organization_id], references: [id])
+  amount                Int
+  message               String
+  is_anonymous          Boolean
+  payment_method        String         @db.VarChar(50)
+  transaction_id        String         @db.VarChar(50)
+  currency_code         String         @db.VarChar(3)
+  currency              Currency       @relation(fields: [currency_code], references: [code])
+  status                DonationStatus
+  donated_at            DateTime
+  created_at            DateTime       @default(now())
+  updated_at            DateTime       @updatedAt
+
+  @@index([fundraiser_id, donated_at])
+}
+
+model Fundraiser {
+  id                   Int                         @id @db.UnsignedInt @default(autoincrement())
+  title                String                      @db.VarChar(50)
+  story                String                      @db.Text
+  current_total        Int
+  goal_amount          Int
+  start_date           DateTime
+  end_date             DateTime
+  status               FundraiserStatus
+  donations            Donation[]
+  user_id              Int?                        @db.UnsignedInt
+  creator              User?                       @relation(fields: [user_id], references: [id])
+  organization_id      Int                         @db.UnsignedInt
+  organization_creator Organization                @relation(fields: [organization_id], references: [id])
+  currency_code        String                      @db.VarChar(3)
+  currency             Currency                    @relation(fields: [currency_code], references: [code])
+  supporting_events    FundraiserSupportingEvent[]
+  tags                 FundraiserTag[]
+  fundraiser_image     FundraiserImage[]
+  created_at           DateTime                    @default(now())
+  updated_at           DateTime                    @updatedAt
+
+  @@index([status])
+  @@index([start_date])
+  @@index([end_date])
+}
+
+model Image {
+  id                  Int                 @id @db.UnsignedInt @default(autoincrement())
+  path                String              @db.VarChar(255)
+  size                Int
+  filename            String              @db.VarChar(255)
+  extension           String              @db.VarChar(20)
+  is_primary          Boolean             @default(true)
+  display_order       Int
+  user_images         UserImage[]
+  event_images        EventImage[]
+  fundraiser_images   FundraiserImage[]
+  organization_images OrganizationImage[]
+  created_at          DateTime            @default(now())
+  updated_at          DateTime            @updatedAt
+
+  @@index([is_primary])
+}
+
+model UserImage {
+  id         Int      @id @db.UnsignedInt @default(autoincrement())
+  user_id    Int      @db.UnsignedInt
+  user       User     @relation(fields: [user_id], references: [id])
+  image_id   Int      @db.UnsignedInt
+  image      Image    @relation(fields: [image_id], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([user_id, image_id])
+}
+
+model EventImage {
+  id         Int      @id @db.UnsignedInt @default(autoincrement())
+  event_id   Int      @db.UnsignedInt
+  event      Event    @relation(fields: [event_id], references: [id])
+  image_id   Int      @db.UnsignedInt
+  image      Image    @relation(fields: [image_id], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([event_id, image_id])
+}
+
+model FundraiserImage {
+  id            Int        @id @db.UnsignedInt @default(autoincrement())
+  fundraiser_id Int        @db.UnsignedInt
+  fundraiser    Fundraiser @relation(fields: [fundraiser_id], references: [id])
+  image_id      Int        @db.UnsignedInt
+  image         Image      @relation(fields: [image_id], references: [id])
+  created_at    DateTime   @default(now())
+  updated_at    DateTime   @updatedAt
+
+  @@unique([fundraiser_id, image_id])
+}
+
+model OrganizationImage {
+  id              Int          @id @db.UnsignedInt @default(autoincrement())
+  organization_id Int          @db.UnsignedInt
+  organization    Organization @relation(fields: [organization_id], references: [id])
+  image_id        Int          @db.UnsignedInt
+  image           Image        @relation(fields: [image_id], references: [id])
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+
+  @@unique([organization_id, image_id])
+}
+
+model Tag {
+  id          Int             @id @db.UnsignedInt @default(autoincrement())
+  name        String          @unique @db.VarChar(50)
+  fundraisers FundraiserTag[]
+  events      EventTag[]
+
+  @@index([name])
+}
+
+model EventTag {
+  event_id      Int      @db.UnsignedInt
+  event         Event    @relation(fields: [event_id], references: [id])
+  tag_id        Int      @db.UnsignedInt
+  tag           Tag      @relation(fields: [tag_id], references: [id])
+  display_order Int      @default(0)
+  assigned_at   DateTime @default(now())
+
+  @@id([event_id, tag_id])
+}
+
+model FundraiserTag {
+  fundraiser_id Int        @db.UnsignedInt
+  fundraiser    Fundraiser @relation(fields: [fundraiser_id], references: [id])
+  tag_id        Int        @db.UnsignedInt
+  tag           Tag        @relation(fields: [tag_id], references: [id])
+  display_order Int        @default(0)
+  assigned_at   DateTime   @default(now())
+
+  @@id([fundraiser_id, tag_id])
+}
