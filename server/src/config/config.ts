@@ -11,6 +11,6 @@ interface Config {
 const config: Config = {
     serverPort: Number(process.env.SERVER_PORT),
     nodeEnv: process.env.NODE_ENV,
-}
+};
 
 export default config;
