@@ -1,31 +1,36 @@
 {
-  "compilerOptions": {
-    "rootDir": "../",
-    "outDir": "./dist",
-    "module": "NodeNext",
-    "target": "ES2023",
-    "types": [],
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "strict": true,
-    "esModuleInterop": true,
-    "ignoreDeprecations": "6.0",
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": false,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    /*Alias*/
-    "baseUrl": ".",
-    "paths": {
-      "@common/*": ["../common/*"]
+    "compilerOptions": {
+        "rootDir": "../",
+        "outDir": "./dist",
+        "module": "NodeNext",
+        "target": "ES2020",
+        "types": [],
+        "sourceMap": true,
+        "declaration": true,
+        "declarationMap": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "strict": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "ignoreDeprecations": "6.0",
+        "jsx": "react-jsx",
+        "verbatimModuleSyntax": false,
+        "isolatedModules": true,
+        "noUncheckedSideEffectImports": true,
+        "moduleDetection": "force",
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "lib": ["es5", "es6", "dom", "dom.iterable"],
+        /*Alias*/
+        "baseUrl": ".",
+        "paths": {
+            "@common/*": ["../common/*"]
+        }
+    },
+    "include": ["src/**/*.ts", "eslint.config.mjs"],
+    "exclude": ["node_modules"],
+    "ts-node": {
+        "require": ["tsconfig-paths/register"]
     }
-  },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules"]
 }

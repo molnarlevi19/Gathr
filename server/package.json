@@ -1,32 +1,54 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "dev": "nodemon -L --watch . --ext ts --exec 'ts-node -r tsconfig-paths/register src/server.ts'",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "eslint 'src/**/*.ts'"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "@prisma/adapter-mariadb": "^7.0.1",
-    "@prisma/client": "^7.0.1",
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^24.10.1",
-    "dotenv": "^17.2.3",
-    "dotenv-cli": "^11.0.0",
-    "nodemon": "^3.1.11",
-    "prisma": "6.15.0",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.9.3"
-  }
+    "name": "server",
+    "version": "1.0.0",
+    "main": "index.js",
+    "scripts": {
+        "build": "tsc",
+        "start": "node dist/server.js",
+        "dev": "nodemon -L --watch . --ext ts --exec 'ts-node -r tsconfig-paths/register src/server.ts'",
+        "lint": "eslint 'src/**/*.ts'",
+        "lint:fix-all": "eslint . --ext .ts,.js --fix",
+        "lint-fix": "eslint --fix",
+        "format": "prettier --write .",
+        "prepare": "cd .. && npx husky server/.husky"
+    },
+    "lint-staged": {
+        "**/*.{js,ts}": [
+            "npm run lint-fix",
+            "npm run format"
+        ]
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "dependencies": {
+        "@prisma/adapter-mariadb": "^7.0.1",
+        "@prisma/client": "^7.0.1",
+        "express": "^5.2.1"
+    },
+    "devDependencies": {
+        "@eslint/eslintrc": "^3.3.3",
+        "@eslint/js": "^9.39.1",
+        "@types/express": "^5.0.6",
+        "@types/node": "^24.10.1",
+        "@typescript-eslint/eslint-plugin": "^8.48.1",
+        "@typescript-eslint/parser": "^8.48.1",
+        "dotenv": "^17.2.3",
+        "dotenv-cli": "^11.0.0",
+        "eslint": "^9.39.1",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-prettier": "^5.5.4",
+        "globals": "^16.5.0",
+        "husky": "^8.0.0",
+        "lint-staged": "^16.2.7",
+        "nodemon": "^3.1.11",
+        "prettier": "^3.7.4",
+        "pretty-quick": "^4.2.2",
+        "prisma": "6.15.0",
+        "ts-node": "^10.9.2",
+        "tsconfig-paths": "^4.2.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.48.1"
+    }
 }
