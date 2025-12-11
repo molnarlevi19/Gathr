@@ -1,0 +1,9 @@
+export const START_DATABASE_SEED = 'Starting database seed...';
+export const CLEARING_DATABASE = 'Clearing database...';
+export const SEEDING_CURRENCIES = 'Seeding Currencies (USD, EUR, HUF)...';
+export const SEEDING_ORG_TYPES = 'Seeding Organization Types...';
+export const SEEDING_TAGS = 'Seeding Tags...';
+export const CREATING_USERS = 'Creating users...';
+export const CREATING_MESSAGES = 'Creating messages...';
+export const GENERATING_ECOSYSTEM = 'Generating ecosystem for';
+export const SEED_SUCCESS = 'Seed completed successfully!';

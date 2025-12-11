@@ -4,7 +4,7 @@
         "outDir": "./dist",
         "module": "NodeNext",
         "target": "ES2020",
-        "types": [],
+        "types": ["node"],
         "sourceMap": true,
         "declaration": true,
         "declarationMap": true,
@@ -25,10 +25,11 @@
         /*Alias*/
         "baseUrl": ".",
         "paths": {
-            "@common/*": ["../common/*"]
+            "@common/*": ["../common/*"],
+            "@utils/*": ["src/utils/*"]
         }
     },
-    "include": ["src/**/*.ts", "eslint.config.mjs"],
+    "include": ["src/**/*.ts", "eslint.config.mjs", "prisma/**/*.ts"],
     "exclude": ["node_modules"],
     "ts-node": {
         "require": ["tsconfig-paths/register"]

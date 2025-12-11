@@ -1,7 +1,7 @@
 import {Request, Response} from 'express';
-import {INTERNAL_SERVER_ERROR_STATUS} from '@common/statusCodes';
+import {INTERNAL_SERVER_ERROR_STATUS} from '@common/constants/statusCodes';
 import {CustomError} from '../errors/CustomError';
-import {SERVER_ERROR} from '@common/errors';
+import {SERVER_ERROR} from '@common/constants/errors';
 
 export const errorHandler = (error: Error, req: Request, res: Response) => {
     if (error instanceof CustomError) {
