@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -72,6 +71,8 @@ model User {
   id                    Int                  @id @db.UnsignedInt @default(autoincrement())
   full_name             String               @db.VarChar(50)
   email                 String               @unique @db.VarChar(50)
+  password              String
+  username              String?              @db.VarChar(50)
   role                  UserRole
   created_organizations Organization[]       @relation("OrganizationCreator")
   fundraisers           Fundraiser[]
@@ -160,7 +161,7 @@ model Event {
   organization_id       Int                         @db.UnsignedInt
   organization          Organization                @relation(fields: [organization_id], references: [id])
   supported_fundraisers FundraiserSupportingEvent[]
-  event_occurences      EventOccurrences[]
+  event_occurrences     EventOccurrences[]
   tags                  EventTag[]
   event_image           EventImage[]
   created_at            DateTime                    @default(now())
@@ -170,16 +171,16 @@ model Event {
 }
 
 model EventUserResponse {
-  id                 Int              @id @db.UnsignedInt @default(autoincrement())
-  user_id            Int              @db.UnsignedInt
-  user               User             @relation(fields: [user_id], references: [id])
-  event_occurence_id Int              @db.UnsignedInt
-  event_occurence    EventOccurrences @relation(fields: [event_occurence_id], references: [id])
-  response_type      ResponseType
-  created_at         DateTime         @default(now())
-  updated_at         DateTime         @updatedAt
+  id                  Int              @id @db.UnsignedInt @default(autoincrement())
+  user_id             Int              @db.UnsignedInt
+  user                User             @relation(fields: [user_id], references: [id])
+  event_occurrence_id Int              @db.UnsignedInt
+  event_occurrence    EventOccurrences @relation(fields: [event_occurrence_id], references: [id])
+  response_type       ResponseType
+  created_at          DateTime         @default(now())
+  updated_at          DateTime         @updatedAt
 
-  @@unique([user_id, event_occurence_id])
+  @@unique([user_id, event_occurrence_id])
 }
 
 model EventOccurrences {
@@ -218,19 +219,19 @@ model FundraiserSupportingEvent {
 }
 
 model Ticket {
-  id                  Int              @id @db.UnsignedInt @default(autoincrement())
-  price               Int
-  ticket_code         String           @unique
-  event_occurences_id Int              @db.UnsignedInt
-  event_occurence     EventOccurrences @relation(fields: [event_occurences_id], references: [id])
-  purchase_date       DateTime
-  user_id             Int              @db.UnsignedInt
-  user                User             @relation(fields: [user_id], references: [id])
-  status              TicketStatus
-  currency_id         Int              @db.UnsignedInt
-  currency            Currency         @relation(fields: [currency_id], references: [id])
-  created_at          DateTime         @default(now())
-  updated_at          DateTime         @updatedAt
+  id                   Int              @id @db.UnsignedInt @default(autoincrement())
+  price                Int
+  ticket_code          String           @unique
+  event_occurrences_id Int              @db.UnsignedInt
+  event_occurrence     EventOccurrences @relation(fields: [event_occurrences_id], references: [id])
+  purchase_date        DateTime
+  user_id              Int              @db.UnsignedInt
+  user                 User             @relation(fields: [user_id], references: [id])
+  status               TicketStatus
+  currency_id          Int              @db.UnsignedInt
+  currency             Currency         @relation(fields: [currency_id], references: [id])
+  created_at           DateTime         @default(now())
+  updated_at           DateTime         @updatedAt
 
   @@index([user_id, status])
 }
