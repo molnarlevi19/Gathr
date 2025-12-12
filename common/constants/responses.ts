@@ -1,0 +1,10 @@
+export const SUCCESS_API = "SUCCESS";
+export const ERROR_API = "ERROR";
+export const FAIL_GET_USER = "Failed to fetch current user";
+export const FAIL_LOGIN = "Failed to sign in user";
+export const FAIL_LOGOUT = "Failed to logout user";
+export const FAIL_REGISTER = "Failed to register user";
+export const LOGIN_SUCCESS = "Login successful";
+export const LOGOUT_SUCCESS = "Logout successful";
+export const REGISTER_SUCCESS = "Successfully registered";
+export const SUCCESS_GET_USER = "Current user successfully fetched";
