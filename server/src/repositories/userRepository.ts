@@ -1,0 +1,68 @@
+import {Prisma, User} from '@prisma/client';
+import prisma from '../utils/prisma';
+import {createGenericRepository} from './genericRepository';
+import {SafeUser} from '../types/SafeUser';
+
+const userModel = prisma.user;
+
+const genericUserRepository = createGenericRepository<
+    Omit<User, 'password' | 'bearer_token'>,
+    Prisma.UserCreateInput,
+    Prisma.UserUpdateInput
+>(userModel);
+
+const userRepository = {
+    ...genericUserRepository,
+
+    findByEmail: (email: string): Promise<SafeUser | null> => {
+        return prisma.user.findUnique({
+            where: {email},
+        });
+    },
+
+    findByEmailWithAllProperties: (email: string): Promise<User | null> => {
+        return prisma.user.findFirst({
+            where: {email: email},
+            select: {
+                id: true,
+                last_name: true,
+                first_name: true,
+                email: true,
+                password: true,
+                role: true,
+                bearer_token: true,
+                theme: true,
+                premium: true,
+                email_verified: true,
+                app_language: true,
+                created_at: true,
+                updated_at: true,
+            },
+        });
+    },
+
+    findByToken: (token: string) => {
+        return prisma.user.findFirst({
+            where: {bearer_token: token},
+        });
+    },
+
+    saveBearerToken: (user: User, token: string) => {
+        return prisma.user.update({
+            where: {id: user.id},
+            data: {bearer_token: token},
+        });
+    },
+
+    logout: (userId: number) => {
+        return prisma.user.update({
+            where: {id: userId},
+            data: {bearer_token: null},
+        });
+    },
+};
+
+export default userRepository;
+
+type UserRepository = typeof userRepository;
+export type {UserRepository};
