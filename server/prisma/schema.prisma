@@ -69,10 +69,10 @@ enum DonationStatus {
 
 model User {
   id                    Int                  @id @db.UnsignedInt @default(autoincrement())
-  full_name             String               @db.VarChar(50)
+  first_name            String?              @db.VarChar(20)
+  last_name             String?              @db.VarChar(20)
   email                 String               @unique @db.VarChar(50)
   password              String
-  username              String?              @db.VarChar(50)
   role                  UserRole
   created_organizations Organization[]       @relation("OrganizationCreator")
   fundraisers           Fundraiser[]
@@ -81,7 +81,7 @@ model User {
   messages_sent         Message[]            @relation("MessageSender")
   messages_received     Message[]            @relation("MessageReceiver")
   event_responses       EventUserResponse[]
-  bearer_token          String?              @db.VarChar(50)
+  bearer_token          String?              @db.VarChar(255)
   theme                 String?              @db.VarChar(50)
   organization_members  OrganizationMember[]
   premium               Boolean              @default(false)

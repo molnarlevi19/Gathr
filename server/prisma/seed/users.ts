@@ -8,7 +8,8 @@ export async function userSeed(tx: TransactionClient) {
 
     const admin = await tx.user.create({
         data: {
-            full_name: 'Admin User',
+            first_name: 'User',
+            last_name: 'Admin',
             email: 'admin@admin.com',
             password: defaultPassword,
             role: UserRole.ADMIN,
@@ -17,7 +18,8 @@ export async function userSeed(tx: TransactionClient) {
 
     const user = await tx.user.create({
         data: {
-            full_name: 'Regular User',
+            first_name: 'User',
+            last_name: 'Regular',
             email: 'user@user.com',
             password: defaultPassword,
             role: UserRole.USER,
@@ -26,7 +28,8 @@ export async function userSeed(tx: TransactionClient) {
 
     const demo = await tx.user.create({
         data: {
-            full_name: 'Demo User',
+            first_name: 'User',
+            last_name: 'Demo',
             email: 'demo@demo.com',
             password: defaultPassword,
             role: UserRole.USER,

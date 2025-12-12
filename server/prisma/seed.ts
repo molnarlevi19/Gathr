@@ -46,13 +46,17 @@ async function main() {
         const regularUser = users[1]!;
         const demoUser = users[2]!;
 
-        console.log(`${GENERATING_ECOSYSTEM} ${adminUser.full_name}...`);
+        console.log(
+            `${GENERATING_ECOSYSTEM} ${adminUser.last_name + ' ' + adminUser.first_name}...`
+        );
         await seedUserContent(tx, adminUser.id, orgTypeIds, tagIds, currencies);
 
-        console.log(`${GENERATING_ECOSYSTEM} ${regularUser.full_name}...`);
+        console.log(
+            `${GENERATING_ECOSYSTEM} ${regularUser.last_name + ' ' + regularUser.first_name}...`
+        );
         await seedUserContent(tx, regularUser.id, orgTypeIds, tagIds, currencies);
 
-        console.log(`${GENERATING_ECOSYSTEM} ${demoUser.full_name}...`);
+        console.log(`${GENERATING_ECOSYSTEM} ${demoUser.last_name + ' ' + demoUser.first_name}...`);
         for (let i = 0; i < 5; i++) {
             await seedUserContent(tx, demoUser.id, orgTypeIds, tagIds, currencies);
         }
