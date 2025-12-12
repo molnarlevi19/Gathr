@@ -5,6 +5,7 @@
         "module": "NodeNext",
         "target": "ES2020",
         "types": ["node"],
+        "typeRoots": ["./src/types", "./node_modules/@types"],
         "sourceMap": true,
         "declaration": true,
         "declarationMap": true,

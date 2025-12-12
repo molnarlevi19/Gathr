@@ -30,8 +30,12 @@
         "@prisma/client": "^6.16.2",
         "@types/bcrypt": "^6.0.0",
         "bcrypt": "^6.0.0",
+        "passport": "^0.7.0",
+        "passport-http-bearer": "^1.0.1",
+        "passport-local": "^1.0.0",
         "express": "^5.2.1",
-        "mariadb": "^3.4.5"
+        "mariadb": "^3.4.5",
+        "zod": "^4.1.12"
     },
     "devDependencies": {
         "@eslint/eslintrc": "^3.3.3",
@@ -45,6 +49,9 @@
         "eslint": "^9.39.1",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-prettier": "^5.5.4",
+        "@types/passport": "^1.0.17",
+        "@types/passport-http-bearer": "^1.0.42",
+        "@types/passport-local": "^1.0.38",
         "globals": "^16.5.0",
         "husky": "^8.0.0",
         "lint-staged": "^16.2.7",
