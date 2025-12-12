@@ -8,6 +8,7 @@ import {
     REGISTER_SUCCESS,
     SUCCESS_GET_USER,
 } from '@common/constants/responses';
+import logger from '../logger/logger';
 import apiResponse from '../utils/apiResponse';
 import authService from '../services/authService';
 import {CREATED_HTTP, INTERNAL_SERVER_ERROR_STATUS, OK_HTTP} from '@common/constants/statusCodes';
@@ -24,12 +25,15 @@ const authControllers = {
             const newUser: ServiceResult<SafeUser | false> = await authService.register(userData);
 
             if (!newUser.success) {
+                logger.warn(`Register failed for ${req.body.email}: ${newUser.error}`);
                 apiResponse.error(res, newUser.error, newUser.code);
                 return;
             }
 
+            logger.info(`User registered successfully: ${newUser.data}`);
             apiResponse.success(res, REGISTER_SUCCESS, CREATED_HTTP, {newUser});
         } catch (error: unknown) {
+            logger.error('Register system error', {error});
             apiResponse.error(res, FAIL_REGISTER, INTERNAL_SERVER_ERROR_STATUS, error);
         }
     },
@@ -41,11 +45,15 @@ const authControllers = {
             const bearer_token: string | false = await authService.login(email, password);
 
             if (!bearer_token) {
+                logger.warn(`Login failed for ${email}`);
                 apiResponse.error(res, FAIL_LOGIN, INTERNAL_SERVER_ERROR_STATUS);
+                return;
             }
 
+            logger.info(`User logged in successfully: Email ${email}`);
             apiResponse.success(res, LOGIN_SUCCESS, OK_HTTP, {bearer_token});
         } catch (error: unknown) {
+            logger.error('Login system error', {error});
             apiResponse.error(res, FAIL_LOGIN, INTERNAL_SERVER_ERROR_STATUS, error);
         }
     },
@@ -55,8 +63,10 @@ const authControllers = {
             const user = req.user;
             await authService.logout(user!.id);
 
+            logger.info(`Logout successfully: ID ${user!.id}`);
             apiResponse.success(res, LOGOUT_SUCCESS, OK_HTTP);
         } catch (error: unknown) {
+            logger.error('Logout system error', {error});
             apiResponse.error(res, FAIL_LOGOUT, INTERNAL_SERVER_ERROR_STATUS, error);
         }
     },
@@ -65,8 +75,10 @@ const authControllers = {
         try {
             const userData = req.user;
 
+            logger.info(`Get current user successfully: ID ${userData!.id}`);
             apiResponse.success(res, SUCCESS_GET_USER, OK_HTTP, userData);
         } catch (error: unknown) {
+            logger.error('Get current user system error', {error});
             apiResponse.error(res, FAIL_GET_USER, INTERNAL_SERVER_ERROR_STATUS, error);
         }
     },
