@@ -1,25 +1,28 @@
 import userRepository from '../repositories/userRepository';
 import {CONFLICT, INTERNAL_SERVER_ERROR_STATUS} from '@common/constants/statusCodes';
-import {USER_CANT_REGISTER, USER_EXISTS} from '@common/constants/errors';
 import {UserRole, User} from '@prisma/client';
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';
 import {SafeUser} from '../types/SafeUser';
 import {ServiceResult} from '../types/ServiceResult';
 import {RegisterInput} from '../types/RegisterInput';
+import i18n from '../../i18n';
 
 const PASSWORD_SALT_ROUNDS = 10;
 const TOKEN_ENCODING: BufferEncoding = 'hex';
 const TOKEN_LENGTH_BYTES = 64;
 
 const authService = {
-    register: async (data: RegisterInput): Promise<ServiceResult<SafeUser | false>> => {
+    register: async (
+        data: RegisterInput,
+        language: string
+    ): Promise<ServiceResult<SafeUser | false>> => {
         const existingUser: SafeUser | null = await userRepository.findByEmail(data.email);
 
         if (existingUser) {
             return {
                 success: false,
-                error: USER_EXISTS,
+                error: i18n.t('auth.user_exists', {lng: language}),
                 code: CONFLICT,
             };
         }
@@ -37,7 +40,7 @@ const authService = {
         if (!newUser) {
             return {
                 success: false,
-                error: USER_CANT_REGISTER,
+                error: i18n.t('auth.user_cant_register', {lng: language}),
                 code: INTERNAL_SERVER_ERROR_STATUS,
             };
         }

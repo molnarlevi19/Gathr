@@ -35,7 +35,7 @@ export default defineConfig([
     {
         files: ['**/*.ts'],
         rules: {
-            'no-console': 'error',
+            'no-console': ['error', {allow: ['error']}],
             'prefer-const': 'error',
             'no-var': 'error',
             eqeqeq: ['error', 'always'],

@@ -1,13 +1,3 @@
-import {
-    FAIL_GET_USER,
-    FAIL_LOGIN,
-    FAIL_LOGOUT,
-    FAIL_REGISTER,
-    LOGIN_SUCCESS,
-    LOGOUT_SUCCESS,
-    REGISTER_SUCCESS,
-    SUCCESS_GET_USER,
-} from '@common/constants/responses';
 import logger from '../logger/logger';
 import apiResponse from '../utils/apiResponse';
 import authService from '../services/authService';
@@ -22,7 +12,10 @@ const authControllers = {
         try {
             const userData: RegisterInput = req.body;
 
-            const newUser: ServiceResult<SafeUser | false> = await authService.register(userData);
+            const newUser: ServiceResult<SafeUser | false> = await authService.register(
+                userData,
+                req.language
+            );
 
             if (!newUser.success) {
                 logger.warn(`Register failed for ${req.body.email}: ${newUser.error}`);
@@ -31,10 +24,15 @@ const authControllers = {
             }
 
             logger.info(`User registered successfully: ${newUser.data}`);
-            apiResponse.success(res, REGISTER_SUCCESS, CREATED_HTTP, {newUser});
+            apiResponse.success(res, req.t('auth.register_success'), CREATED_HTTP, {newUser});
         } catch (error: unknown) {
             logger.error('Register system error', {error});
-            apiResponse.error(res, FAIL_REGISTER, INTERNAL_SERVER_ERROR_STATUS, error);
+            apiResponse.error(
+                res,
+                req.t('auth.register_fail'),
+                INTERNAL_SERVER_ERROR_STATUS,
+                error
+            );
         }
     },
 
@@ -46,15 +44,15 @@ const authControllers = {
 
             if (!bearer_token) {
                 logger.warn(`Login failed for ${email}`);
-                apiResponse.error(res, FAIL_LOGIN, INTERNAL_SERVER_ERROR_STATUS);
+                apiResponse.error(res, req.t('auth.login_fail'), INTERNAL_SERVER_ERROR_STATUS);
                 return;
             }
 
             logger.info(`User logged in successfully: Email ${email}`);
-            apiResponse.success(res, LOGIN_SUCCESS, OK_HTTP, {bearer_token});
+            apiResponse.success(res, req.t('auth.login_success'), OK_HTTP, {bearer_token});
         } catch (error: unknown) {
             logger.error('Login system error', {error});
-            apiResponse.error(res, FAIL_LOGIN, INTERNAL_SERVER_ERROR_STATUS, error);
+            apiResponse.error(res, req.t('auth.login_error'), INTERNAL_SERVER_ERROR_STATUS, error);
         }
     },
 
@@ -64,10 +62,10 @@ const authControllers = {
             await authService.logout(user!.id);
 
             logger.info(`Logout successfully: ID ${user!.id}`);
-            apiResponse.success(res, LOGOUT_SUCCESS, OK_HTTP);
+            apiResponse.success(res, req.t('auth.logout_success'), OK_HTTP);
         } catch (error: unknown) {
             logger.error('Logout system error', {error});
-            apiResponse.error(res, FAIL_LOGOUT, INTERNAL_SERVER_ERROR_STATUS, error);
+            apiResponse.error(res, req.t('auth.logout_fail'), INTERNAL_SERVER_ERROR_STATUS, error);
         }
     },
 
@@ -76,10 +74,15 @@ const authControllers = {
             const userData = req.user;
 
             logger.info(`Get current user successfully: ID ${userData!.id}`);
-            apiResponse.success(res, SUCCESS_GET_USER, OK_HTTP, userData);
+            apiResponse.success(res, req.t('auth.get_user_success'), OK_HTTP, userData);
         } catch (error: unknown) {
             logger.error('Get current user system error', {error});
-            apiResponse.error(res, FAIL_GET_USER, INTERNAL_SERVER_ERROR_STATUS, error);
+            apiResponse.error(
+                res,
+                req.t('auth.get_user_fail'),
+                INTERNAL_SERVER_ERROR_STATUS,
+                error
+            );
         }
     },
 };
