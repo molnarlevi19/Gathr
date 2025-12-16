@@ -1,0 +1,18 @@
+{
+  "general": {
+    "app_description": "Gathr es tu plataforma todo en uno para organizar eventos fluidos y lanzar recaudaciones de fondos impactantes"
+  },
+  "auth": {
+    "user_exists": "Ya existe un usuario con este correo electrónico",
+    "user_cant_register": "No se pudo registrar al usuario",
+    "register_success": "Registro exitoso",
+    "register_fail": "Error al registrar al usuario",
+    "login_success": "Inicio de sesión exitoso",
+    "login_fail": "Error al iniciar sesión",
+    "login_error": "Error al iniciar sesión",
+    "logout_success": "Cierre de sesión exitoso",
+    "logout_fail": "Error al cerrar sesión",
+    "get_user_success": "Usuario actual obtenido con éxito",
+    "get_user_fail": "Error al obtener el usuario actual"
+  }
+}

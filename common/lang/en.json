@@ -1,0 +1,18 @@
+{
+  "general": {
+    "app_description": "Gathr is your all-in-one platform to host seamless events and launch impactful fundraisers"
+  },
+  "auth": {
+    "user_exists": "User with this email already exists",
+    "user_cant_register": "User couldn't be registered",
+    "register_success": "Successfully registered",
+    "register_fail": "Failed to register user",
+    "login_success": "Login successful",
+    "login_fail": "Failed to sign in user",
+    "login_error": "Failed to sign in user",
+    "logout_success": "Logout successful",
+    "logout_fail": "Failed to logout user",
+    "get_user_success": "Current user successfully fetched",
+    "get_user_fail": "Failed to fetch current user"
+  }
+}

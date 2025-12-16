@@ -1,0 +1,18 @@
+{
+  "general": {
+    "app_description": "Mit Gathr planst du mühelos Events und startest erfolgreiche Fundraising-Kampagnen – alles in einer App"
+  },
+  "auth": {
+    "user_exists": "Ein Benutzer mit dieser E-Mail-Adresse existiert bereits",
+    "user_cant_register": "Benutzer konnte nicht registriert werden",
+    "register_success": "Erfolgreich registriert",
+    "register_fail": "Registrierung des Benutzers fehlgeschlagen",
+    "login_success": "Anmeldung erfolgreich",
+    "login_fail": "Anmeldung fehlgeschlagen",
+    "login_error": "Fehler bei der Anmeldung",
+    "logout_success": "Abmeldung erfolgreich",
+    "logout_fail": "Abmeldung fehlgeschlagen",
+    "get_user_success": "Aktueller Benutzer erfolgreich geladen",
+    "get_user_fail": "Aktueller Benutzer konnte nicht geladen werden"
+  }
+}
