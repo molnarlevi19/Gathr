@@ -1,6 +1,7 @@
 import {errorHandler} from './middlewares/errorHandler';
 import express, {Express} from 'express';
 import middleware from 'i18next-http-middleware';
+import cors from 'cors';
 import i18next from '../i18n';
 import passport from 'passport';
 import authRoutes from './routes/authRoutes';
@@ -8,7 +9,13 @@ import {BASE_USER_API} from '@common/constants/routeNames';
 
 const app: Express = express();
 
+const corsOptions = {
+    origin: 'http://localhost:5173',
+    credentials: true,
+};
+
 app.use(express.json());
+app.use(cors(corsOptions));
 app.use(middleware.handle(i18next));
 app.use(passport.initialize());
 
