@@ -10,34 +10,32 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RegisterRouteImport } from './routes/register'
-import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as GuestRouteImport } from './routes/_guest'
+import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProfileIndexRouteImport } from './routes/profile/index'
+import { Route as OrganizationIndexRouteImport } from './routes/organization/index'
 import { Route as FundraiserIndexRouteImport } from './routes/fundraiser/index'
 import { Route as EventIndexRouteImport } from './routes/event/index'
-import { Route as ProfileTicketsRouteImport } from './routes/profile/tickets'
-import { Route as ProfileMessagesRouteImport } from './routes/profile/messages'
-import { Route as ProfileMarkedRouteImport } from './routes/profile/marked'
-import { Route as ProfileFundraisersRouteImport } from './routes/profile/fundraisers'
-import { Route as ProfileDonatedRouteImport } from './routes/profile/donated'
-import { Route as OrganizationCreateRouteImport } from './routes/organization/create'
 import { Route as OrganizationOrganizationIdRouteImport } from './routes/organization/$organizationId'
-import { Route as FundraiserCreateRouteImport } from './routes/fundraiser/create'
 import { Route as FundraiserFundraiserIdRouteImport } from './routes/fundraiser/$fundraiserId'
-import { Route as EventCreateRouteImport } from './routes/event/create'
 import { Route as EventEventIdRouteImport } from './routes/event/$eventId'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedProfileIndexRouteImport } from './routes/_authenticated/profile/index'
+import { Route as AuthenticatedProfileTicketsRouteImport } from './routes/_authenticated/profile/tickets'
+import { Route as AuthenticatedProfileMessagesRouteImport } from './routes/_authenticated/profile/messages'
+import { Route as AuthenticatedProfileMarkedRouteImport } from './routes/_authenticated/profile/marked'
+import { Route as AuthenticatedProfileFundraisersRouteImport } from './routes/_authenticated/profile/fundraisers'
+import { Route as AuthenticatedProfileDonatedRouteImport } from './routes/_authenticated/profile/donated'
+import { Route as AuthenticatedOrganizationCreateRouteImport } from './routes/_authenticated/organization.create'
+import { Route as AuthenticatedFundraiserCreateRouteImport } from './routes/_authenticated/fundraiser.create'
+import { Route as AuthenticatedEventCreateRouteImport } from './routes/_authenticated/event.create'
 
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProfileRoute = ProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembershipRoute = MembershipRouteImport.update({
@@ -55,15 +53,23 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuestRoute = GuestRouteImport.update({
+  id: '/_guest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoute = AuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileIndexRoute = ProfileIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProfileRoute,
+const OrganizationIndexRoute = OrganizationIndexRouteImport.update({
+  id: '/organization/',
+  path: '/organization/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const FundraiserIndexRoute = FundraiserIndexRouteImport.update({
   id: '/fundraiser/',
@@ -75,55 +81,15 @@ const EventIndexRoute = EventIndexRouteImport.update({
   path: '/event/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProfileTicketsRoute = ProfileTicketsRouteImport.update({
-  id: '/tickets',
-  path: '/tickets',
-  getParentRoute: () => ProfileRoute,
-} as any)
-const ProfileMessagesRoute = ProfileMessagesRouteImport.update({
-  id: '/messages',
-  path: '/messages',
-  getParentRoute: () => ProfileRoute,
-} as any)
-const ProfileMarkedRoute = ProfileMarkedRouteImport.update({
-  id: '/marked',
-  path: '/marked',
-  getParentRoute: () => ProfileRoute,
-} as any)
-const ProfileFundraisersRoute = ProfileFundraisersRouteImport.update({
-  id: '/fundraisers',
-  path: '/fundraisers',
-  getParentRoute: () => ProfileRoute,
-} as any)
-const ProfileDonatedRoute = ProfileDonatedRouteImport.update({
-  id: '/donated',
-  path: '/donated',
-  getParentRoute: () => ProfileRoute,
-} as any)
-const OrganizationCreateRoute = OrganizationCreateRouteImport.update({
-  id: '/organization/create',
-  path: '/organization/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const OrganizationOrganizationIdRoute =
   OrganizationOrganizationIdRouteImport.update({
     id: '/organization/$organizationId',
     path: '/organization/$organizationId',
     getParentRoute: () => rootRouteImport,
   } as any)
-const FundraiserCreateRoute = FundraiserCreateRouteImport.update({
-  id: '/fundraiser/create',
-  path: '/fundraiser/create',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const FundraiserFundraiserIdRoute = FundraiserFundraiserIdRouteImport.update({
   id: '/fundraiser/$fundraiserId',
   path: '/fundraiser/$fundraiserId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EventCreateRoute = EventCreateRouteImport.update({
-  id: '/event/create',
-  path: '/event/create',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventEventIdRoute = EventEventIdRouteImport.update({
@@ -131,28 +97,88 @@ const EventEventIdRoute = EventEventIdRouteImport.update({
   path: '/event/$eventId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProfileIndexRoute =
+  AuthenticatedProfileIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
+const AuthenticatedProfileTicketsRoute =
+  AuthenticatedProfileTicketsRouteImport.update({
+    id: '/tickets',
+    path: '/tickets',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
+const AuthenticatedProfileMessagesRoute =
+  AuthenticatedProfileMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
+const AuthenticatedProfileMarkedRoute =
+  AuthenticatedProfileMarkedRouteImport.update({
+    id: '/marked',
+    path: '/marked',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
+const AuthenticatedProfileFundraisersRoute =
+  AuthenticatedProfileFundraisersRouteImport.update({
+    id: '/fundraisers',
+    path: '/fundraisers',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
+const AuthenticatedProfileDonatedRoute =
+  AuthenticatedProfileDonatedRouteImport.update({
+    id: '/donated',
+    path: '/donated',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
+const AuthenticatedOrganizationCreateRoute =
+  AuthenticatedOrganizationCreateRouteImport.update({
+    id: '/organization/create',
+    path: '/organization/create',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedFundraiserCreateRoute =
+  AuthenticatedFundraiserCreateRouteImport.update({
+    id: '/fundraiser/create',
+    path: '/fundraiser/create',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedEventCreateRoute =
+  AuthenticatedEventCreateRouteImport.update({
+    id: '/event/create',
+    path: '/event/create',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/membership': typeof MembershipRoute
-  '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
+  '/profile': typeof AuthenticatedProfileRouteWithChildren
   '/event/$eventId': typeof EventEventIdRoute
-  '/event/create': typeof EventCreateRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
-  '/fundraiser/create': typeof FundraiserCreateRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
-  '/organization/create': typeof OrganizationCreateRoute
-  '/profile/donated': typeof ProfileDonatedRoute
-  '/profile/fundraisers': typeof ProfileFundraisersRoute
-  '/profile/marked': typeof ProfileMarkedRoute
-  '/profile/messages': typeof ProfileMessagesRoute
-  '/profile/tickets': typeof ProfileTicketsRoute
   '/event': typeof EventIndexRoute
   '/fundraiser': typeof FundraiserIndexRoute
-  '/profile/': typeof ProfileIndexRoute
+  '/organization': typeof OrganizationIndexRoute
+  '/event/create': typeof AuthenticatedEventCreateRoute
+  '/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
+  '/organization/create': typeof AuthenticatedOrganizationCreateRoute
+  '/profile/donated': typeof AuthenticatedProfileDonatedRoute
+  '/profile/fundraisers': typeof AuthenticatedProfileFundraisersRoute
+  '/profile/marked': typeof AuthenticatedProfileMarkedRoute
+  '/profile/messages': typeof AuthenticatedProfileMessagesRoute
+  '/profile/tickets': typeof AuthenticatedProfileTicketsRoute
+  '/profile/': typeof AuthenticatedProfileIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -161,42 +187,46 @@ export interface FileRoutesByTo {
   '/membership': typeof MembershipRoute
   '/register': typeof RegisterRoute
   '/event/$eventId': typeof EventEventIdRoute
-  '/event/create': typeof EventCreateRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
-  '/fundraiser/create': typeof FundraiserCreateRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
-  '/organization/create': typeof OrganizationCreateRoute
-  '/profile/donated': typeof ProfileDonatedRoute
-  '/profile/fundraisers': typeof ProfileFundraisersRoute
-  '/profile/marked': typeof ProfileMarkedRoute
-  '/profile/messages': typeof ProfileMessagesRoute
-  '/profile/tickets': typeof ProfileTicketsRoute
   '/event': typeof EventIndexRoute
   '/fundraiser': typeof FundraiserIndexRoute
-  '/profile': typeof ProfileIndexRoute
+  '/organization': typeof OrganizationIndexRoute
+  '/event/create': typeof AuthenticatedEventCreateRoute
+  '/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
+  '/organization/create': typeof AuthenticatedOrganizationCreateRoute
+  '/profile/donated': typeof AuthenticatedProfileDonatedRoute
+  '/profile/fundraisers': typeof AuthenticatedProfileFundraisersRoute
+  '/profile/marked': typeof AuthenticatedProfileMarkedRoute
+  '/profile/messages': typeof AuthenticatedProfileMessagesRoute
+  '/profile/tickets': typeof AuthenticatedProfileTicketsRoute
+  '/profile': typeof AuthenticatedProfileIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteWithChildren
+  '/_guest': typeof GuestRoute
   '/about': typeof AboutRoute
   '/login': typeof LoginRoute
   '/membership': typeof MembershipRoute
-  '/profile': typeof ProfileRouteWithChildren
   '/register': typeof RegisterRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRouteWithChildren
   '/event/$eventId': typeof EventEventIdRoute
-  '/event/create': typeof EventCreateRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
-  '/fundraiser/create': typeof FundraiserCreateRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
-  '/organization/create': typeof OrganizationCreateRoute
-  '/profile/donated': typeof ProfileDonatedRoute
-  '/profile/fundraisers': typeof ProfileFundraisersRoute
-  '/profile/marked': typeof ProfileMarkedRoute
-  '/profile/messages': typeof ProfileMessagesRoute
-  '/profile/tickets': typeof ProfileTicketsRoute
   '/event/': typeof EventIndexRoute
   '/fundraiser/': typeof FundraiserIndexRoute
-  '/profile/': typeof ProfileIndexRoute
+  '/organization/': typeof OrganizationIndexRoute
+  '/_authenticated/event/create': typeof AuthenticatedEventCreateRoute
+  '/_authenticated/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
+  '/_authenticated/organization/create': typeof AuthenticatedOrganizationCreateRoute
+  '/_authenticated/profile/donated': typeof AuthenticatedProfileDonatedRoute
+  '/_authenticated/profile/fundraisers': typeof AuthenticatedProfileFundraisersRoute
+  '/_authenticated/profile/marked': typeof AuthenticatedProfileMarkedRoute
+  '/_authenticated/profile/messages': typeof AuthenticatedProfileMessagesRoute
+  '/_authenticated/profile/tickets': typeof AuthenticatedProfileTicketsRoute
+  '/_authenticated/profile/': typeof AuthenticatedProfileIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -205,21 +235,22 @@ export interface FileRouteTypes {
     | '/about'
     | '/login'
     | '/membership'
-    | '/profile'
     | '/register'
+    | '/profile'
     | '/event/$eventId'
-    | '/event/create'
     | '/fundraiser/$fundraiserId'
-    | '/fundraiser/create'
     | '/organization/$organizationId'
+    | '/event'
+    | '/fundraiser'
+    | '/organization'
+    | '/event/create'
+    | '/fundraiser/create'
     | '/organization/create'
     | '/profile/donated'
     | '/profile/fundraisers'
     | '/profile/marked'
     | '/profile/messages'
     | '/profile/tickets'
-    | '/event'
-    | '/fundraiser'
     | '/profile/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -229,58 +260,61 @@ export interface FileRouteTypes {
     | '/membership'
     | '/register'
     | '/event/$eventId'
-    | '/event/create'
     | '/fundraiser/$fundraiserId'
-    | '/fundraiser/create'
     | '/organization/$organizationId'
+    | '/event'
+    | '/fundraiser'
+    | '/organization'
+    | '/event/create'
+    | '/fundraiser/create'
     | '/organization/create'
     | '/profile/donated'
     | '/profile/fundraisers'
     | '/profile/marked'
     | '/profile/messages'
     | '/profile/tickets'
-    | '/event'
-    | '/fundraiser'
     | '/profile'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/_guest'
     | '/about'
     | '/login'
     | '/membership'
-    | '/profile'
     | '/register'
+    | '/_authenticated/profile'
     | '/event/$eventId'
-    | '/event/create'
     | '/fundraiser/$fundraiserId'
-    | '/fundraiser/create'
     | '/organization/$organizationId'
-    | '/organization/create'
-    | '/profile/donated'
-    | '/profile/fundraisers'
-    | '/profile/marked'
-    | '/profile/messages'
-    | '/profile/tickets'
     | '/event/'
     | '/fundraiser/'
-    | '/profile/'
+    | '/organization/'
+    | '/_authenticated/event/create'
+    | '/_authenticated/fundraiser/create'
+    | '/_authenticated/organization/create'
+    | '/_authenticated/profile/donated'
+    | '/_authenticated/profile/fundraisers'
+    | '/_authenticated/profile/marked'
+    | '/_authenticated/profile/messages'
+    | '/_authenticated/profile/tickets'
+    | '/_authenticated/profile/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
+  GuestRoute: typeof GuestRoute
   AboutRoute: typeof AboutRoute
   LoginRoute: typeof LoginRoute
   MembershipRoute: typeof MembershipRoute
-  ProfileRoute: typeof ProfileRouteWithChildren
   RegisterRoute: typeof RegisterRoute
   EventEventIdRoute: typeof EventEventIdRoute
-  EventCreateRoute: typeof EventCreateRoute
   FundraiserFundraiserIdRoute: typeof FundraiserFundraiserIdRoute
-  FundraiserCreateRoute: typeof FundraiserCreateRoute
   OrganizationOrganizationIdRoute: typeof OrganizationOrganizationIdRoute
-  OrganizationCreateRoute: typeof OrganizationCreateRoute
   EventIndexRoute: typeof EventIndexRoute
   FundraiserIndexRoute: typeof FundraiserIndexRoute
+  OrganizationIndexRoute: typeof OrganizationIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -290,13 +324,6 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/profile': {
-      id: '/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/membership': {
@@ -320,6 +347,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_guest': {
+      id: '/_guest'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof GuestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: ''
+      preLoaderRoute: typeof AuthenticatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -327,12 +368,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile/': {
-      id: '/profile/'
-      path: '/'
-      fullPath: '/profile/'
-      preLoaderRoute: typeof ProfileIndexRouteImport
-      parentRoute: typeof ProfileRoute
+    '/organization/': {
+      id: '/organization/'
+      path: '/organization'
+      fullPath: '/organization'
+      preLoaderRoute: typeof OrganizationIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/fundraiser/': {
       id: '/fundraiser/'
@@ -348,60 +389,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/profile/tickets': {
-      id: '/profile/tickets'
-      path: '/tickets'
-      fullPath: '/profile/tickets'
-      preLoaderRoute: typeof ProfileTicketsRouteImport
-      parentRoute: typeof ProfileRoute
-    }
-    '/profile/messages': {
-      id: '/profile/messages'
-      path: '/messages'
-      fullPath: '/profile/messages'
-      preLoaderRoute: typeof ProfileMessagesRouteImport
-      parentRoute: typeof ProfileRoute
-    }
-    '/profile/marked': {
-      id: '/profile/marked'
-      path: '/marked'
-      fullPath: '/profile/marked'
-      preLoaderRoute: typeof ProfileMarkedRouteImport
-      parentRoute: typeof ProfileRoute
-    }
-    '/profile/fundraisers': {
-      id: '/profile/fundraisers'
-      path: '/fundraisers'
-      fullPath: '/profile/fundraisers'
-      preLoaderRoute: typeof ProfileFundraisersRouteImport
-      parentRoute: typeof ProfileRoute
-    }
-    '/profile/donated': {
-      id: '/profile/donated'
-      path: '/donated'
-      fullPath: '/profile/donated'
-      preLoaderRoute: typeof ProfileDonatedRouteImport
-      parentRoute: typeof ProfileRoute
-    }
-    '/organization/create': {
-      id: '/organization/create'
-      path: '/organization/create'
-      fullPath: '/organization/create'
-      preLoaderRoute: typeof OrganizationCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/organization/$organizationId': {
       id: '/organization/$organizationId'
       path: '/organization/$organizationId'
       fullPath: '/organization/$organizationId'
       preLoaderRoute: typeof OrganizationOrganizationIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fundraiser/create': {
-      id: '/fundraiser/create'
-      path: '/fundraiser/create'
-      fullPath: '/fundraiser/create'
-      preLoaderRoute: typeof FundraiserCreateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fundraiser/$fundraiserId': {
@@ -411,13 +403,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FundraiserFundraiserIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/event/create': {
-      id: '/event/create'
-      path: '/event/create'
-      fullPath: '/event/create'
-      preLoaderRoute: typeof EventCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/event/$eventId': {
       id: '/event/$eventId'
       path: '/event/$eventId'
@@ -425,45 +410,132 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventEventIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/profile/': {
+      id: '/_authenticated/profile/'
+      path: '/'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof AuthenticatedProfileIndexRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
+    '/_authenticated/profile/tickets': {
+      id: '/_authenticated/profile/tickets'
+      path: '/tickets'
+      fullPath: '/profile/tickets'
+      preLoaderRoute: typeof AuthenticatedProfileTicketsRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
+    '/_authenticated/profile/messages': {
+      id: '/_authenticated/profile/messages'
+      path: '/messages'
+      fullPath: '/profile/messages'
+      preLoaderRoute: typeof AuthenticatedProfileMessagesRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
+    '/_authenticated/profile/marked': {
+      id: '/_authenticated/profile/marked'
+      path: '/marked'
+      fullPath: '/profile/marked'
+      preLoaderRoute: typeof AuthenticatedProfileMarkedRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
+    '/_authenticated/profile/fundraisers': {
+      id: '/_authenticated/profile/fundraisers'
+      path: '/fundraisers'
+      fullPath: '/profile/fundraisers'
+      preLoaderRoute: typeof AuthenticatedProfileFundraisersRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
+    '/_authenticated/profile/donated': {
+      id: '/_authenticated/profile/donated'
+      path: '/donated'
+      fullPath: '/profile/donated'
+      preLoaderRoute: typeof AuthenticatedProfileDonatedRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
+    '/_authenticated/organization/create': {
+      id: '/_authenticated/organization/create'
+      path: '/organization/create'
+      fullPath: '/organization/create'
+      preLoaderRoute: typeof AuthenticatedOrganizationCreateRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/fundraiser/create': {
+      id: '/_authenticated/fundraiser/create'
+      path: '/fundraiser/create'
+      fullPath: '/fundraiser/create'
+      preLoaderRoute: typeof AuthenticatedFundraiserCreateRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/event/create': {
+      id: '/_authenticated/event/create'
+      path: '/event/create'
+      fullPath: '/event/create'
+      preLoaderRoute: typeof AuthenticatedEventCreateRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
-interface ProfileRouteChildren {
-  ProfileDonatedRoute: typeof ProfileDonatedRoute
-  ProfileFundraisersRoute: typeof ProfileFundraisersRoute
-  ProfileMarkedRoute: typeof ProfileMarkedRoute
-  ProfileMessagesRoute: typeof ProfileMessagesRoute
-  ProfileTicketsRoute: typeof ProfileTicketsRoute
-  ProfileIndexRoute: typeof ProfileIndexRoute
+interface AuthenticatedProfileRouteChildren {
+  AuthenticatedProfileDonatedRoute: typeof AuthenticatedProfileDonatedRoute
+  AuthenticatedProfileFundraisersRoute: typeof AuthenticatedProfileFundraisersRoute
+  AuthenticatedProfileMarkedRoute: typeof AuthenticatedProfileMarkedRoute
+  AuthenticatedProfileMessagesRoute: typeof AuthenticatedProfileMessagesRoute
+  AuthenticatedProfileTicketsRoute: typeof AuthenticatedProfileTicketsRoute
+  AuthenticatedProfileIndexRoute: typeof AuthenticatedProfileIndexRoute
 }
 
-const ProfileRouteChildren: ProfileRouteChildren = {
-  ProfileDonatedRoute: ProfileDonatedRoute,
-  ProfileFundraisersRoute: ProfileFundraisersRoute,
-  ProfileMarkedRoute: ProfileMarkedRoute,
-  ProfileMessagesRoute: ProfileMessagesRoute,
-  ProfileTicketsRoute: ProfileTicketsRoute,
-  ProfileIndexRoute: ProfileIndexRoute,
+const AuthenticatedProfileRouteChildren: AuthenticatedProfileRouteChildren = {
+  AuthenticatedProfileDonatedRoute: AuthenticatedProfileDonatedRoute,
+  AuthenticatedProfileFundraisersRoute: AuthenticatedProfileFundraisersRoute,
+  AuthenticatedProfileMarkedRoute: AuthenticatedProfileMarkedRoute,
+  AuthenticatedProfileMessagesRoute: AuthenticatedProfileMessagesRoute,
+  AuthenticatedProfileTicketsRoute: AuthenticatedProfileTicketsRoute,
+  AuthenticatedProfileIndexRoute: AuthenticatedProfileIndexRoute,
 }
 
-const ProfileRouteWithChildren =
-  ProfileRoute._addFileChildren(ProfileRouteChildren)
+const AuthenticatedProfileRouteWithChildren =
+  AuthenticatedProfileRoute._addFileChildren(AuthenticatedProfileRouteChildren)
+
+interface AuthenticatedRouteChildren {
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRouteWithChildren
+  AuthenticatedEventCreateRoute: typeof AuthenticatedEventCreateRoute
+  AuthenticatedFundraiserCreateRoute: typeof AuthenticatedFundraiserCreateRoute
+  AuthenticatedOrganizationCreateRoute: typeof AuthenticatedOrganizationCreateRoute
+}
+
+const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedProfileRoute: AuthenticatedProfileRouteWithChildren,
+  AuthenticatedEventCreateRoute: AuthenticatedEventCreateRoute,
+  AuthenticatedFundraiserCreateRoute: AuthenticatedFundraiserCreateRoute,
+  AuthenticatedOrganizationCreateRoute: AuthenticatedOrganizationCreateRoute,
+}
+
+const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
+  AuthenticatedRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRoute: AuthenticatedRouteWithChildren,
+  GuestRoute: GuestRoute,
   AboutRoute: AboutRoute,
   LoginRoute: LoginRoute,
   MembershipRoute: MembershipRoute,
-  ProfileRoute: ProfileRouteWithChildren,
   RegisterRoute: RegisterRoute,
   EventEventIdRoute: EventEventIdRoute,
-  EventCreateRoute: EventCreateRoute,
   FundraiserFundraiserIdRoute: FundraiserFundraiserIdRoute,
-  FundraiserCreateRoute: FundraiserCreateRoute,
   OrganizationOrganizationIdRoute: OrganizationOrganizationIdRoute,
-  OrganizationCreateRoute: OrganizationCreateRoute,
   EventIndexRoute: EventIndexRoute,
   FundraiserIndexRoute: FundraiserIndexRoute,
+  OrganizationIndexRoute: OrganizationIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

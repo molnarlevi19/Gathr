@@ -4,8 +4,21 @@ import ReactDOM from 'react-dom/client';
 import '../i18n/index';
 import {routeTree} from './routeTree.gen';
 import {createRouter, RouterProvider} from '@tanstack/react-router';
+import {LAST_ROUTE_SESSION} from '@common/constants/constants.ts';
+import {LOGIN, REGISTER} from '@common/constants/routeNames.ts';
+import {verifyAuthAndLoadUser} from '@/client/src/utils/utils.ts';
 
-const router = createRouter({routeTree});
+const router = createRouter({
+    routeTree,
+});
+
+router.history.subscribe(({location}) => {
+    if (location.pathname !== LOGIN && location.pathname !== REGISTER) {
+        sessionStorage.setItem(LAST_ROUTE_SESSION, location.href);
+    }
+});
+
+await verifyAuthAndLoadUser();
 
 declare module '@tanstack/react-router' {
     interface Register {
