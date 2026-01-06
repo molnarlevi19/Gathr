@@ -9,9 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as RegisterRouteImport } from './routes/register'
 import { Route as MembershipRouteImport } from './routes/membership'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as GuestRouteImport } from './routes/_guest'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
@@ -22,6 +20,8 @@ import { Route as EventIndexRouteImport } from './routes/event/index'
 import { Route as OrganizationOrganizationIdRouteImport } from './routes/organization/$organizationId'
 import { Route as FundraiserFundraiserIdRouteImport } from './routes/fundraiser/$fundraiserId'
 import { Route as EventEventIdRouteImport } from './routes/event/$eventId'
+import { Route as GuestRegisterRouteImport } from './routes/_guest/register'
+import { Route as GuestLoginRouteImport } from './routes/_guest/login'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedProfileIndexRouteImport } from './routes/_authenticated/profile/index'
 import { Route as AuthenticatedProfileTicketsRouteImport } from './routes/_authenticated/profile/tickets'
@@ -33,19 +33,9 @@ import { Route as AuthenticatedOrganizationCreateRouteImport } from './routes/_a
 import { Route as AuthenticatedFundraiserCreateRouteImport } from './routes/_authenticated/fundraiser.create'
 import { Route as AuthenticatedEventCreateRouteImport } from './routes/_authenticated/event.create'
 
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -96,6 +86,16 @@ const EventEventIdRoute = EventEventIdRouteImport.update({
   id: '/event/$eventId',
   path: '/event/$eventId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const GuestRegisterRoute = GuestRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => GuestRoute,
+} as any)
+const GuestLoginRoute = GuestLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => GuestRoute,
 } as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
@@ -160,10 +160,10 @@ const AuthenticatedEventCreateRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/login': typeof LoginRoute
   '/membership': typeof MembershipRoute
-  '/register': typeof RegisterRoute
   '/profile': typeof AuthenticatedProfileRouteWithChildren
+  '/login': typeof GuestLoginRoute
+  '/register': typeof GuestRegisterRoute
   '/event/$eventId': typeof EventEventIdRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
@@ -183,9 +183,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/login': typeof LoginRoute
   '/membership': typeof MembershipRoute
-  '/register': typeof RegisterRoute
+  '/login': typeof GuestLoginRoute
+  '/register': typeof GuestRegisterRoute
   '/event/$eventId': typeof EventEventIdRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
@@ -206,12 +206,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/_guest': typeof GuestRoute
+  '/_guest': typeof GuestRouteWithChildren
   '/about': typeof AboutRoute
-  '/login': typeof LoginRoute
   '/membership': typeof MembershipRoute
-  '/register': typeof RegisterRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRouteWithChildren
+  '/_guest/login': typeof GuestLoginRoute
+  '/_guest/register': typeof GuestRegisterRoute
   '/event/$eventId': typeof EventEventIdRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
@@ -233,10 +233,10 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
-    | '/login'
     | '/membership'
-    | '/register'
     | '/profile'
+    | '/login'
+    | '/register'
     | '/event/$eventId'
     | '/fundraiser/$fundraiserId'
     | '/organization/$organizationId'
@@ -256,8 +256,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
-    | '/login'
     | '/membership'
+    | '/login'
     | '/register'
     | '/event/$eventId'
     | '/fundraiser/$fundraiserId'
@@ -280,10 +280,10 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/_guest'
     | '/about'
-    | '/login'
     | '/membership'
-    | '/register'
     | '/_authenticated/profile'
+    | '/_guest/login'
+    | '/_guest/register'
     | '/event/$eventId'
     | '/fundraiser/$fundraiserId'
     | '/organization/$organizationId'
@@ -304,11 +304,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  GuestRoute: typeof GuestRoute
+  GuestRoute: typeof GuestRouteWithChildren
   AboutRoute: typeof AboutRoute
-  LoginRoute: typeof LoginRoute
   MembershipRoute: typeof MembershipRoute
-  RegisterRoute: typeof RegisterRoute
   EventEventIdRoute: typeof EventEventIdRoute
   FundraiserFundraiserIdRoute: typeof FundraiserFundraiserIdRoute
   OrganizationOrganizationIdRoute: typeof OrganizationOrganizationIdRoute
@@ -319,25 +317,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/membership': {
       id: '/membership'
       path: '/membership'
       fullPath: '/membership'
       preLoaderRoute: typeof MembershipRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -409,6 +393,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/event/$eventId'
       preLoaderRoute: typeof EventEventIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_guest/register': {
+      id: '/_guest/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof GuestRegisterRouteImport
+      parentRoute: typeof GuestRoute
+    }
+    '/_guest/login': {
+      id: '/_guest/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof GuestLoginRouteImport
+      parentRoute: typeof GuestRoute
     }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
@@ -522,14 +520,24 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
+interface GuestRouteChildren {
+  GuestLoginRoute: typeof GuestLoginRoute
+  GuestRegisterRoute: typeof GuestRegisterRoute
+}
+
+const GuestRouteChildren: GuestRouteChildren = {
+  GuestLoginRoute: GuestLoginRoute,
+  GuestRegisterRoute: GuestRegisterRoute,
+}
+
+const GuestRouteWithChildren = GuestRoute._addFileChildren(GuestRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  GuestRoute: GuestRoute,
+  GuestRoute: GuestRouteWithChildren,
   AboutRoute: AboutRoute,
-  LoginRoute: LoginRoute,
   MembershipRoute: MembershipRoute,
-  RegisterRoute: RegisterRoute,
   EventEventIdRoute: EventEventIdRoute,
   FundraiserFundraiserIdRoute: FundraiserFundraiserIdRoute,
   OrganizationOrganizationIdRoute: OrganizationOrganizationIdRoute,
