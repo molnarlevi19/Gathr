@@ -2,6 +2,7 @@ import logger from '../logger/logger';
 import apiResponse from '../utils/apiResponse';
 import authService from '../services/authService';
 import {CREATED_HTTP, INTERNAL_SERVER_ERROR_STATUS, OK_HTTP} from '@common/constants/statusCodes';
+import {AppLanguage} from '@prisma/client';
 import {SafeUser} from '../types/SafeUser';
 import {RegisterInput} from '../types/RegisterInput';
 import {ServiceResult} from '../types/ServiceResult';
@@ -40,16 +41,24 @@ const authControllers = {
         try {
             const {email, password} = req.body;
 
-            const bearer_token: string | false = await authService.login(email, password);
+            const result:
+                | false
+                | {
+                      bearer_token: string;
+                      app_language: AppLanguage;
+                  } = await authService.login(email, password);
 
-            if (!bearer_token) {
+            if (!result) {
                 logger.warn(`Login failed for ${email}`);
                 apiResponse.error(res, req.t('auth.login_fail'), INTERNAL_SERVER_ERROR_STATUS);
                 return;
             }
 
             logger.info(`User logged in successfully: Email ${email}`);
-            apiResponse.success(res, req.t('auth.login_success'), OK_HTTP, {bearer_token});
+            apiResponse.success(res, req.t('auth.login_success'), OK_HTTP, {
+                bearer_token: result.bearer_token,
+                app_language: result.app_language,
+            });
         } catch (error: unknown) {
             logger.error('Login system error', {error});
             apiResponse.error(res, req.t('auth.login_error'), INTERNAL_SERVER_ERROR_STATUS, error);

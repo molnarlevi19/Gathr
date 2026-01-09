@@ -15,7 +15,7 @@ export function getRandomElement<T>(arr: T[]): T {
 export function schemaErrorHandling(error: ZodError, res: Response) {
     const issues = error.issues.map((issue: ZodIssue): {field: string; message: string} => ({
         field: issue.path.join('.'),
-        message: issue.message,
+        message: res.req.t(issue.message),
     }));
 
     return res.status(UNPROCESSABLE_CONTENT_STATUS).json({

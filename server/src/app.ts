@@ -5,7 +5,8 @@ import cors from 'cors';
 import i18next from '../i18n';
 import passport from 'passport';
 import authRoutes from './routes/authRoutes';
-import {BASE_USER_API} from '@common/constants/routeNames';
+import languageRoutes from './routes/languageRoutes';
+import {BASE_API, BASE_USER_API} from '@common/constants/routeNames';
 
 const app: Express = express();
 
@@ -20,6 +21,7 @@ app.use(middleware.handle(i18next));
 app.use(passport.initialize());
 
 app.use(BASE_USER_API, authRoutes);
+app.use(BASE_API, languageRoutes);
 
 app.use(errorHandler);
 

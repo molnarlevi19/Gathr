@@ -13,10 +13,11 @@ enum UserRole {
 }
 
 enum AppLanguage {
-  ENGLISH
-  GERMAN
-  HUNGARIAN
-  SPANISH
+  EN
+  DE
+  HU
+  ES
+  FR
 }
 
 enum MemberRole {
@@ -86,7 +87,7 @@ model User {
   organization_members  OrganizationMember[]
   premium               Boolean              @default(false)
   email_verified        DateTime?
-  app_language          AppLanguage          @default(ENGLISH)
+  app_language          AppLanguage          @default(EN)
   user_image            UserImage[]
   created_at            DateTime             @default(now())
   updated_at            DateTime             @updatedAt

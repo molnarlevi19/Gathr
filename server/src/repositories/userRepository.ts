@@ -1,4 +1,4 @@
-import {Prisma, User} from '@prisma/client';
+import {AppLanguage, Prisma, User} from '@prisma/client';
 import prisma from '../utils/prisma';
 import {createGenericRepository} from './genericRepository';
 import {SafeUser} from '../types/SafeUser';
@@ -58,6 +58,17 @@ const userRepository = {
         return prisma.user.update({
             where: {id: userId},
             data: {bearer_token: null},
+        });
+    },
+
+    getAllLanguages: (): string[] => {
+        return Object.values(AppLanguage);
+    },
+
+    selectLanguage: (userId: number, language: AppLanguage) => {
+        return prisma.user.update({
+            where: {id: userId},
+            data: {app_language: language},
         });
     },
 };

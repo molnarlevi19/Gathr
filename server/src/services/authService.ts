@@ -1,6 +1,6 @@
 import userRepository from '../repositories/userRepository';
 import {CONFLICT, INTERNAL_SERVER_ERROR_STATUS} from '@common/constants/statusCodes';
-import {UserRole, User} from '@prisma/client';
+import {UserRole, User, AppLanguage} from '@prisma/client';
 import bcrypt from 'bcrypt';
 import crypto from 'crypto';
 import {SafeUser} from '../types/SafeUser';
@@ -48,7 +48,10 @@ const authService = {
         return {success: true, data: newUser};
     },
 
-    login: async (email: string, password: string): Promise<string | false> => {
+    login: async (
+        email: string,
+        password: string
+    ): Promise<false | {bearer_token: string; app_language: AppLanguage}> => {
         const user: User | null = await userRepository.findByEmailWithAllProperties(email);
 
         if (!user) {
@@ -61,7 +64,7 @@ const authService = {
         const bearerToken: string = await authService.generateBearerToken();
         await userRepository.saveBearerToken(user, bearerToken);
 
-        return bearerToken;
+        return {bearer_token: bearerToken, app_language: user.app_language};
     },
 
     logout: async (userId: number) => {

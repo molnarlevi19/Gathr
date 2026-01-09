@@ -5,5 +5,4 @@
 
 */
 -- AlterTable
-ALTER TABLE `User` ADD COLUMN `password` VARCHAR(191) NOT NULL,
-    ADD COLUMN `username` VARCHAR(50) NULL;
+ALTER TABLE `User` ADD COLUMN `username` VARCHAR(50) NULL;

@@ -11,10 +11,11 @@ import {
     REGISTER,
 } from '@common/constants/routeNames';
 import authenticate from '../middlewares/authMiddleware';
+import {t} from 'i18next';
 
 const router = Router();
-const userRegisterSchema = zodSchemas().registerSchema;
-const userLoginSchema = zodSchemas().loginSchema;
+const userRegisterSchema = zodSchemas(t).registerSchema;
+const userLoginSchema = zodSchemas(t).loginSchema;
 
 router.post(REGISTER, zodValidate(userRegisterSchema), authController.register);
 router.post(
