@@ -1,3 +1,4 @@
+export const BASE_API = '/api';
 export const BASE_USER_API = '/api/user';
 export const REGISTER = '/register';
 export const LOGIN = '/login';
@@ -6,6 +7,8 @@ export const GET_CURRENT_PROFILE_API = 'api/user/profile';
 export const REGISTER_PROFILE_API = '/api/user/register';
 export const LOGIN_PROFILE_API = '/api/user/login';
 export const LOGOUT_PROFILE_API = '/api/user/logout';
+export const LANGUAGE_API = '/api/language';
+export const LANGUAGE = '/language';
 export const LOGOUT = '/logout';
 export const ROOT = '/';
 export const EVENT_ROUTE = '/event';

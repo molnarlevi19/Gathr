@@ -1,6 +1,10 @@
 {
   "general": {
-    "app_description": "Gathr is your all-in-one platform to host seamless events and launch impactful fundraisers"
+    "app_description": "Gathr is your all-in-one platform to host seamless events and launch impactful fundraisers",
+    "submit": "Submit",
+    "get_all_languages": "Application languages retrieved successfully",
+    "get_language_fail": "Application failed to retrieve languages",
+    "unexpected_error": "Unexpected error"
   },
   "auth": {
     "user_exists": "User with this email already exists",
@@ -13,6 +17,68 @@
     "logout_success": "Logout successful",
     "logout_fail": "Failed to logout user",
     "get_user_success": "Current user successfully fetched",
-    "get_user_fail": "Failed to fetch current user"
+    "get_user_fail": "Failed to fetch current user",
+    "get_all_languages": "Retrieving all application languages is successful",
+    "get_language_fail": "Retrieving all application languages failed",
+    "user": {
+      "set_language": "Language set successfully for user",
+      "set_language_fail": "Language set failed for user",
+      "update_language_success": "Language updated successfully",
+      "update_language_fail": "Problem changing the language"
+    },
+    "login": {
+      "sign_in": "Sign in",
+      "access_account": "Access your Gathr account",
+      "email": "Email",
+      "password": "Password",
+      "sign_up": "No account? Sign up",
+      "forgot_password": "Forgot password?",
+      "login_fail": "Login failed"
+    },
+    "register": {
+      "company_tag": "Event management, reimagined.",
+      "company_second_tag": "The seamless way to organize, promote, and host your next big moment. Ditch the spreadsheet—start gathering.",
+      "registration": "Registration",
+      "email": "Email",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "password": "Password",
+      "password_confirmation": "Password Confirmation",
+      "already_registered": "Already registered? Sign in."
+    },
+    "zod": {
+      "errors": {
+        "password_min_length": "Password needs to be at least 8 characters",
+        "password_max_length": "Password needs to be less than 255 characters",
+        "password_uppercase": "Add one uppercase",
+        "password_number": "Add one number",
+        "password_special": "Add one special character",
+        "email_required": "Email is required",
+        "email_valid": "Please enter a valid email",
+        "password_match": "Passwords must match"
+      }
+    }
+  },
+  "label": {
+    "events": "events",
+    "fundraising": "fundraising",
+    "membership": "membership",
+    "about_us": "about us",
+    "logout": "logout",
+    "logout_loading": "logging out...",
+    "login": "login"
+  },
+  "footer": {
+    "services": "Services",
+    "marketing": "Marketing",
+    "advertisement": "Advertisement",
+    "company": "Company",
+    "about": "About us",
+    "contact": "Contact",
+    "jobs": "Jobs",
+    "legal": "Legal",
+    "terms_of_use": "Terms of use",
+    "privacy_policy": "Privacy policy",
+    "cookie_policy": "Cookie policy"
   }
 }

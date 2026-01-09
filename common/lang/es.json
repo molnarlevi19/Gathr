@@ -1,0 +1,84 @@
+{
+  "general": {
+    "app_description": "Gathr es tu plataforma todo en uno para organizar eventos fluidos y lanzar recaudaciones de fondos impactantes",
+    "submit": "Enviar",
+    "get_all_languages": "Idiomas de la aplicación obtenidos correctamente",
+    "get_language_fail": "La aplicación no pudo obtener los idiomas",
+    "unexpected_error": "Error inesperado"
+  },
+  "auth": {
+    "user_exists": "Ya existe un usuario con este correo electrónico",
+    "user_cant_register": "No se pudo registrar al usuario",
+    "register_success": "Registro exitoso",
+    "register_fail": "Error al registrar al usuario",
+    "login_success": "Inicio de sesión exitoso",
+    "login_fail": "Error al iniciar sesión",
+    "login_error": "Error al iniciar sesión",
+    "logout_success": "Cierre de sesión exitoso",
+    "logout_fail": "Error al cerrar sesión",
+    "get_user_success": "Usuario actual obtenido con éxito",
+    "get_user_fail": "Error al obtener el usuario actual",
+    "get_all_languages": "La recuperación de todos los idiomas de la aplicación fue exitosa",
+    "get_language_fail": "Fallo al recuperar todos los idiomas de la aplicación",
+    "user": {
+      "set_language": "Idioma establecido correctamente para el usuario",
+      "set_language_fail": "Error al establecer el idioma para el usuario",
+      "update_language_success": "Idioma actualizado correctamente",
+      "update_language_fail": "Problema al cambiar el idioma"
+    },
+    "login": {
+      "sign_in": "Iniciar sesión",
+      "access_account": "Accede a tu cuenta de Gathr",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "sign_up": "¿No tienes cuenta? Regístrate",
+      "forgot_password": "¿Has olvidado tu contraseña?",
+      "login_fail": "Error al iniciar sesión"
+    },
+    "register": {
+      "company_tag": "Gestión de eventos, reinventada.",
+      "company_second_tag": "La forma más fluida de organizar, promocionar y celebrar tu próximo gran momento. Olvídate de las hojas de cálculo: empieza a reunir.",
+      "registration": "Registro",
+      "email": "Correo electrónico",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
+      "password": "Contraseña",
+      "password_confirmation": "Confirmar contraseña",
+      "already_registered": "¿Ya tienes cuenta? Inicia sesión."
+    },
+    "zod": {
+      "errors": {
+        "password_min_length": "La contraseña debe tener al menos 8 caracteres",
+        "password_max_length": "La contraseña debe tener menos de 255 caracteres",
+        "password_uppercase": "Añade una mayúscula",
+        "password_number": "Añade un número",
+        "password_special": "Añade un carácter especial",
+        "email_required": "El correo electrónico es obligatorio",
+        "email_valid": "Introduce un correo electrónico válido",
+        "password_match": "Las contraseñas deben coincidir"
+      }
+    }
+  },
+  "label": {
+    "events": "Eventos",
+    "fundraising": "Recaudación de fondos",
+    "membership": "Membresía",
+    "about_us": "Sobre nosotros",
+    "logout": "Cerrar sesión",
+    "logout_loading": "Cerrando sesión...",
+    "login": "Iniciar sesión"
+  },
+  "footer": {
+    "services": "Servicios",
+    "marketing": "Marketing",
+    "advertisement": "Publicidad",
+    "company": "Empresa",
+    "about": "Sobre nosotros",
+    "contact": "Contacto",
+    "jobs": "Empleo",
+    "legal": "Legal",
+    "terms_of_use": "Términos de uso",
+    "privacy_policy": "Política de privacidad",
+    "cookie_policy": "Política de cookies"
+  }
+}

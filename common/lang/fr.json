@@ -1,6 +1,10 @@
 {
   "general": {
-    "app_description": "Gathr est votre plateforme tout-en-un pour organiser des événements fluides et lancer des collectes de fonds impactantes"
+    "app_description": "Gathr est votre plateforme tout-en-un pour organiser des événements fluides et lancer des collectes de fonds impactantes",
+    "submit": "Envoyer",
+    "get_all_languages": "Langues de l'application récupérées avec succès",
+    "get_language_fail": "L'application n'a pas pu récupérer les langues",
+    "unexpected_error": "Erreur inattendue"
   },
   "auth": {
     "user_exists": "Un utilisateur avec cet e-mail existe déjà",
@@ -13,6 +17,68 @@
     "logout_success": "Déconnexion réussie",
     "logout_fail": "Échec de la déconnexion de l'utilisateur",
     "get_user_success": "Utilisateur actuel récupéré avec succès",
-    "get_user_fail": "Échec de la récupération de l'utilisateur actuel"
+    "get_user_fail": "Échec de la récupération de l'utilisateur actuel",
+    "get_all_languages": "La récupération de toutes les langues de l'application est réussie",
+    "get_language_fail": "La récupération de toutes les langues de l'application a échoué",
+    "user": {
+      "set_language": "Langue définie avec succès pour l'utilisateur",
+      "set_language_fail": "Échec de la définition de la langue pour l'utilisateur",
+      "update_language_success": "Langue mise à jour avec succès",
+      "update_language_fail": "Problème lors du changement de langue"
+    },
+    "login": {
+      "sign_in": "Se connecter",
+      "access_account": "Accédez à votre compte Gathr",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "sign_up": "Pas de compte ? S'inscrire",
+      "forgot_password": "Mot de passe oublié ?",
+      "login_fail": "Échec de la connexion"
+    },
+    "register": {
+      "company_tag": "La gestion d'événements, réimaginée.",
+      "company_second_tag": "La solution fluide pour organiser, promouvoir et animer votre prochain grand moment. Oubliez les tableurs — commencez à rassembler.",
+      "registration": "Inscription",
+      "email": "E-mail",
+      "first_name": "Prénom",
+      "last_name": "Nom",
+      "password": "Mot de passe",
+      "password_confirmation": "Confirmation du mot de passe",
+      "already_registered": "Déjà inscrit ? Se connecter."
+    },
+    "zod": {
+      "errors": {
+        "password_min_length": "Le mot de passe doit contenir au moins 8 caractères",
+        "password_max_length": "Le mot de passe doit contenir moins de 255 caractères",
+        "password_uppercase": "Ajoutez une majuscule",
+        "password_number": "Ajoutez un chiffre",
+        "password_special": "Ajoutez un caractère spécial",
+        "email_required": "L'e-mail est obligatoire",
+        "email_valid": "Veuillez entrer un e-mail valide",
+        "password_match": "Les mots de passe doivent correspondre"
+      }
+    }
+  },
+  "label": {
+    "events": "Événements",
+    "fundraising": "Collecte de fonds",
+    "membership": "Adhésion",
+    "about_us": "À propos",
+    "logout": "Déconnexion",
+    "logout_loading": "Déconnexion en cours...",
+    "login": "Connexion"
+  },
+  "footer": {
+    "services": "Services",
+    "marketing": "Marketing",
+    "advertisement": "Publicité",
+    "company": "Entreprise",
+    "about": "À propos",
+    "contact": "Contact",
+    "jobs": "Recrutement",
+    "legal": "Mentions légales",
+    "terms_of_use": "Conditions d'utilisation",
+    "privacy_policy": "Politique de confidentialité",
+    "cookie_policy": "Politique relative aux cookies"
   }
 }

@@ -1,0 +1,84 @@
+{
+  "general": {
+    "app_description": "A Gathr egy minden-az-egyben platform zökkenőmentes események lebonyolításához és hatásos adománygyűjtések indításához",
+    "submit": "Küldés",
+    "get_all_languages": "Application languages retrieved successfully",
+    "get_language_fail": "Application failed to retrieve languages",
+    "unexpected_error": "Váratlan hiba"
+  },
+  "auth": {
+    "user_exists": "Ezzel az e-mail címmel már létezik felhasználó",
+    "user_cant_register": "A felhasználót nem sikerült regisztrálni",
+    "register_success": "Sikeres regisztráció",
+    "register_fail": "A regisztráció nem sikerült",
+    "login_success": "Sikeres bejelentkezés",
+    "login_fail": "Hiba a bejelentkezés során",
+    "login_error": "Nem sikerült bejelentkeztetni a felhasználót",
+    "logout_success": "Sikeres kijelentkezés",
+    "logout_fail": "Hiba a kijelentkezés során",
+    "get_user_success": "Aktuális felhasználó adatai sikeresen lekérve",
+    "get_user_fail": "Nem sikerült lekérni a felhasználói adatokat",
+    "get_all_languages": "Az alkalmazás nyelveinek lekérése sikeres",
+    "get_language_fail": "Nem sikerült lekérni az alkalmazás nyelveit",
+    "user": {
+      "set_language": "Nyelv sikeresen beállítva a felhasználónak",
+      "set_language_fail": "Nyelv beállítása sikertelen",
+      "update_language_success": "Nyelv sikeresen frissítve",
+      "update_language_fail": "Hiba történt a nyelv módosításakor"
+    },
+    "login": {
+      "sign_in": "Bejelentkezés",
+      "access_account": "Lépjen be Gathr fiókjába",
+      "email": "E-mail",
+      "password": "Jelszó",
+      "sign_up": "Nincs még fiókja? Regisztráljon",
+      "forgot_password": "Elfelejtett jelszó?",
+      "login_fail": "Bejelentkezési hiba"
+    },
+    "register": {
+      "company_tag": "Eseményszervezés, újragondolva.",
+      "company_second_tag": "A zökkenőmentes út a következő nagy esemény megszervezéséhez, népszerűsítéséhez és lebonyolításához. Felejtse el a táblázatokat – kezdjen el közösséget építeni.",
+      "registration": "Regisztráció",
+      "email": "E-mail",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "password": "Jelszó",
+      "password_confirmation": "Jelszó megerősítése",
+      "already_registered": "Már regisztrált? Jelentkezzen be."
+    },
+    "zod": {
+      "errors": {
+        "password_min_length": "A jelszónak legalább 8 karakterből kell állnia",
+        "password_max_length": "A jelszó legfeljebb 255 karakter lehet",
+        "password_uppercase": "Tartalmaznia kell legalább egy nagybetűt",
+        "password_number": "Tartalmaznia kell legalább egy számot",
+        "password_special": "Tartalmaznia kell legalább egy speciális karaktert",
+        "email_required": "E-mail cím megadása kötelező",
+        "email_valid": "Kérjük, érvényes e-mail címet adjon meg",
+        "password_match": "A jelszavaknak meg kell egyezniük"
+      }
+    }
+  },
+  "label": {
+    "events": "események",
+    "fundraising": "adománygyűjtés",
+    "membership": "tagság",
+    "about_us": "rólunk",
+    "logout": "kijelentkezés",
+    "logout_loading": "kijelentkezés...",
+    "login": "bejelentkezés"
+  },
+  "footer": {
+    "services": "Szolgáltatások",
+    "marketing": "Marketing",
+    "advertisement": "Hirdetés",
+    "company": "Vállalat",
+    "about": "Rólunk",
+    "contact": "Kapcsolat",
+    "jobs": "Karrier",
+    "legal": "Jogi nyilatkozat",
+    "terms_of_use": "Felhasználási feltételek",
+    "privacy_policy": "Adatvédelmi irányelvek",
+    "cookie_policy": "Süti szabályzat"
+  }
+}

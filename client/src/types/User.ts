@@ -5,4 +5,5 @@ export type User = {
     email: string;
     role: string;
     bearer_token?: string;
+    app_language?: string;
 };
