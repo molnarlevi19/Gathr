@@ -2,14 +2,16 @@ import {toast} from 'react-toastify';
 import {
     APP_LANGUAGE_STORE,
     DEFAULT_APP_LANGUAGE,
+    LANGUAGES_STORAGE_NAME,
     LAST_ROUTE_SESSION,
     LOCALSTORAGE_BEARER_NAME,
+    RES_STATUS,
 } from '@common/constants/constants.ts';
 import type {User} from '../types/User.ts';
 import type ApiResponse from '../types/ApiResponse';
 import {useAuthStore} from '../stores/authStore';
 import {AUTH_CHECK_ERROR, ERROR, UNKNOWN_ERROR} from '@common/constants/errors.ts';
-import {GET_CURRENT_PROFILE_API, ROOT} from '@common/constants/routeNames.ts';
+import {GET_CURRENT_PROFILE_API, LANGUAGE_API, ROOT} from '@common/constants/routeNames.ts';
 import type {AnyRouter} from '@tanstack/react-router';
 
 export function fetchData<T>(route: string, body: T, params: Partial<RequestInit> = {}) {
@@ -65,6 +67,26 @@ export async function verifyAuthAndLoadUser() {
         console.error(AUTH_CHECK_ERROR, err);
         localStorage.removeItem(LOCALSTORAGE_BEARER_NAME);
         useAuthStore.getState().setIsAuthenticated(false);
+    }
+}
+
+export async function initializeLanguages() {
+    try {
+        const response = await fetchData(LANGUAGE_API, undefined, {method: 'GET'});
+        const result: ApiResponse<string[]> = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || `${RES_STATUS} ${response.status}`);
+        }
+
+        const languages = JSON.stringify(result.data);
+        localStorage.setItem(LANGUAGES_STORAGE_NAME, languages);
+
+        return true;
+    } catch (err: unknown) {
+        console.error(err);
+
+        return false;
     }
 }
 

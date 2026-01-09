@@ -1,21 +1,9 @@
-import {
-    ABOUT,
-    ADVERTISEMENT,
-    COMPANY,
-    COMPANY_FULL_NAME,
-    COMPANY_MAIN_TAG,
-    COMPANY_NAME,
-    CONTACT,
-    COOKIE_POLICY,
-    JOBS,
-    LEGAL,
-    MARKETING,
-    PRIVACY_POLICY,
-    SERVICES,
-    TERMS_OF_USE,
-} from '@common/constants/constants.ts';
+import {COMPANY_FULL_NAME, COMPANY_NAME} from '@common/constants/constants.ts';
+import {useTranslation} from 'react-i18next';
 
 function Footer() {
+    const {t} = useTranslation();
+
     return (
         <>
             <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10">
@@ -26,25 +14,25 @@ function Footer() {
                     <p>
                         {COMPANY_FULL_NAME}
                         <br />
-                        {COMPANY_MAIN_TAG}
+                        {t('auth.register.company_tag')}
                     </p>
                 </aside>
                 <nav>
-                    <h6 className="footer-title">{SERVICES}</h6>
-                    <a className="link link-hover">{MARKETING}</a>
-                    <a className="link link-hover">{ADVERTISEMENT}</a>
+                    <h6 className="footer-title">{t('footer.services')}</h6>
+                    <a className="link link-hover">{t('footer.marketing')}</a>
+                    <a className="link link-hover">{t('footer.advertisement')}</a>
                 </nav>
                 <nav>
-                    <h6 className="footer-title">{COMPANY}</h6>
-                    <a className="link link-hover">{ABOUT}</a>
-                    <a className="link link-hover">{CONTACT}</a>
-                    <a className="link link-hover">{JOBS}</a>
+                    <h6 className="footer-title">{t('footer.company')}</h6>
+                    <a className="link link-hover">{t('footer.about')}</a>
+                    <a className="link link-hover">{t('footer.contact')}</a>
+                    <a className="link link-hover">{t('footer.jobs')}</a>
                 </nav>
                 <nav>
-                    <h6 className="footer-title">{LEGAL}</h6>
-                    <a className="link link-hover">{TERMS_OF_USE}</a>
-                    <a className="link link-hover">{PRIVACY_POLICY}</a>
-                    <a className="link link-hover">{COOKIE_POLICY}</a>
+                    <h6 className="footer-title">{t('footer.legal')}</h6>
+                    <a className="link link-hover">{t('footer.terms_of_use')}</a>
+                    <a className="link link-hover">{t('footer.privacy_policy')}</a>
+                    <a className="link link-hover">{t('footer.cookie_policy')}</a>
                 </nav>
             </footer>
         </>

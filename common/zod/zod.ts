@@ -5,18 +5,18 @@ type ZodIssue = {
     message: string;
 }
 
-const zodSchemas = () => {
+const zodSchemas = (t: (key: string) => string) => {
     const passwordSchema = z
         .string()
-        .min(8)
+        .min(8, { message: t('auth.zod.errors.password_min_length') })
         .refine((password: string) => /[A-Z]/.test(password), {
-            message: "Add one uppercase",
+            message: t('auth.zod.errors.password_uppercase'),
         })
         .refine((password: string) => /[0-9]/.test(password), {
-            message: "Add one number",
+            message: t('auth.zod.errors.password_number'),
         })
         .refine((password: string) => /[`!@#$%^&*()_\-+=§\[\]{};':"\\|,.<>\/?~ ]/.test(password), {
-            message: "Add one special character",
+            message: t('auth.zod.errors.password_special'),
         });
 
     return {
@@ -24,28 +24,28 @@ const zodSchemas = () => {
             first_name: z.string().optional(),
             last_name: z.string().optional(),
             email: z
-                .email({error: "Email is required"})
-                .min(3, {error: "Please enter a valid email"})
-                .max(255),
+                .email({ message: t('auth.zod.errors.email_required') })
+                .min(3, { message: t('auth.zod.errors.password_min_length') })
+                .max(255, { message: t('auth.zod.errors.password_max_length') }),
             password: passwordSchema,
             password_confirmation: z
                 .string()
         }).refine((data): boolean => data.password === data.password_confirmation, {
-            message: "Passwords must match",
+            message: t('auth.zod.errors.password_match'),
             path: ["password_confirmation"],
         }),
 
         loginSchema: z.object({
             email: z
-                .email({error: "Email is required"})
-                .min(3, {error: "Please enter a valid email"})
-                .max(255),
+                .email({ message: t('auth.zod.errors.email_required') })
+                .min(3, { message: t('auth.zod.errors.password_min_length') })
+                .max(255, { message: t('auth.zod.errors.password_max_length') }),
             password: passwordSchema,
         }),
 
         userSchema: z.object({
-            email: z.email().max(255),
-            name: z.string().min(2),
+            email: z.email().max(255, { message: t('auth.zod.errors.password_min_length') }),
+            name: z.string().min(2, { message: t('auth.zod.errors.password_max_length') }),
             password: passwordSchema,
         }),
     }

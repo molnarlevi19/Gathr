@@ -10,9 +10,18 @@ import {
     handleApiResponse,
     verifyAuthAndLoadUser,
 } from '../utils/utils';
-import {EMPTY_CREDENTIALS_VALIDATION, LOGIN_FAIL, REGISTRATION_FAIL} from '@common/constants/errors';
-import {LOCALSTORAGE_BEARER_NAME, RES_STATUS} from '@common/constants/constants';
 import {
+    EMPTY_CREDENTIALS_VALIDATION,
+    LOGIN_FAIL,
+    REGISTRATION_FAIL,
+} from '@common/constants/errors';
+import {
+    LANGUAGE_STORAGE_NAME,
+    LOCALSTORAGE_BEARER_NAME,
+    RES_STATUS,
+} from '@common/constants/constants';
+import {
+    LANGUAGE_API,
     LOGIN_PROFILE_API,
     LOGOUT_PROFILE_API,
     REGISTER_PROFILE_API,
@@ -34,6 +43,9 @@ interface AuthStore {
             email: string;
             password: string;
         }) => Promise<{success: boolean; response?: ApiResponse<User>}>;
+        saveLanguageToUser: (
+            app_language: string
+        ) => Promise<{success: boolean; response?: ApiResponse<string>}>;
         logout: () => Promise<void>;
     };
 }
@@ -102,11 +114,26 @@ const useAuthStore = create<AuthStore>()(
                         }
 
                         localStorage.setItem(LOCALSTORAGE_BEARER_NAME, result!.data.bearer_token);
+
+                        const language: string = String(result!.data.app_language).toLowerCase();
+                        localStorage.setItem(LANGUAGE_STORAGE_NAME, language);
                         toast.success(result!.message);
                         await verifyAuthAndLoadUser();
                         return {success: true, response: result};
                     } catch (err: unknown) {
                         catchHandler(err);
+                        return {success: false};
+                    }
+                },
+
+                saveLanguageToUser: async (app_language: string) => {
+                    try {
+                        const language = app_language.toUpperCase();
+                        const response = await fetchData(LANGUAGE_API, {app_language: language});
+
+                        return await handleApiResponse<User>(response);
+                    } catch (error) {
+                        catchHandler(error);
                         return {success: false};
                     }
                 },

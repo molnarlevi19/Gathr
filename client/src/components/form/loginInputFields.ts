@@ -1,7 +1,7 @@
 export const loginInputFields = [
     {
         name: 'email',
-        label: 'Email',
+        label: 'auth.login.email',
         type: 'text',
         placeholder: 'email@domain.com',
         autoComplete: 'on',
@@ -9,7 +9,7 @@ export const loginInputFields = [
     },
     {
         name: 'password',
-        label: 'Password',
+        label: 'auth.login.password',
         type: 'password',
         placeholder: '**********',
         required: true,

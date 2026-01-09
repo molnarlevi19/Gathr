@@ -6,7 +6,7 @@ import {routeTree} from './routeTree.gen';
 import {createRouter, RouterProvider} from '@tanstack/react-router';
 import {LAST_ROUTE_SESSION} from '@common/constants/constants.ts';
 import {LOGIN, REGISTER} from '@common/constants/routeNames.ts';
-import {verifyAuthAndLoadUser} from '@/client/src/utils/utils.ts';
+import {verifyAuthAndLoadUser, initializeLanguages} from '@/client/src/utils/utils.ts';
 
 const router = createRouter({
     routeTree,
@@ -19,6 +19,7 @@ router.history.subscribe(({location}) => {
 });
 
 await verifyAuthAndLoadUser();
+await initializeLanguages();
 
 declare module '@tanstack/react-router' {
     interface Register {
@@ -30,6 +31,6 @@ const root = ReactDOM.createRoot(rootElement);
 
 root.render(
     <StrictMode>
-        <RouterProvider router={router}/>
+        <RouterProvider router={router} />
     </StrictMode>
 );

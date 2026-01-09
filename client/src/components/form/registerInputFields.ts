@@ -1,7 +1,7 @@
 export const registerInputFields = [
     {
         name: 'email',
-        label: 'Email',
+        label: 'auth.register.email',
         type: 'text',
         placeholder: 'email@domain.com',
         autoComplete: 'on',
@@ -9,26 +9,26 @@ export const registerInputFields = [
     },
     {
         name: 'first_name',
-        label: 'First Name',
+        label: 'auth.register.first_name',
         type: 'text',
         placeholder: 'First name',
     },
     {
         name: 'last_name',
-        label: 'Last Name',
+        label: 'auth.register.last_name',
         type: 'text',
         placeholder: 'Last name',
     },
     {
         name: 'password',
-        label: 'Password',
+        label: 'auth.register.password',
         type: 'password',
         placeholder: '**********',
         required: true,
     },
     {
         name: 'password_confirmation',
-        label: 'Password Confirmation',
+        label: 'auth.register.password_confirmation',
         type: 'password',
         placeholder: '**********',
         required: true,

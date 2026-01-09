@@ -7,15 +7,9 @@ import {useAuthStore} from '../../stores/authStore.ts';
 import InputField from '../../components/form/InputField.tsx';
 import {loginInputFields} from '../../components/form/loginInputFields.ts';
 import {REGISTER, ROOT} from '@common/constants/routeNames.ts';
-import {LOGIN_FAIL} from '@common/constants/errors.ts';
-import {
-    ACCESS_ACCOUNT,
-    FORGOT_PASSWORD,
-    SIGN_IN,
-    SIGN_UP,
-    SUBMIT,
-} from '@common/constants/constants.ts';
 import type {LoginInputField} from '@/client/src/types/LoginInputField.ts';
+import {useTranslation} from 'react-i18next';
+import {useMemo} from 'react';
 
 type LoginSearch = {
     redirect?: string;
@@ -30,12 +24,13 @@ export const Route = createFileRoute('/_guest/login')({
     },
 });
 
-const userLoginSchema = zodSchemas().loginSchema;
-type FormFields = z.infer<typeof userLoginSchema>;
-
 function RouteComponent() {
+    const {t} = useTranslation();
     const router = useRouter();
     const {redirect: redirectTo} = Route.useSearch();
+
+    const userLoginSchema = useMemo(() => zodSchemas(t).loginSchema, [t]);
+    type FormFields = z.infer<typeof userLoginSchema>;
 
     const {
         register,
@@ -69,7 +64,7 @@ function RouteComponent() {
         if (!result.success) {
             setError('root', {
                 type: 'server',
-                message: result.response?.message || LOGIN_FAIL,
+                message: t('auth.login.login_fail'),
             });
             return;
         }
@@ -83,8 +78,12 @@ function RouteComponent() {
                 <div className="h-2 bg-[#4a6fa5] w-full"></div>
                 <div className="p-8">
                     <div className="text-center mb-8">
-                        <h2 className="text-3xl font-bold text-slate-800">{SIGN_IN}</h2>
-                        <p className="mt-2 text-sm text-slate-500">{ACCESS_ACCOUNT}</p>
+                        <h2 className="text-3xl font-bold text-slate-800">
+                            {t('auth.login.sign_in')}
+                        </h2>
+                        <p className="mt-2 text-sm text-slate-500">
+                            {t('auth.login.access_account')}
+                        </p>
                     </div>
 
                     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
@@ -94,7 +93,7 @@ function RouteComponent() {
                                     key={input.name}
                                     type={input.type}
                                     placeholder={input.placeholder}
-                                    label={input.label}
+                                    label={t(input.label)}
                                     name={input.name}
                                     register={register}
                                     error={errors[input.name as keyof FormFields]}
@@ -109,13 +108,13 @@ function RouteComponent() {
                                 to={REGISTER}
                                 className="text-sm font-medium text-[#4a6fa5] hover:text-cyan-600 transition-colors"
                             >
-                                {SIGN_UP}
+                                {t('auth.login.sign_up')}
                             </Link>
                             <Link
                                 to={ROOT}
                                 className="text-sm font-medium text-slate-400 hover:text-slate-600 transition-colors"
                             >
-                                {FORGOT_PASSWORD}
+                                {t('auth.login.forgot_password')}
                             </Link>
                         </div>
 
@@ -123,7 +122,7 @@ function RouteComponent() {
                             type="submit"
                             className="w-full btn bg-cyan-400 hover:bg-cyan-500 border-none text-white text-lg font-normal h-12 mt-6 shadow-sm"
                         >
-                            {SUBMIT}
+                            {t('general.submit')}
                         </button>
                     </form>
                 </div>

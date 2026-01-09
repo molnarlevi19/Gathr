@@ -8,27 +8,23 @@ import {useAuthStore} from '../../stores/authStore.ts';
 import 'react-toastify/dist/ReactToastify.css';
 import {registerInputFields} from '../../components/form/registerInputFields.ts';
 import {REGISTRATION_FAIL} from '@common/constants/errors.ts';
-import {
-    ALREADY_REGISTERED,
-    COMPANY_MAIN_TAG,
-    COMPANY_NAME,
-    COMPANY_SECONDARY_TAG,
-    REGISTRATION,
-    SUBMIT,
-} from '@common/constants/constants.ts';
+import {COMPANY_NAME} from '@common/constants/constants.ts';
 import type {RegisterInputField} from '@/client/src/types/RegisterInputField.ts';
 import {redirect} from '@/client/src/utils/utils.ts';
 import {LOGIN} from '@common/constants/routeNames.ts';
+import {useTranslation} from 'react-i18next';
+import {useMemo} from 'react';
 
 export const Route = createFileRoute('/_guest/register')({
     component: RouteComponent,
 });
 
-const userRegisterSchema = zodSchemas().registerSchema;
-type FormFields = z.infer<typeof userRegisterSchema>;
-
 function RouteComponent() {
+    const {t} = useTranslation();
     const router: AnyRouter = useRouter();
+
+    const userRegisterSchema = useMemo(() => zodSchemas(t).registerSchema, [t]);
+    type FormFields = z.infer<typeof userRegisterSchema>;
 
     const {
         register,
@@ -84,10 +80,10 @@ function RouteComponent() {
                 </h1>
                 <div className="relative z-10 mt-8 space-y-3 animate-fade-in-up">
                     <p className="text-cyan-50 text-xl font-semibold tracking-wide drop-shadow-sm">
-                        {COMPANY_MAIN_TAG}
+                        {t('auth.register.company_tag')}
                     </p>
                     <p className="text-cyan-200/80 text-sm font-medium leading-relaxed max-w-xs mx-auto">
-                        {COMPANY_SECONDARY_TAG}
+                        {t('auth.register.company_second_tag')}
                     </p>
                 </div>
             </div>
@@ -100,7 +96,7 @@ function RouteComponent() {
 
                     <div className="p-8">
                         <h1 className="text-3xl font-bold text-center mb-8 text-slate-800">
-                            {REGISTRATION}
+                            {t('auth.register.registration')}
                         </h1>
 
                         <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
@@ -109,7 +105,7 @@ function RouteComponent() {
                                     key={input.name}
                                     type={input.type}
                                     placeholder={input.placeholder}
-                                    label={input.label}
+                                    label={t(input.label)}
                                     name={input.name}
                                     register={register}
                                     error={errors[input.name as keyof FormFields]}
@@ -123,7 +119,7 @@ function RouteComponent() {
                                     to={LOGIN}
                                     className="text-sm font-medium text-[#4a6fa5] hover:text-cyan-600 transition-colors"
                                 >
-                                    {ALREADY_REGISTERED}
+                                    {t('auth.register.already_registered')}
                                 </Link>
                             </div>
 
@@ -132,7 +128,7 @@ function RouteComponent() {
                                     type="submit"
                                     className="btn btn-primary bg-cyan-400 hover:bg-cyan-500 border-none btn-lg text-lg font-normal h-14 w-full shadow-lg shadow-cyan-800/20"
                                 >
-                                    {SUBMIT}
+                                    {t('general.submit')}
                                 </button>
                             </div>
                         </form>
