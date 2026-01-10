@@ -6,6 +6,28 @@
     "get_language_fail": "Abrufen der Sprachen fehlgeschlagen",
     "unexpected_error": "Unerwarteter Fehler"
   },
+  "ui": {
+    "page": {
+      "index": {
+        "main": "Alles, was Sie brauchen, um Ihre Community mit Gathr zu vereinen.",
+        "tag": "Gathr schließt die Lücke zwischen Eventmanagement und Mitgliederbindung.\nUnsere All-in-One-Plattform ermöglicht es führenden europäischen Verbänden und Organisationen, ihre Wirkung durch nahtlose Registrierung, integriertes Fundraising und intelligentes Datenmanagement zu steigern.",
+        "find_event": "Event finden",
+        "create_event": "Event erstellen",
+        "fundraiser": "Fundraising",
+        "membership": "Mitgliedschaft",
+        "top_events": "Meistverkaufte Events",
+        "get_ticket": "Get Ticket",
+        "let_discover": "Lassen Sie uns entdecken!",
+        "get_ticket": "Ticket sichern",
+        "sport": "Sport",
+        "concerts": "Konzerte",
+        "corporate": "Firmenveranstaltungen",
+        "fundraisers": "Spendenaktionen",
+        "education": "Bildung",
+        "entertainment": "Unterhaltung"
+      }
+    }
+  },
   "auth": {
     "user_exists": "Ein Benutzer mit dieser E-Mail-Adresse existiert bereits",
     "user_cant_register": "Benutzer konnte nicht registriert werden",

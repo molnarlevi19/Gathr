@@ -6,6 +6,27 @@
     "get_language_fail": "La aplicación no pudo obtener los idiomas",
     "unexpected_error": "Error inesperado"
   },
+  "ui": {
+    "page": {
+      "index": {
+        "main": "Todo lo que necesitas para reunir a tu comunidad con Gathr.",
+        "tag": "Gathr cierra la brecha entre la gestión de eventos y el compromiso de los miembros.\nNuestra plataforma integral permite a las principales federaciones y organizaciones de Europa escalar su impacto mediante registros fluidos, recaudación de fondos integrada y gestión de datos inteligente.",
+        "find_event": "Buscar evento",
+        "create_event": "Crear evento",
+        "fundraiser": "Recaudación de fondos",
+        "membership": "Membresía",
+        "top_events": "Eventos más vendidos",
+        "let_discover": "¡Vamos a descubrir!",
+        "get_ticket": "Obtener entrada",
+        "sport": "Deporte",
+        "concerts": "Conciertos",
+        "corporate": "Corporativo",
+        "fundraisers": "Recaudaciones de fondos",
+        "education": "Educación",
+        "entertainment": "Entretenimiento"
+      }
+    }
+  },
   "auth": {
     "user_exists": "Ya existe un usuario con este correo electrónico",
     "user_cant_register": "No se pudo registrar al usuario",

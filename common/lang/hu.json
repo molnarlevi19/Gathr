@@ -6,6 +6,27 @@
     "get_language_fail": "Application failed to retrieve languages",
     "unexpected_error": "Váratlan hiba"
   },
+  "ui": {
+    "page": {
+      "index": {
+        "main": "Minden, amire szüksége van közössége összehozásához a Gathr segítségével.",
+        "tag": "A Gathr áthidalja a szakadékot a rendezvényszervezés és a tagok bevonása között.\nIntegrált platformunk lehetővé teszi Európa vezető szövetségei és szervezetei számára, hogy növeljék hatásukat a zökkenőmentes regisztráció, az integrált adománygyűjtés és az intelligens adatkezelés révén.",
+        "find_event": "Esemény keresése",
+        "create_event": "Esemény létrehozása",
+        "fundraiser": "Adománygyűjtés",
+        "membership": "Tagság",
+        "top_events": "Legnépszerűbb események",
+        "get_ticket": "Jegyvásárlás",
+        "let_discover": "Fedezz fel!",
+        "sport": "Sport",
+        "concerts": "Koncertek",
+        "corporate": "Vállalati",
+        "fundraisers": "Adománygyűjtők",
+        "education": "Oktatás",
+        "entertainment": "Szórakozás"
+      }
+    }
+  },
   "auth": {
     "user_exists": "Ezzel az e-mail címmel már létezik felhasználó",
     "user_cant_register": "A felhasználót nem sikerült regisztrálni",

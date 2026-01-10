@@ -12,6 +12,7 @@ export const LANGUAGE = '/language';
 export const LOGOUT = '/logout';
 export const ROOT = '/';
 export const EVENT_ROUTE = '/event';
+export const EVENT_CREATE_ROUTE = '/event/create';
 export const FUNDRAISER_ROUTE = '/fundraiser';
 export const MEMBERSHIP_ROUTE = '/membership';
 export const ABOUT_ROUTE = '/about';

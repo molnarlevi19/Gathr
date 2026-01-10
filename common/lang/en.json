@@ -6,6 +6,26 @@
     "get_language_fail": "Application failed to retrieve languages",
     "unexpected_error": "Unexpected error"
   },
+  "ui": {
+    "page": {
+      "index": {
+        "main": "Everything you need to Gathr your community.",
+        "tag": "Gathr bridges the gap between event management and member engagement.\n                        Our all-in-one platform empowers Europe's leading federations and organizations\n                        to scale their impact through seamless registration, integrated fundraising,\n                        and intelligent data management.",
+        "find_event": "Find event",
+        "create_event": "Create event",
+        "fundraiser": "Fundraising",
+        "membership": "Membership",
+        "top_events": "Top selling events",
+        "let_discover": "Let's discover!",
+        "sport": "Sport",
+        "concerts": "Concerts",
+        "corporate": "Corporate",
+        "fundraisers": "Fundraisers",
+        "education": "Education",
+        "entertainment": "Entertainment"
+      }
+    }
+  },
   "auth": {
     "user_exists": "User with this email already exists",
     "user_cant_register": "User couldn't be registered",
