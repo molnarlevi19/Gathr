@@ -16,7 +16,6 @@
         "fundraiser": "Fundraising",
         "membership": "Mitgliedschaft",
         "top_events": "Meistverkaufte Events",
-        "get_ticket": "Get Ticket",
         "let_discover": "Lassen Sie uns entdecken!",
         "get_ticket": "Ticket sichern",
         "sport": "Sport",
@@ -25,6 +24,16 @@
         "fundraisers": "Spendenaktionen",
         "education": "Bildung",
         "entertainment": "Unterhaltung"
+      },
+      "membership": {
+        "main_tag": "Preise, die mit Ihrem Team wachsen",
+        "secondary_tag": "Wählen Sie einen erschwinglichen Plan mit den besten Funktionen, um Ihr Publikum zu begeistern und den Umsatz zu steigern.",
+        "starter_title": "Starter",
+        "starter_desc": "Entwickelt für Einzelpersonen. Entdecken Sie kommende Veranstaltungen und Spendenaktionen, finden Sie, was Sie begeistert, und registrieren Sie sich, um sofort Tickets zu buchen.",
+        "pro_title": "Pro",
+        "pro_desc": "Entwickelt für wachsende Teams und lokale Organisatoren. Veranstalten Sie eigene Events und Spendenaktionen, binden Sie Ihre Community mit leistungsstarken Management-Tools ein und verfolgen Sie Ticketverkäufe in Echtzeit.",
+        "enterprise_title": "Enterprise",
+        "enterprise_desc": "Entwickelt für große Organisationen und Unternehmen. Skalieren Sie Ihre Abläufe mit fortschrittlicher Zusammenarbeit, greifen Sie auf tiefe Einblicke in die Performance zu und nutzen Sie maßgeschneiderte Tools für maximale Reichweite."
       }
     }
   },

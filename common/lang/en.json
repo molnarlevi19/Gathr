@@ -10,7 +10,7 @@
     "page": {
       "index": {
         "main": "Everything you need to Gathr your community.",
-        "tag": "Gathr bridges the gap between event management and member engagement.\n                        Our all-in-one platform empowers Europe's leading federations and organizations\n                        to scale their impact through seamless registration, integrated fundraising,\n                        and intelligent data management.",
+        "tag": "Gathr bridges the gap between event management and member engagement. Our all-in-one platform empowers Europe's leading federations and organizations to scale their impact through seamless registration, integrated fundraising, and intelligent data management.",
         "find_event": "Find event",
         "create_event": "Create event",
         "fundraiser": "Fundraising",
@@ -23,6 +23,16 @@
         "fundraisers": "Fundraisers",
         "education": "Education",
         "entertainment": "Entertainment"
+      },
+      "membership": {
+        "main_tag": "Pricing that grows with your team",
+        "secondary_tag": "Choose an affordable plan that’s packed with the best features for engaging your audience and driving sales.",
+        "starter_title": "Starter",
+        "starter_desc": "Designed for individuals. Explore upcoming events and fundraisers, find what excites you, and register to start booking your tickets instantly.",
+        "pro_title": "Pro",
+        "pro_desc": "Designed for growing teams and local organizers. Host your own events and fundraisers, engage your community with powerful management tools, and track your ticket sales in real-time.",
+        "enterprise_title": "Enterprise",
+        "enterprise_desc": "Designed for high-volume organizations and enterprises. Scale your operations with advanced collaboration, access deep performance insights, and unlock custom tools to maximize your audience reach."
       }
     }
   },

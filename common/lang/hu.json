@@ -24,6 +24,16 @@
         "fundraisers": "Adománygyűjtők",
         "education": "Oktatás",
         "entertainment": "Szórakozás"
+      },
+      "membership": {
+        "main_tag": "Árazás, amely együtt nő a csapatoddal",
+        "secondary_tag": "Válassz egy megfizethető csomagot, amely tele van a legjobb funkciókkal a közönséged megszólításához és az eladások növeléséhez.",
+        "starter_title": "Starter",
+        "starter_desc": "Egyének számára tervezve. Fedezz fel közelgő eseményeket és adománygyűjtéseket, találd meg, ami lázba hoz, és regisztrálj, hogy azonnal foglalhasd jegyeidet.",
+        "pro_title": "Pro",
+        "pro_desc": "Növekvő csapatoknak és helyi szervezőknek tervezve. Szervezz saját eseményeket és adománygyűjtéseket, vond be a közösségedet hatékony kezelőeszközökkel, és kövesd nyomon jegyeladásaidat valós időben.",
+        "enterprise_title": "Enterprise",
+        "enterprise_desc": "Nagy forgalmú szervezeteknek és vállalatoknak tervezve. Skálázd működésedet fejlett együttműködési lehetőségekkel, férj hozzá mélyreható teljesítményelemzésekhez, és használj egyedi eszközöket elérésed maximalizálásához."
       }
     }
   },

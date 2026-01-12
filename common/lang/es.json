@@ -24,6 +24,16 @@
         "fundraisers": "Recaudaciones de fondos",
         "education": "Educación",
         "entertainment": "Entretenimiento"
+      },
+      "membership": {
+        "main_tag": "Une tarification qui évolue avec votre équipe",
+        "secondary_tag": "Choisissez un forfait abordable, doté des meilleures fonctionnalités pour engager votre public et stimuler vos ventes.",
+        "starter_title": "Starter",
+        "starter_desc": "Conçu pour les particuliers. Découvrez les événements et collectes de fonds à venir, trouvez ce qui vous passionne et inscrivez-vous pour réserver vos billets instantanément.",
+        "pro_title": "Pro",
+        "pro_desc": "Conçu pour les équipes en croissance et les organisateurs locaux. Organisez vos propres événements et collectes de fonds, engagez votre communauté avec des outils de gestion puissants et suivez vos ventes de billets en temps réel.",
+        "enterprise_title": "Enterprise",
+        "enterprise_desc": "Conçu pour les organisations et entreprises à fort volume. Développez vos opérations avec une collaboration avancée, accédez à des analyses de performance approfondies et débloquez des outils personnalisés pour maximiser votre portée."
       }
     }
   },
