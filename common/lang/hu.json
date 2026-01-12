@@ -34,6 +34,33 @@
         "pro_desc": "Növekvő csapatoknak és helyi szervezőknek tervezve. Szervezz saját eseményeket és adománygyűjtéseket, vond be a közösségedet hatékony kezelőeszközökkel, és kövesd nyomon jegyeladásaidat valós időben.",
         "enterprise_title": "Enterprise",
         "enterprise_desc": "Nagy forgalmú szervezeteknek és vállalatoknak tervezve. Skálázd működésedet fejlett együttműködési lehetőségekkel, férj hozzá mélyreható teljesítményelemzésekhez, és használj egyedi eszközöket elérésed maximalizálásához."
+      },
+      "about": {
+        "main_tag": "Minden nagyszerű kapcsolat egy találkozási ponttal kezdődik.",
+        "main_sub_1": "A Gathr azért jött létre, hogy lebontsa a korlátokat az események szervezői és közönségük között. Hiszünk abban, hogy egy esemény kezelése ugyanolyan hálát adó feladat kellene, hogy legyen, mint a részvétel.",
+        "main_sub_2": "Találd meg a közösséged: Dinamikus felfedező eszközeinkkel soha nem maradsz le semmiről. Egyszerűen szűrj kategóriák és helyszínek szerint, hogy megtaláld, hová tartozol ezen a hétvégén.",
+        "main_sub_3": "Csatlakozz az ügyhöz: Egyszerű jegyvásárlás. A belépésen túl a Gathr támogatja az adománygyűjtéseket és a többhelyszínes élményeket is, így minden eddiginél könnyebb egy nagyobb cél részévé válni.",
+        "main_sub_4": "Alkotóknak tervezve: A szervezői műszerfal egy professzionális produkciós csapat erejét adja a zsebedbe. A létrehozástól a befejezésig teljes CRUD (kezelési) jogosultságod van a magabiztos vezetéshez.",
+        "second_section_main": "Megváltoztatjuk az emberek kapcsolódási módját",
+        "second_section_sub": "Platformunk közös élményeken és jelentőségteljes interakciókon keresztül hozza össze az embereket világszerte.",
+        "third_section_main": "Küldetésünk",
+        "third_section_sub": "Minden egyént képessé tenni arra, hogy tartós kapcsolatokat építsen és erősítse a közösségi érzést a digitális világban.",
+        "fourth_section_main": "Értékeink",
+        "fourth_section_sub": "Hiszünk abban, hogy a legjobb munka akkor születik, ha az embereket, az átláthatóságot és a folyamatos fejlődést helyezzük előtérbe.",
+        "values_section_main_01": "Légy világszínvonalú",
+        "values_section_sub_01": "Megszállottjai vagyunk a minőségnek és a részleteknek, biztosítva, hogy minden, amit építünk, megfeleljen a legmagasabb elvárásoknak.",
+        "values_section_main_02": "Oszd meg minden tudásod",
+        "values_section_sub_02": "Légy világszínvonalú",
+        "values_section_main_03": "Folyamatos tanulás",
+        "values_section_sub_03": "A világ gyorsan mozog, és mi is. Öleljük a kíváncsiságot, és biztosítjuk az erőforrásokat az új készségek elsajátításához.",
+        "values_section_main_04": "Légy támogató",
+        "values_section_sub_04": "A siker csapatsport. Együtt ünnepeljük a győzelmeket, és átsegítjük egymást minden nehézségen.",
+        "values_section_main_05": "Vállalj felelősséget",
+        "values_section_sub_05": "A tulajdonosi szemlélet viszi előre a fejlődést. Büszkék vagyunk a munkánkra, és felelősséget vállalunk a hatásunkért.",
+        "values_section_main_06": "Élvezd a pihenést",
+        "values_section_sub_06": "A feltöltődés elengedhetetlen a kreativitáshoz. Tiszteletben tartjuk mindenki idejét és határait a munkán kívül.",
+        "team_main": "Csapatunk",
+        "team_sub": "Ismerd meg a színfalak mögötti elkötelezett álmodozókat és építőket, akik nap mint nap valóra váltják víziónkat."
       }
     }
   },

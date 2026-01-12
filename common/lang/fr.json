@@ -34,6 +34,33 @@
         "pro_desc": "Conçu pour les équipes en croissance et les organisateurs locaux. Organisez vos propres événements et collectes de fonds, engagez votre communauté avec des outils de gestion puissants et suivez vos ventes de billets en temps réel.",
         "enterprise_title": "Enterprise",
         "enterprise_desc": "Conçu pour les organisations et entreprises à fort volume. Développez vos opérations avec une collaboration avancée, accédez à des analyses de performance approfondies et débloquez des outils personnalisés pour maximiser votre portée."
+      },
+      "about": {
+        "main_tag": "Chaque belle rencontre commence par un lieu de rassemblement.",
+        "main_sub_1": "Gathr a été créé pour briser les barrières entre les créateurs d'événements et leur public. Nous pensons que gérer un événement devrait être aussi gratifiant que d'y participer.",
+        "main_sub_2": "Trouvez votre communauté : Nos outils de découverte dynamiques vous permettent de ne rien manquer. Filtrez facilement par catégorie et par lieu pour trouver votre place ce week-end.",
+        "main_sub_3": "Rejoignez la cause : La billetterie simplifiée. Au-delà de l'entrée, Gathr soutient les collectes de fonds et les expériences multi-sites, facilitant plus que jamais votre participation à un projet d'envergure.",
+        "main_sub_4": "Créé pour les créateurs : Votre tableau de bord d'organisateur met la puissance d'une équipe de production professionnelle dans votre poche. De la création à la réalisation, vous disposez de toutes les capacités de gestion (CRUD) pour diriger en toute confiance.",
+        "second_section_main": "Nous changeons la façon dont les gens se connectent",
+        "second_section_sub": "Notre plateforme rassemble les individus à travers des expériences partagées et des interactions significatives partout dans le monde.",
+        "third_section_main": "Notre mission",
+        "third_section_sub": "Donner à chaque individu les moyens de bâtir des relations durables et de favoriser un sentiment de communauté dans un monde axé sur le numérique.",
+        "fourth_section_main": "Nos valeurs",
+        "fourth_section_sub": "Nous pensons que le meilleur travail est accompli lorsque nous donnons la priorité aux personnes, à la transparence et à la croissance constante.",
+        "values_section_main_01": "Visez l'excellence",
+        "values_section_sub_01": "Nous sommes obsédés par la qualité et le détail, garantissant que tout ce que nous construisons répond aux normes les plus élevées.",
+        "values_section_main_02": "Partagez tout ce que vous savez",
+        "values_section_sub_02": "Visez l'excellence",
+        "values_section_main_03": "Apprendre toujours",
+        "values_section_sub_03": "Le monde bouge vite, et nous aussi. Nous encourageons la curiosité et fournissons les ressources nécessaires pour maîtriser de nouvelles compétences.",
+        "values_section_main_04": "Soyez solidaire",
+        "values_section_sub_04": "Le succès est un sport d'équipe. Nous célébrons les victoires ensemble et nous nous soutenons dans chaque défi.",
+        "values_section_main_05": "Prenez vos responsabilités",
+        "values_section_sub_05": "L'esprit de propriété stimule le progrès. Nous sommes fiers de notre travail et nous nous portons garants de notre impact.",
+        "values_section_main_06": "Profitez du temps libre",
+        "values_section_sub_06": "Se ressourcer est essentiel à la créativité. Nous respectons le temps et les limites de chacun en dehors du travail.",
+        "team_main": "Notre équipe",
+        "team_sub": "Rencontrez les rêveurs et les bâtisseurs passionnés qui, en coulisses, font de notre vision une réalité chaque jour."
       }
     }
   },

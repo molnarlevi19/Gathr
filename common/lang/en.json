@@ -33,6 +33,33 @@
         "pro_desc": "Designed for growing teams and local organizers. Host your own events and fundraisers, engage your community with powerful management tools, and track your ticket sales in real-time.",
         "enterprise_title": "Enterprise",
         "enterprise_desc": "Designed for high-volume organizations and enterprises. Scale your operations with advanced collaboration, access deep performance insights, and unlock custom tools to maximize your audience reach."
+      },
+      "about": {
+        "main_tag": "Every great connection starts with a place to gather.",
+        "main_sub_1": "Gathr was created to remove the barriers between event creators and their audiences. We believe that managing an event should be as rewarding as attending one.",
+        "main_sub_2": "Find Your People: Our dynamic discovery tools make sure you never miss a beat. Easily sort through categories and locations to find where you belong this weekend.",
+        "main_sub_3": "Join the Cause: Ticketing made simple. Beyond just entry, Gathr supports fundraisers and multi-venue experiences, making it easier than ever to be part of something bigger.",
+        "main_sub_4": "Created for Creators: Our organizer dashboard gives you the power of a professional production team in your pocket. From creation to completion, you have the total CRUD capabilities to lead with confidence.",
+        "second_section_main": "We’re changing the way people connect",
+        "second_section_sub": "Our platform brings people together through shared experiences and meaningful interactions across the globe.",
+        "third_section_main": "Our mission",
+        "third_section_sub": "To empower every individual to build lasting relationships and foster a sense of community in a digital-first world.",
+        "fourth_section_main": "Our values",
+        "fourth_section_sub": "We believe that the best work happens when we prioritize people, transparency, and constant growth.",
+        "values_section_main_01": "Be world-class",
+        "values_section_sub_01": "We’re obsessive about quality and detail, ensuring everything we build meets the highest standards.",
+        "values_section_main_02": "Share everything you know",
+        "values_section_sub_02": "Be world-class",
+        "values_section_main_03": "Always learning",
+        "values_section_sub_03": "The world moves fast, and so do we. We embrace curiosity and provide the resources to master new skills.",
+        "values_section_main_04": "Be supportive",
+        "values_section_sub_04": "Success is a team sport. We celebrate wins together and lift each other through every challenge.",
+        "values_section_main_05": "Take responsibility",
+        "values_section_sub_05": "Ownership drives progress. We take pride in our work and hold ourselves accountable for our impact.",
+        "values_section_main_06": "Enjoy downtime",
+        "values_section_sub_06": "Recharging is essential to creativity. We respect everyone’s time and boundaries outside of work.",
+        "team_main": "Our team",
+        "team_sub": "Meet the dedicated dreamers and builders behind the scenes who make our vision a reality every day."
       }
     }
   },

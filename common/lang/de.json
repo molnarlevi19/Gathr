@@ -34,6 +34,33 @@
         "pro_desc": "Entwickelt für wachsende Teams und lokale Organisatoren. Veranstalten Sie eigene Events und Spendenaktionen, binden Sie Ihre Community mit leistungsstarken Management-Tools ein und verfolgen Sie Ticketverkäufe in Echtzeit.",
         "enterprise_title": "Enterprise",
         "enterprise_desc": "Entwickelt für große Organisationen und Unternehmen. Skalieren Sie Ihre Abläufe mit fortschrittlicher Zusammenarbeit, greifen Sie auf tiefe Einblicke in die Performance zu und nutzen Sie maßgeschneiderte Tools für maximale Reichweite."
+      },
+      "about": {
+        "main_tag": "Jede große Verbindung beginnt mit einem Ort der Zusammenkunft.",
+        "main_sub_1": "Gathr wurde ins Leben gerufen, um die Barrieren zwischen Event-Veranstaltern und ihrem Publikum abzubauen. Wir glauben, dass das Management eines Events genauso lohnend sein sollte wie die Teilnahme daran.",
+        "main_sub_2": "Finde deine Leute: Unsere dynamischen Discovery-Tools sorgen dafür, dass du nichts verpasst. Sortiere einfach nach Kategorien und Standorten, um herauszufinden, wo du dieses Wochenende hingehörst.",
+        "main_sub_3": "Setz dich für eine Sache ein: Ticketing einfach gemacht. Über den bloßen Einlass hinaus unterstützt Gathr Spendenaktionen und Multi-Venue-Erlebnisse. Es war noch nie so einfach, Teil von etwas Größerem zu sein.",
+        "main_sub_4": "Von Creatoren für Creatoren: Dein Veranstalter-Dashboard bündelt die Kraft eines professionellen Produktionsteams in deiner Hosentasche. Von der Erstellung bis zum Abschluss hast du die vollen CRUD-Funktionen, um souverän zu führen.",
+        "second_section_main": "Wir verändern die Art und Weise, wie Menschen sich verbinden",
+        "second_section_sub": "Unsere Plattform bringt Menschen durch gemeinsame Erlebnisse und bedeutungsvolle Interaktionen weltweit zusammen.",
+        "third_section_main": "Unsere Mission",
+        "third_section_sub": "Jeden Einzelnen zu befähigen, dauerhafte Beziehungen aufzubauen und den Gemeinschaftssinn in einer digital geprägten Welt zu fördern.",
+        "fourth_section_main": "Unsere Werte",
+        "fourth_section_sub": "Wir glauben, dass die beste Arbeit entsteht, wenn wir Menschen, Transparenz und ständiges Wachstum in den Vordergrund stellen.",
+        "values_section_main_01": "Weltklasse sein",
+        "values_section_sub_01": "Wir sind besessen von Qualität und Details und stellen sicher, dass alles, was wir bauen, den höchsten Standards entspricht.",
+        "values_section_main_02": "Teile alles, was du weißt",
+        "values_section_sub_02": "Weltklasse sein",
+        "values_section_main_03": "Immer lernend",
+        "values_section_sub_03": "Die Welt bewegt sich schnell, und wir uns auch. Wir fördern Neugier und stellen die Ressourcen bereit, um neue Fähigkeiten zu erlernen.",
+        "values_section_main_04": "Unterstützend sein",
+        "values_section_sub_04": "Erfolg ist ein Teamsport. Wir feiern gemeinsam Siege und unterstützen uns gegenseitig bei jeder Herausforderung.",
+        "values_section_main_05": "Verantwortung übernehmen",
+        "values_section_sub_05": "Eigenverantwortung treibt den Fortschritt voran. Wir sind stolz auf unsere Arbeit und stehen für unsere Wirkung ein.",
+        "values_section_main_06": "Auszeiten genießen",
+        "values_section_sub_06": "Auftanken ist wichtig für die Kreativität. Wir respektieren die Zeit und die Grenzen jedes Einzelnen außerhalb der Arbeit.",
+        "team_main": "Unser Team",
+        "team_sub": "Lerne die engagierten Träumer und Macher hinter den Kulissen kennen, die unsere Vision jeden Tag Wirklichkeit werden lassen."
       }
     }
   },
