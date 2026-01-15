@@ -1,7 +1,7 @@
 import {TransactionClient} from 'src/types/PrismaTransaction';
 import {faker} from '@faker-js/faker/locale/en';
-import {getRandomElement} from '@utils/utils';
 import {MemberRole} from '@prisma/client';
+import {getRandomElement} from '@utils/helpers';
 
 export async function organizationSeed(tx: TransactionClient, userId: number, typeIds: number[]) {
     const randomTypeId = getRandomElement(typeIds);

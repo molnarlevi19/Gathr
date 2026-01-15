@@ -1,5 +1,4 @@
 import prisma from '../src/utils/prisma';
-import {getRandomElement} from '@utils/utils';
 import {TransactionClient} from '../src/types/PrismaTransaction';
 import {clearDatabase} from './seed/utils';
 import {seedCurrencies, seedOrganizationTypes, seedTags, CurrencyData} from './seed/static';
@@ -20,6 +19,7 @@ import {
     SEEDING_TAGS,
     START_DATABASE_SEED,
 } from '@common/constants/seed';
+import {getRandomElement} from '@utils/helpers';
 
 async function main() {
     console.log(START_DATABASE_SEED);

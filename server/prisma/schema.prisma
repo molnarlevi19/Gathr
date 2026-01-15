@@ -141,7 +141,7 @@ model Organization {
 model OrganizationMember {
   id              Int          @id @db.UnsignedInt @default(autoincrement())
   organization_id Int          @db.UnsignedInt
-  organization    Organization @relation(fields: [organization_id], references: [id])
+  organization    Organization @relation(fields: [organization_id], references: [id], onDelete: Cascade)
   user_id         Int          @db.UnsignedInt
   user            User         @relation(fields: [user_id], references: [id])
   role            MemberRole
@@ -160,7 +160,7 @@ model Event {
   category              EventCategory
   is_public             Boolean                     @default(false)
   organization_id       Int                         @db.UnsignedInt
-  organization          Organization                @relation(fields: [organization_id], references: [id])
+  organization          Organization                @relation(fields: [organization_id], references: [id], onDelete: Cascade)
   supported_fundraisers FundraiserSupportingEvent[]
   event_occurrences     EventOccurrences[]
   tags                  EventTag[]
@@ -176,7 +176,7 @@ model EventUserResponse {
   user_id             Int              @db.UnsignedInt
   user                User             @relation(fields: [user_id], references: [id])
   event_occurrence_id Int              @db.UnsignedInt
-  event_occurrence    EventOccurrences @relation(fields: [event_occurrence_id], references: [id])
+  event_occurrence    EventOccurrences @relation(fields: [event_occurrence_id], references: [id], onDelete: Cascade)
   response_type       ResponseType
   created_at          DateTime         @default(now())
   updated_at          DateTime         @updatedAt
@@ -190,7 +190,7 @@ model EventOccurrences {
   description     String              @db.Text
   price           Int
   event_id        Int                 @db.UnsignedInt
-  event           Event               @relation(fields: [event_id], references: [id])
+  event           Event               @relation(fields: [event_id], references: [id], onDelete: Cascade)
   status          EventStatus
   location        String              @db.VarChar(50)
   ticket_quota    Int
@@ -212,9 +212,9 @@ model EventOccurrences {
 model FundraiserSupportingEvent {
   id            Int         @id @db.UnsignedInt @default(autoincrement())
   event_id      Int         @db.UnsignedInt
-  event         Event?      @relation(fields: [event_id], references: [id])
+  event         Event?      @relation(fields: [event_id], references: [id], onDelete: Cascade)
   fundraiser_id Int         @db.UnsignedInt
-  fundraiser    Fundraiser? @relation(fields: [fundraiser_id], references: [id])
+  fundraiser    Fundraiser? @relation(fields: [fundraiser_id], references: [id], onDelete: Cascade)
   created_at    DateTime    @default(now())
   updated_at    DateTime    @updatedAt
 }
@@ -224,7 +224,7 @@ model Ticket {
   price                Int
   ticket_code          String           @unique
   event_occurrences_id Int              @db.UnsignedInt
-  event_occurrence     EventOccurrences @relation(fields: [event_occurrences_id], references: [id])
+  event_occurrence     EventOccurrences @relation(fields: [event_occurrences_id], references: [id], onDelete: Cascade)
   purchase_date        DateTime
   user_id              Int              @db.UnsignedInt
   user                 User             @relation(fields: [user_id], references: [id])
@@ -254,11 +254,11 @@ model Currency {
 model Donation {
   id                    Int            @id @db.UnsignedInt @default(autoincrement())
   fundraiser_id         Int            @db.UnsignedInt
-  fundraiser            Fundraiser     @relation(fields: [fundraiser_id], references: [id])
+  fundraiser            Fundraiser     @relation(fields: [fundraiser_id], references: [id], onDelete: Cascade)
   donor_user_id         Int?           @db.UnsignedInt
   donor_user            User?          @relation("UserDonations", fields: [donor_user_id], references: [id])
   donor_organization_id Int?           @db.UnsignedInt
-  donor_organization    Organization?  @relation("OrganizationDonations", fields: [donor_organization_id], references: [id])
+  donor_organization    Organization?  @relation("OrganizationDonations", fields: [donor_organization_id], references: [id], onDelete: Cascade)
   amount                Int
   message               String
   is_anonymous          Boolean
@@ -287,7 +287,7 @@ model Fundraiser {
   user_id              Int?                        @db.UnsignedInt
   creator              User?                       @relation(fields: [user_id], references: [id])
   organization_id      Int                         @db.UnsignedInt
-  organization_creator Organization                @relation(fields: [organization_id], references: [id])
+  organization_creator Organization                @relation(fields: [organization_id], references: [id], onDelete: Cascade)
   currency_code        String                      @db.VarChar(3)
   currency             Currency                    @relation(fields: [currency_code], references: [code])
   supporting_events    FundraiserSupportingEvent[]
@@ -334,7 +334,7 @@ model UserImage {
 model EventImage {
   id         Int      @id @db.UnsignedInt @default(autoincrement())
   event_id   Int      @db.UnsignedInt
-  event      Event    @relation(fields: [event_id], references: [id])
+  event      Event    @relation(fields: [event_id], references: [id], onDelete: Cascade)
   image_id   Int      @db.UnsignedInt
   image      Image    @relation(fields: [image_id], references: [id])
   created_at DateTime @default(now())
@@ -346,7 +346,7 @@ model EventImage {
 model FundraiserImage {
   id            Int        @id @db.UnsignedInt @default(autoincrement())
   fundraiser_id Int        @db.UnsignedInt
-  fundraiser    Fundraiser @relation(fields: [fundraiser_id], references: [id])
+  fundraiser    Fundraiser @relation(fields: [fundraiser_id], references: [id], onDelete: Cascade)
   image_id      Int        @db.UnsignedInt
   image         Image      @relation(fields: [image_id], references: [id])
   created_at    DateTime   @default(now())
@@ -358,7 +358,7 @@ model FundraiserImage {
 model OrganizationImage {
   id              Int          @id @db.UnsignedInt @default(autoincrement())
   organization_id Int          @db.UnsignedInt
-  organization    Organization @relation(fields: [organization_id], references: [id])
+  organization    Organization @relation(fields: [organization_id], references: [id], onDelete: Cascade)
   image_id        Int          @db.UnsignedInt
   image           Image        @relation(fields: [image_id], references: [id])
   created_at      DateTime     @default(now())
@@ -378,7 +378,7 @@ model Tag {
 
 model EventTag {
   event_id      Int      @db.UnsignedInt
-  event         Event    @relation(fields: [event_id], references: [id])
+  event         Event    @relation(fields: [event_id], references: [id], onDelete: Cascade)
   tag_id        Int      @db.UnsignedInt
   tag           Tag      @relation(fields: [tag_id], references: [id])
   display_order Int      @default(0)
@@ -389,7 +389,7 @@ model EventTag {
 
 model FundraiserTag {
   fundraiser_id Int        @db.UnsignedInt
-  fundraiser    Fundraiser @relation(fields: [fundraiser_id], references: [id])
+  fundraiser    Fundraiser @relation(fields: [fundraiser_id], references: [id], onDelete: Cascade)
   tag_id        Int        @db.UnsignedInt
   tag           Tag        @relation(fields: [tag_id], references: [id])
   display_order Int        @default(0)

@@ -1,16 +1,8 @@
 import {ZodError} from 'zod';
-import {ARRAY_CANT_BE_EMPTY, VALIDATION_FAIL} from '@common/constants/errors';
-import {UNPROCESSABLE_CONTENT_STATUS} from '@common/constants/statusCodes';
-import {Response} from 'express';
+import {INVALID_ID, REQUIRED_ID, VALIDATION_FAIL} from '@common/constants/errors';
+import {BAD_REQUEST_STATUS, UNPROCESSABLE_CONTENT_STATUS} from '@common/constants/statusCodes';
+import {Response, Request} from 'express';
 import {ZodIssue} from '@common/zod/zod';
-
-export function getRandomElement<T>(arr: T[]): T {
-    if (arr.length === 0) {
-        throw new Error(ARRAY_CANT_BE_EMPTY);
-    }
-    const randomIndex = Math.floor(Math.random() * arr.length);
-    return arr[randomIndex]!;
-}
 
 export function schemaErrorHandling(error: ZodError, res: Response) {
     const issues = error.issues.map((issue: ZodIssue): {field: string; message: string} => ({
@@ -22,4 +14,29 @@ export function schemaErrorHandling(error: ZodError, res: Response) {
         message: VALIDATION_FAIL,
         errors: issues,
     });
+}
+
+const radixNumber = 10;
+export function validateAndParseId(req: Request, res: Response): number | null {
+    const {id} = req.params;
+
+    if (!id) {
+        res.status(BAD_REQUEST_STATUS).json({message: REQUIRED_ID});
+        return null;
+    }
+
+    const todoId: number = parseInt(id, radixNumber);
+
+    if (isNaN(todoId)) {
+        res.status(BAD_REQUEST_STATUS).json({message: INVALID_ID});
+        return null;
+    }
+
+    return todoId;
+}
+
+export function removeUndefinedProps<T extends object>(obj: T): Partial<T> {
+    return Object.fromEntries(
+        Object.entries(obj).filter(([_, value]): boolean => value !== undefined)
+    ) as Partial<T>;
 }
