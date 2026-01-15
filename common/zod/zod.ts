@@ -83,9 +83,9 @@ const zodSchemas = (t: (key: string) => string) => {
             first_name: z.string().optional(),
             last_name: z.string().optional(),
             email: z
-                .email({message: t('auth.zod.errors.email_required')})
-                .min(3, {message: t('auth.zod.errors.password_min_length')})
-                .max(50, {message: t('auth.zod.errors.password_max_length')}),
+                .email({ message: t('auth.zod.errors.email_required') })
+                .min(3, { message: t('auth.zod.errors.password_min_length') })
+                .max(255, { message: t('auth.zod.errors.password_max_length') }),
             password: passwordSchema,
             password_confirmation: z
                 .string()
