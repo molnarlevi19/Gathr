@@ -2,21 +2,20 @@
   "general": {
     "app_description": "A Gathr egy minden-az-egyben platform zökkenőmentes események lebonyolításához és hatásos adománygyűjtések indításához",
     "submit": "Küldés",
-    "get_all_languages": "Application languages retrieved successfully",
-    "get_language_fail": "Application failed to retrieve languages",
+    "get_all_languages": "Az alkalmazás nyelvei sikeresen lekérve",
+    "get_language_fail": "Az alkalmazásnak nem sikerült lekérnie a nyelveket",
     "unexpected_error": "Váratlan hiba"
   },
   "ui": {
     "page": {
       "index": {
         "main": "Minden, amire szüksége van közössége összehozásához a Gathr segítségével.",
-        "tag": "A Gathr áthidalja a szakadékot a rendezvényszervezés és a tagok bevonása között.\nIntegrált platformunk lehetővé teszi Európa vezető szövetségei és szervezetei számára, hogy növeljék hatásukat a zökkenőmentes regisztráció, az integrált adománygyűjtés és az intelligens adatkezelés révén.",
+        "tag": "A Gathr áthidalja a szakadékot a rendezvényszervezés és a tagok bevonása között. Integrált platformunk lehetővé teszi Európa vezető szövetségei és szervezetei számára, hogy növeljék hatásukat a zökkenőmentes regisztráció, az integrált adománygyűjtés és az intelligens adatkezelés révén.",
         "find_event": "Esemény keresése",
         "create_event": "Esemény létrehozása",
         "fundraiser": "Adománygyűjtés",
         "membership": "Tagság",
         "top_events": "Legnépszerűbb események",
-        "get_ticket": "Jegyvásárlás",
         "let_discover": "Fedezz fel!",
         "sport": "Sport",
         "concerts": "Koncertek",
@@ -78,6 +77,7 @@
     "get_user_fail": "Nem sikerült lekérni a felhasználói adatokat",
     "get_all_languages": "Az alkalmazás nyelveinek lekérése sikeres",
     "get_language_fail": "Nem sikerült lekérni az alkalmazás nyelveit",
+    "unauthorized": "Jogosulatlan hozzáférés",
     "user": {
       "set_language": "Nyelv sikeresen beállítva a felhasználónak",
       "set_language_fail": "Nyelv beállítása sikertelen",
@@ -113,8 +113,31 @@
         "password_special": "Tartalmaznia kell legalább egy speciális karaktert",
         "email_required": "E-mail cím megadása kötelező",
         "email_valid": "Kérjük, érvényes e-mail címet adjon meg",
-        "password_match": "A jelszavaknak meg kell egyezniük"
+        "password_match": "A jelszavaknak meg kell egyezniük",
+        "org_name_min_length": "A szervezet nevének legalább 8 karakternek kell lennie",
+        "org_name_max_length": "A szervezet neve legfeljebb 255 karakter lehet",
+        "org_contact_name_min_length": "A kapcsolattartó nevének legalább 8 karakternek kell lennie",
+        "org_contact_name_max_length": "A kapcsolattartó neve legfeljebb 255 karakter lehet",
+        "org_contact_phone_min_length": "A telefonszámnak legalább 8 karakternek kell lennie",
+        "org_contact_phone_max_length": "A telefonszám legfeljebb 255 karakter lehet",
+        "org_address_min_length": "A címnek legalább 8 karakternek kell lennie",
+        "org_address_max_length": "A cím legfeljebb 255 karakter lehet",
+        "org_website_min_length": "A weboldal címének legalább 8 karakternek kell lennie",
+        "org_website_max_length": "A weboldal címe legfeljebb 255 karakter lehet",
+        "org_website_invalid": "A szervezet weboldalának címe érvénytelen"
       }
+    },
+    "org": {
+      "found_success": "Szervezetek sikeresen megtalálva",
+      "found_fail": "Hiba a szervezetek keresése közben",
+      "found_by_id_success": "Szervezet sikeresen megtalálva",
+      "found_by_id_fail": "Hiba a szervezet keresése közben",
+      "create_success": "Szervezet sikeresen létrehozva",
+      "create_fail": "Hiba a szervezet létrehozásakor",
+      "update_success": "Szervezet sikeresen frissítve",
+      "update_fail": "Szervezet frissítése sikertelen",
+      "delete_success": "Szervezet sikeresen törölve",
+      "delete_fail": "Szervezet törlése sikertelen"
     }
   },
   "label": {

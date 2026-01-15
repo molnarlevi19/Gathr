@@ -10,5 +10,7 @@ export const zodValidate =
             return schemaErrorHandling(result.error, res);
         }
 
+        req.body = result.data;
+
         next();
     };

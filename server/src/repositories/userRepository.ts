@@ -1,4 +1,4 @@
-import {AppLanguage, Prisma, User} from '@prisma/client';
+import {AppLanguage, OrganizationMember, Prisma, User} from '@prisma/client';
 import prisma from '../utils/prisma';
 import {createGenericRepository} from './genericRepository';
 import {SafeUser} from '../types/SafeUser';
@@ -69,6 +69,20 @@ const userRepository = {
         return prisma.user.update({
             where: {id: userId},
             data: {app_language: language},
+        });
+    },
+
+    checkOrganizationMembership: async (
+        userId: number,
+        organizationId: number
+    ): Promise<OrganizationMember | null> => {
+        return prisma.organizationMember.findUnique({
+            where: {
+                organization_id_user_id: {
+                    organization_id: organizationId,
+                    user_id: userId,
+                },
+            },
         });
     },
 };

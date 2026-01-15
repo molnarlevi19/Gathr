@@ -77,6 +77,7 @@
     "get_user_fail": "Failed to fetch current user",
     "get_all_languages": "Retrieving all application languages is successful",
     "get_language_fail": "Retrieving all application languages failed",
+    "unauthorized": "Unauthorized access",
     "user": {
       "set_language": "Language set successfully for user",
       "set_language_fail": "Language set failed for user",
@@ -112,8 +113,31 @@
         "password_special": "Add one special character",
         "email_required": "Email is required",
         "email_valid": "Please enter a valid email",
-        "password_match": "Passwords must match"
+        "password_match": "Passwords must match",
+        "org_name_min_length": "Organization name needs to be at least 8 characters",
+        "org_name_max_length": "Organization name needs to be less than 255 characters",
+        "org_contact_name_min_length": "Organization contact name needs to be at least 8 characters",
+        "org_contact_name_max_length": "Organization contact name needs to be less than 255 characters",
+        "org_contact_phone_min_length": "Organization contact phone needs to be at least 8 characters",
+        "org_contact_phone_max_length": "Organization contact phone needs to be less than 255 characters",
+        "org_address_min_length": "Organization address needs to be at least 8 characters",
+        "org_address_max_length": "Organization address needs to be less than 255 characters",
+        "org_website_min_length": "Organization website needs to be at least 8 characters",
+        "org_website_max_length": "Organization website needs to be less than 255 characters",
+        "org_website_invalid": "Organization website is invalid"
       }
+    },
+    "org": {
+      "found_success": "Organizations found successfully",
+      "found_fail": "Problem finding organizations",
+      "found_by_id_success": "Organization found successfully",
+      "found_by_id_fail": "Problem finding organizations",
+      "create_success": "Organization created successfully",
+      "create_fail": "Problem creating organization",
+      "update_success": "Organization updated successfully",
+      "update_fail": "Organization update failed",
+      "delete_success": "Organization deleted successfully",
+      "delete_fail": "Organization deletion failed"
     }
   },
   "label": {

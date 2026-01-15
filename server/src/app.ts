@@ -6,7 +6,8 @@ import i18next from '../i18n';
 import passport from 'passport';
 import authRoutes from './routes/authRoutes';
 import languageRoutes from './routes/languageRoutes';
-import {BASE_API, BASE_USER_API} from '@common/constants/routeNames';
+import {BASE_API, BASE_ORG_API, BASE_USER_API} from '@common/constants/routeNames';
+import organizationRoutes from './routes/organizationRoutes';
 
 const app: Express = express();
 
@@ -22,6 +23,7 @@ app.use(passport.initialize());
 
 app.use(BASE_USER_API, authRoutes);
 app.use(BASE_API, languageRoutes);
+app.use(BASE_ORG_API, organizationRoutes);
 
 app.use(errorHandler);
 

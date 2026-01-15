@@ -10,14 +10,13 @@
     "page": {
       "index": {
         "main": "Todo lo que necesitas para reunir a tu comunidad con Gathr.",
-        "tag": "Gathr cierra la brecha entre la gestión de eventos y el compromiso de los miembros.\nNuestra plataforma integral permite a las principales federaciones y organizaciones de Europa escalar su impacto mediante registros fluidos, recaudación de fondos integrada y gestión de datos inteligente.",
+        "tag": "Gathr cierra la brecha entre la gestión de eventos y el compromiso de los miembros. Nuestra plataforma integral permite a las principales federaciones y organizaciones de Europa escalar su impacto mediante registros fluidos, recaudación de fondos integrada y gestión de datos inteligente.",
         "find_event": "Buscar evento",
         "create_event": "Crear evento",
         "fundraiser": "Recaudación de fondos",
         "membership": "Membresía",
         "top_events": "Eventos más vendidos",
         "let_discover": "¡Vamos a descubrir!",
-        "get_ticket": "Obtener entrada",
         "sport": "Deporte",
         "concerts": "Conciertos",
         "corporate": "Corporativo",
@@ -26,14 +25,14 @@
         "entertainment": "Entretenimiento"
       },
       "membership": {
-        "main_tag": "Une tarification qui évolue avec votre équipe",
-        "secondary_tag": "Choisissez un forfait abordable, doté des meilleures fonctionnalités pour engager votre public et stimuler vos ventes.",
+        "main_tag": "Precios que crecen con tu equipo",
+        "secondary_tag": "Elige un plan asequible con las mejores funciones para atraer a tu audiencia e impulsar las ventas.",
         "starter_title": "Starter",
-        "starter_desc": "Conçu pour les particuliers. Découvrez les événements et collectes de fonds à venir, trouvez ce qui vous passionne et inscrivez-vous pour réserver vos billets instantanément.",
+        "starter_desc": "Diseñado para individuos. Explora próximos eventos y recaudaciones de fondos, encuentra lo que te apasiona y regístrate para reservar tus entradas al instante.",
         "pro_title": "Pro",
-        "pro_desc": "Conçu pour les équipes en croissance et les organisateurs locaux. Organisez vos propres événements et collectes de fonds, engagez votre communauté avec des outils de gestion puissants et suivez vos ventes de billets en temps réel.",
+        "pro_desc": "Diseñado para equipos en crecimiento y organizadores locales. Organiza tus propios eventos y recaudaciones de fondos, involucra a tu comunidad con potentes herramientas de gestión y realiza un seguimiento de tus ventas en tiempo real.",
         "enterprise_title": "Enterprise",
-        "enterprise_desc": "Conçu pour les organisations et entreprises à fort volume. Développez vos opérations avec une collaboration avancée, accédez à des analyses de performance approfondies et débloquez des outils personnalisés pour maximiser votre portée."
+        "enterprise_desc": "Diseñado para organizaciones y empresas de gran volumen. Escala tus operaciones con colaboración avanzada, accede a análisis profundos de rendimiento y desbloquea herramientas personalizadas para maximizar tu alcance."
       },
       "about": {
         "main_tag": "Toda gran conexión comienza con un lugar para reunirse.",
@@ -78,6 +77,7 @@
     "get_user_fail": "Error al obtener el usuario actual",
     "get_all_languages": "La recuperación de todos los idiomas de la aplicación fue exitosa",
     "get_language_fail": "Fallo al recuperar todos los idiomas de la aplicación",
+    "unauthorized": "Acceso no autorizado",
     "user": {
       "set_language": "Idioma establecido correctamente para el usuario",
       "set_language_fail": "Error al establecer el idioma para el usuario",
@@ -113,8 +113,31 @@
         "password_special": "Añade un carácter especial",
         "email_required": "El correo electrónico es obligatorio",
         "email_valid": "Introduce un correo electrónico válido",
-        "password_match": "Las contraseñas deben coincidir"
+        "password_match": "Las contraseñas deben coincidir",
+        "org_name_min_length": "El nombre de la organización debe tener al menos 8 caracteres",
+        "org_name_max_length": "El nombre de la organización debe tener menos de 255 caracteres",
+        "org_contact_name_min_length": "El nombre del contacto debe tener al menos 8 caracteres",
+        "org_contact_name_max_length": "El nombre del contacto debe tener menos de 255 caracteres",
+        "org_contact_phone_min_length": "El teléfono de contacto debe tener al menos 8 caracteres",
+        "org_contact_phone_max_length": "El teléfono de contacto debe tener menos de 255 caracteres",
+        "org_address_min_length": "La dirección debe tener al menos 8 caracteres",
+        "org_address_max_length": "La dirección debe tener menos de 255 caracteres",
+        "org_website_min_length": "El sitio web debe tener al menos 8 caracteres",
+        "org_website_max_length": "El sitio web debe tener menos de 255 caracteres",
+        "org_website_invalid": "El sitio web de la organización no es válido"
       }
+    },
+    "org": {
+      "found_success": "Organizaciones encontradas con éxito",
+      "found_fail": "Problema al buscar organizaciones",
+      "found_by_id_success": "Organización encontrada con éxito",
+      "found_by_id_fail": "Problema al buscar la organización",
+      "create_success": "Organización creada con éxito",
+      "create_fail": "Problema al crear la organización",
+      "update_success": "Organización actualizada con éxito",
+      "update_fail": "Error al actualizar la organización",
+      "delete_success": "Organización eliminada con éxito",
+      "delete_fail": "Error al eliminar la organización"
     }
   },
   "label": {

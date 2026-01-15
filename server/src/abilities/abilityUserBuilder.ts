@@ -1,9 +1,10 @@
-import {EventStatus, FundraiserStatus, User, UserRole} from '@prisma/client';
+import {EventStatus, FundraiserStatus, UserRole} from '@prisma/client';
 import {AbilityBuilder} from '@casl/ability';
 import {AppAbility} from '../types/AppAbility';
 import {createPrismaAbility} from '@casl/prisma';
+import {SafeUser} from '../types/SafeUser';
 
-export function createAbilityForUser(user: User | null) {
+export function createAbilityForUser(user: SafeUser | null) {
     const {can, cannot, build} = new AbilityBuilder<AppAbility>(createPrismaAbility);
     const CRUD = ['create', 'read', 'update', 'delete'];
     const RUD = ['read', 'update', 'delete'];
@@ -17,7 +18,6 @@ export function createAbilityForUser(user: User | null) {
     can('read', 'Fundraiser', {
         status: {in: [FundraiserStatus.ACTIVE, FundraiserStatus.COMPLETED]},
     });
-    can('read', 'Organization');
     can('read', 'OrganizationType');
     can('read', 'Tag');
     can('read', 'Currency');
@@ -29,7 +29,7 @@ export function createAbilityForUser(user: User | null) {
 
     if (user.role === UserRole.USER) {
         can('create', 'Organization');
-        can(UD, 'Organization', {creator_id: user.id});
+        can(RUD, 'Organization', {creator_id: user.id});
         can(CRUD, 'OrganizationImage', {
             organization: {creator_id: user.id},
         });

@@ -10,14 +10,13 @@
     "page": {
       "index": {
         "main": "Alles, was Sie brauchen, um Ihre Community mit Gathr zu vereinen.",
-        "tag": "Gathr schließt die Lücke zwischen Eventmanagement und Mitgliederbindung.\nUnsere All-in-One-Plattform ermöglicht es führenden europäischen Verbänden und Organisationen, ihre Wirkung durch nahtlose Registrierung, integriertes Fundraising und intelligentes Datenmanagement zu steigern.",
+        "tag": "Gathr schließt die Lücke zwischen Eventmanagement und Mitgliederbindung. Unsere All-in-One-Plattform ermöglicht es führenden europäischen Verbänden und Organisationen, ihre Wirkung durch nahtlose Registrierung, integriertes Fundraising und intelligentes Datenmanagement zu steigern.",
         "find_event": "Event finden",
         "create_event": "Event erstellen",
         "fundraiser": "Fundraising",
         "membership": "Mitgliedschaft",
         "top_events": "Meistverkaufte Events",
         "let_discover": "Lassen Sie uns entdecken!",
-        "get_ticket": "Ticket sichern",
         "sport": "Sport",
         "concerts": "Konzerte",
         "corporate": "Firmenveranstaltungen",
@@ -78,6 +77,7 @@
     "get_user_fail": "Aktueller Benutzer konnte nicht geladen werden",
     "get_all_languages": "Abrufen aller Anwendungssprachen war erfolgreich",
     "get_language_fail": "Abrufen aller Anwendungssprachen fehlgeschlagen",
+    "unauthorized": "Nicht autorisierter Zugriff",
     "user": {
       "set_language": "Sprache erfolgreich für Benutzer festgelegt",
       "set_language_fail": "Festlegen der Sprache fehlgeschlagen",
@@ -106,15 +106,38 @@
     },
     "zod": {
       "errors": {
-        "password_min_length": "Mindestens 8 Zeichen erforderlich",
-        "password_max_length": "Passwort darf maximal 254 Zeichen lang sein.",
-        "password_uppercase": "Mindestens ein Großbuchstabe erforderlich",
-        "password_number": "Mindestens eine Zahl erforderlich",
-        "password_special": "Mindestens ein Sonderzeichen erforderlich",
+        "password_min_length": "Das Passwort muss mindestens 8 Zeichen lang sein",
+        "password_max_length": "Das Passwort muss weniger als 255 Zeichen lang sein",
+        "password_uppercase": "Fügen Sie einen Großbuchstaben hinzu",
+        "password_number": "Fügen Sie eine Zahl hinzu",
+        "password_special": "Fügen Sie ein Sonderzeichen hinzu",
         "email_required": "E-Mail ist erforderlich",
         "email_valid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-        "password_match": "Passwörter müssen übereinstimmen"
+        "password_match": "Passwörter müssen übereinstimmen",
+        "org_name_min_length": "Der Organisationsname muss mindestens 8 Zeichen lang sein",
+        "org_name_max_length": "Der Organisationsname muss weniger als 255 Zeichen lang sein",
+        "org_contact_name_min_length": "Der Name des Ansprechpartners muss mindestens 8 Zeichen lang sein",
+        "org_contact_name_max_length": "Der Name des Ansprechpartners muss weniger als 255 Zeichen lang sein",
+        "org_contact_phone_min_length": "Die Telefonnummer muss mindestens 8 Zeichen lang sein",
+        "org_contact_phone_max_length": "Die Telefonnummer muss weniger als 255 Zeichen lang sein",
+        "org_address_min_length": "Die Adresse muss mindestens 8 Zeichen lang sein",
+        "org_address_max_length": "Die Adresse muss weniger als 255 Zeichen lang sein",
+        "org_website_min_length": "Die Website muss mindestens 8 Zeichen lang sein",
+        "org_website_max_length": "Die Website muss weniger als 255 Zeichen lang sein",
+        "org_website_invalid": "Die Website-URL ist ungültig"
       }
+    },
+    "org": {
+      "found_success": "Organisationen erfolgreich gefunden",
+      "found_fail": "Problem beim Finden von Organisationen",
+      "found_by_id_success": "Organisation erfolgreich gefunden",
+      "found_by_id_fail": "Problem beim Finden der Organisation",
+      "create_success": "Organisation erfolgreich erstellt",
+      "create_fail": "Problem beim Erstellen der Organisation",
+      "update_success": "Organisation erfolgreich aktualisiert",
+      "update_fail": "Aktualisierung der Organisation fehlgeschlagen",
+      "delete_success": "Organisation erfolgreich gelöscht",
+      "delete_fail": "Löschen der Organisation fehlgeschlagen"
     }
   },
   "label": {
