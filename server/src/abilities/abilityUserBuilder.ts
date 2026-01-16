@@ -56,8 +56,9 @@ export function createAbilityForUser(user: SafeUser | null) {
             fundraiser: {user_id: user.id},
         });
 
+        can('read', 'Event', {is_public: true});
         can('create', 'Event');
-        can(RUD, 'Event', {
+        can(UD, 'Event', {
             organization: {creator_id: user.id},
         });
 

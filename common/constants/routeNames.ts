@@ -1,6 +1,7 @@
 export const BASE_API = '/api';
 export const BASE_USER_API = '/api/user';
 export const BASE_ORG_API = '/api/organization';
+export const BASE_EVENT_API = '/api/event';
 export const REGISTER = '/register';
 export const LOGIN = '/login';
 export const GET_CURRENT_PROFILE = '/profile';
@@ -13,6 +14,9 @@ export const LANGUAGE = '/language';
 export const LOGOUT = '/logout';
 export const ROOT = '/';
 export const ID_PATH = '/:id';
+export const USER = '/user';
+export const EVENT_CATEGORIES_ROUTE = '/categories';
+export const EVENT_LOCATIONS_ROUTE = '/locations';
 export const EVENT_ROUTE = '/event';
 export const EVENT_CREATE_ROUTE = '/event/create';
 export const FUNDRAISER_ROUTE = '/fundraiser';
