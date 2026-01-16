@@ -4,7 +4,9 @@
     "submit": "Absenden",
     "get_all_languages": "Anwendungssprachen erfolgreich abgerufen",
     "get_language_fail": "Abrufen der Sprachen fehlgeschlagen",
-    "unexpected_error": "Unerwarteter Fehler"
+    "unexpected_error": "Unerwarteter Fehler",
+    "get_all_categories": "Eventkategorien erfolgreich abgerufen",
+    "get_categories_fail": "Abrufen der Eventkategorien fehlgeschlagen"
   },
   "ui": {
     "page": {
@@ -114,17 +116,24 @@
         "email_required": "E-Mail ist erforderlich",
         "email_valid": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
         "password_match": "Passwörter müssen übereinstimmen",
-        "org_name_min_length": "Der Organisationsname muss mindestens 8 Zeichen lang sein",
+        "org_name_min_length": "Der Organisationsname muss mindestens 3 Zeichen lang sein",
         "org_name_max_length": "Der Organisationsname muss weniger als 255 Zeichen lang sein",
-        "org_contact_name_min_length": "Der Name des Ansprechpartners muss mindestens 8 Zeichen lang sein",
+        "org_contact_name_min_length": "Der Name des Ansprechpartners muss mindestens 3 Zeichen lang sein",
         "org_contact_name_max_length": "Der Name des Ansprechpartners muss weniger als 255 Zeichen lang sein",
-        "org_contact_phone_min_length": "Die Telefonnummer muss mindestens 8 Zeichen lang sein",
+        "org_contact_phone_min_length": "Die Telefonnummer muss mindestens 3 Zeichen lang sein",
         "org_contact_phone_max_length": "Die Telefonnummer muss weniger als 255 Zeichen lang sein",
-        "org_address_min_length": "Die Adresse muss mindestens 8 Zeichen lang sein",
+        "org_address_min_length": "Die Adresse muss mindestens 3 Zeichen lang sein",
         "org_address_max_length": "Die Adresse muss weniger als 255 Zeichen lang sein",
-        "org_website_min_length": "Die Website muss mindestens 8 Zeichen lang sein",
+        "org_story_min_length": "Die Geschichte der Organisation muss mindestens 6 Zeichen lang sein",
+        "org_story_max_length": "Die Geschichte der Organisation muss weniger als 255 Zeichen lang sein",
+        "org_website_min_length": "Die Website muss mindestens 3 Zeichen lang sein",
         "org_website_max_length": "Die Website muss weniger als 255 Zeichen lang sein",
-        "org_website_invalid": "Die Website-URL ist ungültig"
+        "org_website_invalid": "Die Website-URL ist ungültig",
+        "event_title_min_length": "Der Event-Titel muss mindestens 3 Zeichen lang sein",
+        "event_name_max_length": "Die Organisationsadresse muss weniger als 255 Zeichen lang sein",
+        "event_desc_min_length": "Die Event-Beschreibung muss mindestens 3 Zeichen lang sein",
+        "event_contact_name_max_length": "Die Organisationsadresse muss weniger als 255 Zeichen lang sein",
+        "event_category": "Die Event-Kategorie muss aus der vordefinierten Liste ausgewählt werden"
       }
     },
     "org": {
@@ -138,6 +147,18 @@
       "update_fail": "Aktualisierung der Organisation fehlgeschlagen",
       "delete_success": "Organisation erfolgreich gelöscht",
       "delete_fail": "Löschen der Organisation fehlgeschlagen"
+    },
+    "event": {
+      "found_success": "Event erfolgreich gefunden",
+      "found_fail": "Problem beim Finden des Events",
+      "found_by_id_success": "Event erfolgreich gefunden",
+      "found_by_id_fail": "Problem beim Finden des Events",
+      "create_success": "Event erfolgreich erstellt",
+      "create_fail": "Problem beim Erstellen des Events",
+      "update_success": "Event erfolgreich aktualisiert",
+      "update_fail": "Event-Aktualisierung fehlgeschlagen",
+      "delete_success": "Event erfolgreich gelöscht",
+      "delete_fail": "Event-Löschung fehlgeschlagen"
     }
   },
   "label": {

@@ -4,7 +4,9 @@
     "submit": "Envoyer",
     "get_all_languages": "Langues de l'application récupérées avec succès",
     "get_language_fail": "L'application n'a pas pu récupérer les langues",
-    "unexpected_error": "Erreur inattendue"
+    "unexpected_error": "Erreur inattendue",
+    "get_all_categories": "Catégories d'événements récupérées avec succès",
+    "get_categories_fail": "Les catégories d'événements n'ont pas pu être récupérées"
   },
   "ui": {
     "page": {
@@ -114,17 +116,24 @@
         "email_required": "L'e-mail est obligatoire",
         "email_valid": "Veuillez entrer un e-mail valide",
         "password_match": "Les mots de passe doivent correspondre",
-        "org_name_min_length": "Le nom de l'organisation doit contenir au moins 8 caractères",
+        "org_name_min_length": "Le nom de l'organisation doit contenir au moins 3 caractères",
         "org_name_max_length": "Le nom de l'organisation doit contenir moins de 255 caractères",
-        "org_contact_name_min_length": "Le nom du contact doit contenir au moins 8 caractères",
+        "org_contact_name_min_length": "Le nom du contact doit contenir au moins 3 caractères",
         "org_contact_name_max_length": "Le nom du contact doit contenir moins de 255 caractères",
-        "org_contact_phone_min_length": "Le téléphone doit contenir au moins 8 caractères",
+        "org_contact_phone_min_length": "Le téléphone doit contenir au moins 3 caractères",
         "org_contact_phone_max_length": "Le téléphone doit contenir moins de 255 caractères",
-        "org_address_min_length": "L'adresse doit contenir au moins 8 caractères",
+        "org_address_min_length": "L'adresse doit contenir au moins 3 caractères",
         "org_address_max_length": "L'adresse doit contenir moins de 255 caractères",
-        "org_website_min_length": "Le site web doit contenir au moins 8 caractères",
+        "org_story_min_length": "L'histoire de l'organisation doit contenir au moins 6 caractères",
+        "org_story_max_length": "L'histoire de l'organisation doit contenir moins de 255 caractères",
+        "org_website_min_length": "Le site web doit contenir au moins 3 caractères",
         "org_website_max_length": "Le site web doit contenir moins de 255 caractères",
-        "org_website_invalid": "Le site web de l'organisation est invalide"
+        "org_website_invalid": "Le site web de l'organisation est invalide",
+        "event_title_min_length": "Le titre de l'événement doit contenir au moins 3 caractères",
+        "event_name_max_length": "L'adresse de l'organisation doit contenir moins de 255 caractères",
+        "event_desc_min_length": "La description de l'événement doit contenir au moins 3 caractères",
+        "event_contact_name_max_length": "L'adresse de l'organisation doit contenir moins de 255 caractères",
+        "event_category": "La catégorie de l'événement doit être choisie dans la liste prédéfinie"
       }
     },
     "org": {
@@ -138,6 +147,18 @@
       "update_fail": "Échec de la mise à jour de l'organisation",
       "delete_success": "Organisation supprimée avec succès",
       "delete_fail": "Échec de la suppression de l'organisation"
+    },
+    "event": {
+      "found_success": "Événement trouvé avec succès",
+      "found_fail": "Problème lors de la recherche de l'événement",
+      "found_by_id_success": "Événement trouvé avec succès",
+      "found_by_id_fail": "Problème lors de la recherche de l'événement",
+      "create_success": "Événement créé avec succès",
+      "create_fail": "Problème lors de la création de l'événement",
+      "update_success": "Événement mis à jour avec succès",
+      "update_fail": "Échec de la mise à jour de l'événement",
+      "delete_success": "Événement supprimé avec succès",
+      "delete_fail": "Échec de la suppression de l'événement"
     }
   },
   "label": {

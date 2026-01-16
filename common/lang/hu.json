@@ -4,7 +4,9 @@
     "submit": "Küldés",
     "get_all_languages": "Az alkalmazás nyelvei sikeresen lekérve",
     "get_language_fail": "Az alkalmazásnak nem sikerült lekérnie a nyelveket",
-    "unexpected_error": "Váratlan hiba"
+    "unexpected_error": "Váratlan hiba",
+    "get_all_categories": "Esemény kategóriák sikeresen lekérve",
+    "get_categories_fail": "Esemény kategóriák lekérése sikertelen"
   },
   "ui": {
     "page": {
@@ -114,17 +116,24 @@
         "email_required": "E-mail cím megadása kötelező",
         "email_valid": "Kérjük, érvényes e-mail címet adjon meg",
         "password_match": "A jelszavaknak meg kell egyezniük",
-        "org_name_min_length": "A szervezet nevének legalább 8 karakternek kell lennie",
+        "org_name_min_length": "A szervezet nevének legalább 3 karakternek kell lennie",
         "org_name_max_length": "A szervezet neve legfeljebb 255 karakter lehet",
-        "org_contact_name_min_length": "A kapcsolattartó nevének legalább 8 karakternek kell lennie",
+        "org_contact_name_min_length": "A kapcsolattartó nevének legalább 3 karakternek kell lennie",
         "org_contact_name_max_length": "A kapcsolattartó neve legfeljebb 255 karakter lehet",
-        "org_contact_phone_min_length": "A telefonszámnak legalább 8 karakternek kell lennie",
+        "org_contact_phone_min_length": "A telefonszámnak legalább 3 karakternek kell lennie",
         "org_contact_phone_max_length": "A telefonszám legfeljebb 255 karakter lehet",
-        "org_address_min_length": "A címnek legalább 8 karakternek kell lennie",
+        "org_address_min_length": "A címnek legalább 3 karakternek kell lennie",
         "org_address_max_length": "A cím legfeljebb 255 karakter lehet",
-        "org_website_min_length": "A weboldal címének legalább 8 karakternek kell lennie",
+        "org_story_min_length": "A szervezet történetének legalább 6 karakternek kell lennie",
+        "org_story_max_length": "A szervezet története legfeljebb 255 karakter lehet",
+        "org_website_min_length": "A weboldal címének legalább 3 karakternek kell lennie",
         "org_website_max_length": "A weboldal címe legfeljebb 255 karakter lehet",
-        "org_website_invalid": "A szervezet weboldalának címe érvénytelen"
+        "org_website_invalid": "A szervezet weboldalának címe érvénytelen",
+        "event_title_min_length": "Az esemény címének legalább 3 karakternek kell lennie",
+        "event_name_max_length": "A szervezet címének legfeljebb 255 karakter hosszúnak kell lennie",
+        "event_desc_min_length": "Az esemény leírásának legalább 3 karakternek kell lennie",
+        "event_contact_name_max_length": "A szervezet címének legfeljebb 255 karakter hosszúnak kell lennie",
+        "event_category": "Az esemény kategóriáját az előre meghatározott listából kell kiválasztani"
       }
     },
     "org": {
@@ -138,6 +147,18 @@
       "update_fail": "Szervezet frissítése sikertelen",
       "delete_success": "Szervezet sikeresen törölve",
       "delete_fail": "Szervezet törlése sikertelen"
+    },
+    "event": {
+      "found_success": "Esemény sikeresen megtalálva",
+      "found_fail": "Hiba az esemény keresése közben",
+      "found_by_id_success": "Esemény sikeresen megtalálva",
+      "found_by_id_fail": "Hiba az esemény keresése közben",
+      "create_success": "Esemény sikeresen létrehozva",
+      "create_fail": "Hiba az esemény létrehozásakor",
+      "update_success": "Esemény sikeresen frissítve",
+      "update_fail": "Esemény frissítése sikertelen",
+      "delete_success": "Esemény sikeresen törölve",
+      "delete_fail": "Esemény törlése sikertelen"
     }
   },
   "label": {
