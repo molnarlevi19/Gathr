@@ -6,7 +6,11 @@
     "get_language_fail": "Abrufen der Sprachen fehlgeschlagen",
     "unexpected_error": "Unerwarteter Fehler",
     "get_all_categories": "Eventkategorien erfolgreich abgerufen",
-    "get_categories_fail": "Abrufen der Eventkategorien fehlgeschlagen"
+    "get_categories_fail": "Abrufen der Eventkategorien fehlgeschlagen",
+    "get_all_location": "Veranstaltungsorte erfolgreich abgerufen",
+    "get_all_location_fail": "Abrufen der Veranstaltungsorte fehlgeschlagen",
+    "search": "Suchen",
+    "clear": "Leeren"
   },
   "ui": {
     "page": {
@@ -24,7 +28,14 @@
         "corporate": "Firmenveranstaltungen",
         "fundraisers": "Spendenaktionen",
         "education": "Bildung",
-        "entertainment": "Unterhaltung"
+        "entertainment": "Unterhaltung",
+        "get_ticket": "Ticket kaufen",
+        "whats_happening": "Was passiert in",
+        "all_location": "Alle Orte",
+        "all_categories": "Alle Kategorien",
+        "no_content_title": "Keine Events gefunden",
+        "no_content_desc": "Wir konnten keine Events finden, die Ihren aktuellen Suchkriterien entsprechen. Versuchen Sie, Ihre Filter anzupassen oder alle bevorstehenden Events zu durchsuchen.",
+        "no_content_clear": "Alle Filter löschen"
       },
       "membership": {
         "main_tag": "Preise, die mit Ihrem Team wachsen",
@@ -163,6 +174,7 @@
   },
   "label": {
     "events": "Veranstaltungen",
+    "events_upper": "Events",
     "fundraising": "Fundraising",
     "membership": "Mitgliedschaft",
     "about_us": "Über uns",

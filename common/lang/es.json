@@ -6,7 +6,11 @@
     "get_language_fail": "La aplicación no pudo obtener los idiomas",
     "unexpected_error": "Error inesperado",
     "get_all_categories": "Categorías de eventos recuperadas con éxito",
-    "get_categories_fail": "Las categorías de eventos no pudieron recuperarse"
+    "get_categories_fail": "Las categorías de eventos no pudieron recuperarse",
+    "get_all_location": "Ubicaciones de eventos recuperadas con éxito",
+    "get_all_location_fail": "Las ubicaciones de eventos no pudieron recuperarse",
+    "search": "Buscar",
+    "clear": "Borrar"
   },
   "ui": {
     "page": {
@@ -24,7 +28,14 @@
         "corporate": "Corporativo",
         "fundraisers": "Recaudaciones de fondos",
         "education": "Educación",
-        "entertainment": "Entretenimiento"
+        "entertainment": "Entretenimiento",
+        "get_ticket": "Comprar entrada",
+        "whats_happening": "Qué está pasando en",
+        "all_location": "Todas las ubicaciones",
+        "all_categories": "Todas las categorías",
+        "no_content_title": "No se encontraron eventos",
+        "no_content_desc": "No pudimos encontrar ningún evento que coincida con tus criterios de búsqueda actuales. Intenta ajustar tus filtros o explora todos los próximos eventos.",
+        "no_content_clear": "Borrar todos los filtros"
       },
       "membership": {
         "main_tag": "Precios que crecen con tu equipo",
@@ -163,6 +174,7 @@
   },
   "label": {
     "events": "Eventos",
+    "events_upper": "Eventos",
     "fundraising": "Recaudación de fondos",
     "membership": "Membresía",
     "about_us": "Sobre nosotros",

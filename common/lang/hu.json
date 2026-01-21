@@ -6,7 +6,11 @@
     "get_language_fail": "Az alkalmazásnak nem sikerült lekérnie a nyelveket",
     "unexpected_error": "Váratlan hiba",
     "get_all_categories": "Esemény kategóriák sikeresen lekérve",
-    "get_categories_fail": "Esemény kategóriák lekérése sikertelen"
+    "get_categories_fail": "Esemény kategóriák lekérése sikertelen",
+    "get_all_location": "Esemény helyszínek sikeresen lekérve",
+    "get_all_location_fail": "Esemény helyszínek lekérése sikertelen",
+    "search": "Keresés",
+    "clear": "Törlés"
   },
   "ui": {
     "page": {
@@ -24,7 +28,14 @@
         "corporate": "Vállalati",
         "fundraisers": "Adománygyűjtők",
         "education": "Oktatás",
-        "entertainment": "Szórakozás"
+        "entertainment": "Szórakozás",
+        "get_ticket": "Jegyvásárlás",
+        "whats_happening": "Mi történik itt:",
+        "all_location": "Minden helyszín",
+        "all_categories": "Minden kategória",
+        "no_content_title": "Nem található esemény",
+        "no_content_desc": "Nem találtunk a keresési feltételeknek megfelelő eseményt. Próbálja módosítani a szűrőket, vagy böngésszen az összes közelgő esemény között.",
+        "no_content_clear": "Összes szűrő törlése"
       },
       "membership": {
         "main_tag": "Árazás, amely együtt nő a csapatoddal",
@@ -163,6 +174,7 @@
   },
   "label": {
     "events": "események",
+    "events_upper": "Események",
     "fundraising": "adománygyűjtés",
     "membership": "tagság",
     "about_us": "rólunk",

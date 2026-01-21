@@ -6,7 +6,11 @@
     "get_language_fail": "Application failed to retrieve languages",
     "unexpected_error": "Unexpected error",
     "get_all_categories": "Event categories retrieved successfully",
-    "get_categories_fail": "Event categories failed to retrieve languages"
+    "get_categories_fail": "Event categories failed to retrieve",
+    "get_all_location": "Event location retrieved successfully",
+    "get_all_location_fail": "Event location failed to retrieve",
+    "search": "Search",
+    "clear": "Clear"
   },
   "ui": {
     "page": {
@@ -24,7 +28,14 @@
         "corporate": "Corporate",
         "fundraisers": "Fundraisers",
         "education": "Education",
-        "entertainment": "Entertainment"
+        "entertainment": "Entertainment",
+        "get_ticket": "Buy ticket",
+        "whats_happening": "What’s Happening in",
+        "all_location": "All Locations",
+        "all_categories": "All Categories",
+        "no_content_title": "No events found",
+        "no_content_desc": "We couldn't find any events matching your current search criteria. Try adjusting your filters or browsing all upcoming events.",
+        "no_content_clear": "Clear all filters"
       },
       "membership": {
         "main_tag": "Pricing that grows with your team",
@@ -163,6 +174,7 @@
   },
   "label": {
     "events": "events",
+    "events_upper": "Events",
     "fundraising": "fundraising",
     "membership": "membership",
     "about_us": "about us",

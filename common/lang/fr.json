@@ -6,7 +6,11 @@
     "get_language_fail": "L'application n'a pas pu récupérer les langues",
     "unexpected_error": "Erreur inattendue",
     "get_all_categories": "Catégories d'événements récupérées avec succès",
-    "get_categories_fail": "Les catégories d'événements n'ont pas pu être récupérées"
+    "get_categories_fail": "Les catégories d'événements n'ont pas pu être récupérées",
+    "get_all_location": "Lieux de l'événement récupérés avec succès",
+    "get_all_location_fail": "Échec de la récupération des lieux de l'événement",
+    "search": "Rechercher",
+    "clear": "Effacer"
   },
   "ui": {
     "page": {
@@ -24,7 +28,14 @@
         "corporate": "Entreprise",
         "fundraisers": "Collectes de fonds",
         "education": "Éducation",
-        "entertainment": "Divertissement"
+        "entertainment": "Divertissement",
+        "get_ticket": "Acheter un billet",
+        "whats_happening": "Ce qui se passe à",
+        "all_location": "Tous les lieux",
+        "all_categories": "Toutes les catégories",
+        "no_content_title": "Aucun événement trouvé",
+        "no_content_desc": "Nous n'avons trouvé aucun événement correspondant à vos critères de recherche actuels. Essayez d'ajuster vos filtres ou de parcourir tous les événements à venir.",
+        "no_content_clear": "Effacer tous les filtres"
       },
       "membership": {
         "main_tag": "Une tarification qui évolue avec votre équipe",
@@ -163,6 +174,7 @@
   },
   "label": {
     "events": "Événements",
+    "events_upper": "Événements",
     "fundraising": "Collecte de fonds",
     "membership": "Adhésion",
     "about_us": "À propos",
