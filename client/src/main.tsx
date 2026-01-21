@@ -7,6 +7,7 @@ import {createRouter, RouterProvider} from '@tanstack/react-router';
 import {LAST_ROUTE_SESSION} from '@common/constants/constants.ts';
 import {LOGIN, REGISTER} from '@common/constants/routeNames.ts';
 import {verifyAuthAndLoadUser, initializeLanguages} from '@/client/src/utils/utils.ts';
+import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 
 const router = createRouter({
     routeTree,
@@ -18,6 +19,7 @@ router.history.subscribe(({location}) => {
     }
 });
 
+const queryClient = new QueryClient();
 await verifyAuthAndLoadUser();
 await initializeLanguages();
 
@@ -31,6 +33,8 @@ const root = ReactDOM.createRoot(rootElement);
 
 root.render(
     <StrictMode>
-        <RouterProvider router={router} />
+        <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+        </QueryClientProvider>
     </StrictMode>
 );

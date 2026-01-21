@@ -1,21 +1,23 @@
 import {useTranslation} from 'react-i18next';
+import noImage from '@/client/src/assets/images/no-image.png';
 
 interface EventCardProps {
     image: string;
     altName: string;
     eventTitle: string;
     eventDescription: string;
+    eventCategory: string;
 }
 
-function EventCard({image, altName, eventTitle, eventDescription}: EventCardProps) {
+function EventCard({image, altName, eventTitle, eventDescription, eventCategory}: EventCardProps) {
     const {t} = useTranslation();
 
     return (
-        <div className="flex flex-col bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 m-4 rounded-2xl overflow-hidden hover:-translate-y-1">
-            <figure className="relative aspect-video overflow-hidden">
+        <div className="flex flex-col h-full bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 m-4 rounded-2xl overflow-hidden hover:-translate-y-1">
+            <figure className="relative aspect-video overflow-hidden shrink-0">
                 <img
                     className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-100"
-                    src={image}
+                    src={image || noImage}
                     alt={altName}
                 />
             </figure>
@@ -24,7 +26,8 @@ function EventCard({image, altName, eventTitle, eventDescription}: EventCardProp
                 <h2 className="text-xl font-bold text-gray-800 mb-2 group-hover:text-orange-600 transition-colors">
                     {eventTitle}
                 </h2>
-                <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-1">
+                <div className="badge badge-info mb-4">{eventCategory}</div>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6 line-clamp-3">
                     {eventDescription}
                 </p>
 

@@ -1,5 +1,5 @@
 import {LengthAwarePaginator} from '../types/LengthAwarePaginator';
-import {DEFAULT_PER_PAGE} from '@common/constants/constants';
+import {DEFAULT_PER_PAGE, DEFAULT_START_PAGE} from '@common/constants/constants';
 
 export type PaginateOptions = {
     page: number;
@@ -50,7 +50,7 @@ export const createGenericRepository = <T, TCreateInput, TUpdateInput>(
         },
 
         paginate: async ({
-            page = 1,
+            page = DEFAULT_START_PAGE,
             perPage = DEFAULT_PER_PAGE,
             where = {},
         }): Promise<LengthAwarePaginator<T>> => {

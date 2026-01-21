@@ -95,7 +95,7 @@ function NavBar() {
             </div>
             <div className="flex items-center gap-8">
                 <div className="hidden md:flex gap-8 text-xl font-medium text-white">
-                    <Link to={EVENT_ROUTE} className="hover:text-cyan-200 transition-colors">
+                    <Link to={EVENT_ROUTE} search={{ page: 1 }} className="hover:text-cyan-200 transition-colors">
                         {t('label.events')}
                     </Link>
                     <Link to={FUNDRAISER_ROUTE} className="hover:text-cyan-200 transition-colors">
@@ -130,8 +130,8 @@ function NavBar() {
                         className="select bg-cyan-700"
                         onChange={selectLanguage}
                     >
-                        {availableLanguages.map((language) => (
-                            <option key={language.id} value={language.toLowerCase()}>
+                        {availableLanguages.map((language, index) => (
+                            <option key={language || index} value={language.toLowerCase()}>
                                 {language}
                             </option>
                         ))}

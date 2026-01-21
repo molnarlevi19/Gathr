@@ -10,6 +10,9 @@ export const REGISTER_PROFILE_API = '/api/user/register';
 export const LOGIN_PROFILE_API = '/api/user/login';
 export const LOGOUT_PROFILE_API = '/api/user/logout';
 export const LANGUAGE_API = '/api/language';
+export const EVENT_PAGINATE_API = 'api/event';
+export const EVENT_CATEGORIES_API = 'api/event/categories';
+export const EVENT_LOCATIONS_API = 'api/event/locations';
 export const LANGUAGE = '/language';
 export const LOGOUT = '/logout';
 export const ROOT = '/';
@@ -22,6 +25,7 @@ export const EVENT_CREATE_ROUTE = '/event/create';
 export const FUNDRAISER_ROUTE = '/fundraiser';
 export const MEMBERSHIP_ROUTE = '/membership';
 export const ABOUT_ROUTE = '/about';
+export const EVENT_ID_ROUTE = '/event/$eventId';
 
 export const LOCAL_STRATEGY = 'local';
 export const BEARER_STRATEGY = 'bearer';

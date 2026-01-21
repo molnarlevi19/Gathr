@@ -4,7 +4,7 @@ import {
     EVENT_ROUTE,
     FUNDRAISER_ROUTE,
     MEMBERSHIP_ROUTE,
-    ROOT
+    ROOT,
 } from '@common/constants/routeNames.ts';
 import AutoPlay from '@/client/src/components/ui/AutoplaySlider.tsx';
 import noImage from '@/client/src/assets/images/no-image.png';
@@ -26,18 +26,21 @@ function RouteComponent() {
             altName: 'top-event',
             eventTitle: 'Top event title',
             eventDescription: 'Top event description',
+            eventCategory: 'Cultural',
         },
         {
             image: noImage,
             altName: 'top-event',
             eventTitle: 'Top event title',
             eventDescription: 'Top event description',
+            eventCategory: 'Cultural',
         },
         {
             image: noImage,
             altName: 'top-event',
             eventTitle: 'Top event title',
             eventDescription: 'Top event description',
+            eventCategory: 'Cultural',
         },
     ];
 
@@ -81,6 +84,7 @@ function RouteComponent() {
                             altName={item.altName}
                             eventTitle={item.eventTitle}
                             eventDescription={item.eventDescription}
+                            eventCategory={item.eventCategory}
                         />
                     ))}
                 </div>

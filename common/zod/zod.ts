@@ -12,8 +12,8 @@ export const eventSearchSchema = z.object({
     title: z.string().optional().catch(''),
     category: z.string().optional().catch(''),
     location: z.string().optional().catch(''),
-    start_date: z.string().pipe(z.coerce.date()).optional(),
-    end_date: z.string().pipe(z.coerce.date()).optional(),
+    start_date: z.string().optional().catch(''),
+    end_date: z.string().optional().catch(''),
 });
 
 const zodSchemas = (t: (key: string) => string) => {
