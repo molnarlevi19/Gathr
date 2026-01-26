@@ -87,17 +87,16 @@ async function seedUserContent(
     );
     await assignTagsToEvent(tx, event.id, tagIds);
 
-    const fundraiser = await fundraiserSeed(tx, organization.id, selectedCurrency.code, event.id);
+    const fundraiser = await fundraiserSeed(
+        tx,
+        organization.id,
+        selectedCurrency.code,
+        event.id,
+        userId
+    );
     await assignTagsToFundraiser(tx, fundraiser.id, tagIds);
 
-    await financeSeed(
-        tx,
-        fundraiser.id,
-        selectedCurrency.code,
-        userId,
-        eventOccurrence.id,
-        selectedCurrency.id
-    );
+    await financeSeed(tx, fundraiser.id, selectedCurrency.code, userId, eventOccurrence.id);
 }
 
 main()

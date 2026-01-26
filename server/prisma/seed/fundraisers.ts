@@ -7,7 +7,8 @@ export async function fundraiserSeed(
     tx: TransactionClient,
     organizationId: number,
     currencyCode: string,
-    eventId: number
+    eventId: number,
+    userId: number
 ) {
     const createdFundraiser = await tx.fundraiser.create({
         data: {
@@ -18,7 +19,7 @@ export async function fundraiserSeed(
             start_date: new Date(),
             end_date: faker.date.future(),
             status: FundraiserStatus.ACTIVE,
-            user_id: null,
+            user_id: userId,
             organization_id: organizationId,
             currency_code: currencyCode,
         },

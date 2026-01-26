@@ -229,8 +229,8 @@ model Ticket {
   user_id              Int              @db.UnsignedInt
   user                 User             @relation(fields: [user_id], references: [id])
   status               TicketStatus
-  currency_id          Int              @db.UnsignedInt
-  currency             Currency         @relation(fields: [currency_id], references: [id])
+  currency_code        String           @db.VarChar(3)
+  currency             Currency         @relation(fields: [currency_code], references: [code])
   created_at           DateTime         @default(now())
   updated_at           DateTime         @updatedAt
 
@@ -278,16 +278,16 @@ model Fundraiser {
   id                   Int                         @id @db.UnsignedInt @default(autoincrement())
   title                String                      @db.VarChar(50)
   story                String                      @db.Text
-  current_total        Int
+  current_total        Int                         @default(0)
   goal_amount          Int
   start_date           DateTime
   end_date             DateTime
   status               FundraiserStatus
   donations            Donation[]
-  user_id              Int?                        @db.UnsignedInt
-  creator              User?                       @relation(fields: [user_id], references: [id])
-  organization_id      Int                         @db.UnsignedInt
-  organization_creator Organization                @relation(fields: [organization_id], references: [id], onDelete: Cascade)
+  user_id              Int                         @db.UnsignedInt
+  creator              User                        @relation(fields: [user_id], references: [id])
+  organization_id      Int?                        @db.UnsignedInt
+  organization_creator Organization?               @relation(fields: [organization_id], references: [id], onDelete: Cascade)
   currency_code        String                      @db.VarChar(3)
   currency             Currency                    @relation(fields: [currency_code], references: [code])
   supporting_events    FundraiserSupportingEvent[]

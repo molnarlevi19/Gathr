@@ -7,8 +7,7 @@ export async function financeSeed(
     fundraiserId: number,
     currencyCode: string,
     userId: number,
-    eventOccurrenceId: number,
-    currencyId: number
+    eventOccurrenceId: number
 ) {
     await tx.donation.create({
         data: {
@@ -34,7 +33,7 @@ export async function financeSeed(
             purchase_date: new Date(),
             user_id: userId,
             status: TicketStatus.AVAILABLE,
-            currency_id: currencyId,
+            currency_code: currencyCode,
         },
     });
 }
