@@ -6,9 +6,16 @@ import i18next from '../i18n';
 import passport from 'passport';
 import authRoutes from './routes/authRoutes';
 import languageRoutes from './routes/languageRoutes';
-import {BASE_API, BASE_EVENT_API, BASE_ORG_API, BASE_USER_API} from '@common/constants/routeNames';
+import {
+    BASE_API,
+    BASE_EVENT_API,
+    BASE_FUNDRAISER_API,
+    BASE_ORG_API,
+    BASE_USER_API,
+} from '@common/constants/routeNames';
 import organizationRoutes from './routes/organizationRoutes';
 import eventRoutes from './routes/eventRoutes';
+import fundraiserRoutes from './routes/fundraiserRoutes';
 
 const app: Express = express();
 
@@ -26,6 +33,7 @@ app.use(BASE_USER_API, authRoutes);
 app.use(BASE_API, languageRoutes);
 app.use(BASE_ORG_API, organizationRoutes);
 app.use(BASE_EVENT_API, eventRoutes);
+app.use(BASE_FUNDRAISER_API, fundraiserRoutes);
 
 app.use(errorHandler);
 

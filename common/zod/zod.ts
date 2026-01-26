@@ -76,6 +76,7 @@ const zodSchemas = (t: (key: string) => string) => {
         end_date: z.string().pipe(z.coerce.date()),
         status: z.string(),
         currency_code: z.string(),
+        organization_id: z.number(),
     });
 
     return {

@@ -12,6 +12,7 @@ export const CASL_DELETE = 'delete';
 export const CASL_READ = 'read';
 export const CASL_EVENT = 'Event';
 export const CASL_ORGANIZATION = 'Organization';
+export const CASL_FUNDRAISER = 'Fundraiser';
 export const QUERY_KEY_EVENTS = 'events';
 export const QUERY_KEY_EVENT_CATEGORIES = 'event_categories';
 export const QUERY_KEY_EVENT_LOCATIONS = 'event_locations';

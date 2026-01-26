@@ -67,32 +67,24 @@ export async function handlePaginatedRequest<T, F>({
 export const buildEventWhereClause = (filters: EventFilters): Prisma.EventWhereInput => {
     const where: Prisma.EventWhereInput = {};
 
-    if (filters.title) {
-        where.title = {contains: filters.title};
-    }
+    if (filters.title) where.title = {contains: filters.title};
+    if (filters.category) where.category = filters.category as EventCategory;
 
-    if (filters.category) {
-        where.category = filters.category as EventCategory;
-    }
+    const occurrenceFilter = applyOverlapFilter(
+        filters.start_date,
+        filters.end_date,
+        'event_start',
+        'event_end'
+    );
 
-    const occurrenceFilter: Prisma.EventOccurrencesWhereInput = {};
+    if (occurrenceFilter.id) return {id: {in: []}};
 
     if (filters.location) {
         occurrenceFilter.location = {contains: filters.location};
     }
 
-    if (filters.start_date) {
-        occurrenceFilter.event_end = {gte: new Date(filters.start_date)};
-    }
-
-    if (filters.end_date) {
-        occurrenceFilter.event_start = {lte: new Date(filters.end_date)};
-    }
-
     if (Object.keys(occurrenceFilter).length > 0) {
-        where.event_occurrences = {
-            some: occurrenceFilter,
-        };
+        where.event_occurrences = {some: occurrenceFilter};
     }
 
     return where;
@@ -135,13 +127,36 @@ export const buildFundraiserWhereClause = (
         where.title = {contains: filters.title};
     }
 
-    if (filters.start_date) {
-        where.end_date = {gte: new Date(filters.start_date)};
+    const dateFilters = applyOverlapFilter(filters.start_date, filters.end_date);
+
+    return {
+        ...(filters.title && {title: {contains: filters.title}}),
+        ...dateFilters,
+    };
+};
+
+const applyOverlapFilter = (
+    startDate?: string,
+    endDate?: string,
+    dbStartKey: string = 'start_date',
+    dbEndKey: string = 'end_date'
+): Record<string, unknown> => {
+    const fStart: Date | null = startDate ? new Date(startDate) : null;
+    const fEnd: Date | null = endDate ? new Date(endDate) : null;
+
+    if (fStart && fEnd && fStart > fEnd) {
+        return {id: {in: []}};
     }
 
-    if (filters.end_date) {
-        where.start_date = {lte: new Date(filters.end_date)};
+    const conditions: Record<string, unknown> = {};
+
+    if (fStart) {
+        conditions[dbEndKey] = {gte: fStart};
     }
 
-    return where;
+    if (fEnd) {
+        conditions[dbStartKey] = {lte: fEnd};
+    }
+
+    return conditions;
 };
