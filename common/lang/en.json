@@ -170,6 +170,18 @@
       "update_fail": "Event update failed",
       "delete_success": "Event deleted successfully",
       "delete_fail": "Event deletion failed"
+    },
+    "fundraiser": {
+      "found_by_id_fail": "Fundraiser not found.",
+      "found_by_id_success": "Fundraiser retrieved successfully.",
+      "create_fail": "Failed to create fundraiser.",
+      "create_success": "Fundraiser created successfully.",
+      "update_fail": "Failed to update fundraiser.",
+      "update_success": "Fundraiser updated successfully.",
+      "delete_fail": "Failed to delete fundraiser.",
+      "delete_success": "Fundraiser deleted successfully.",
+      "get_statuses_fail": "Failed to retrieve status options.",
+      "get_all_status": "Fundraiser statuses retrieved successfully."
     }
   },
   "label": {

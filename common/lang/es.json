@@ -170,6 +170,18 @@
       "update_fail": "Error al actualizar el evento",
       "delete_success": "Evento eliminado con éxito",
       "delete_fail": "Error al eliminar el evento"
+    },
+    "fundraiser": {
+      "found_by_id_fail": "Recaudación de fondos no encontrada.",
+      "found_by_id_success": "Recaudación de fondos recuperada con éxito.",
+      "create_fail": "Error al crear la recaudación de fondos.",
+      "create_success": "Recaudación de fondos creada con éxito.",
+      "update_fail": "Error al actualizar la recaudación de fondos.",
+      "update_success": "Recaudación de fondos actualizada con éxito.",
+      "delete_fail": "Error al eliminar la recaudación de fondos.",
+      "delete_success": "Recaudación de fondos eliminada con éxito.",
+      "get_statuses_fail": "Error al recuperar las opciones de estado.",
+      "get_all_status": "Estados de la recaudación de fondos recuperados con éxito."
     }
   },
   "label": {

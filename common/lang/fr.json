@@ -170,6 +170,18 @@
       "update_fail": "Échec de la mise à jour de l'événement",
       "delete_success": "Événement supprimé avec succès",
       "delete_fail": "Échec de la suppression de l'événement"
+    },
+    "fundraiser": {
+      "found_by_id_fail": "Collecte de fonds introuvable.",
+      "found_by_id_success": "Collecte de fonds récupérée avec succès.",
+      "create_fail": "Échec de la création de la collecte de fonds.",
+      "create_success": "Collecte de fonds créée avec succès.",
+      "update_fail": "Échec de la mise à jour de la collecte de fonds.",
+      "update_success": "Collecte de fonds mise à jour avec succès.",
+      "delete_fail": "Échec de la suppression de la collecte de fonds.",
+      "delete_success": "Collecte de fonds supprimée avec succès.",
+      "get_statuses_fail": "Échec de la récupération des options de statut.",
+      "get_all_status": "Statuts de la collecte de fonds récupérés avec succès."
     }
   },
   "label": {

@@ -170,6 +170,18 @@
       "update_fail": "Event-Aktualisierung fehlgeschlagen",
       "delete_success": "Event erfolgreich gelöscht",
       "delete_fail": "Event-Löschung fehlgeschlagen"
+    },
+    "fundraiser": {
+      "found_by_id_fail": "Spendenaktion nicht gefunden.",
+      "found_by_id_success": "Spendenaktion erfolgreich abgerufen.",
+      "create_fail": "Erstellung der Spendenaktion fehlgeschlagen.",
+      "create_success": "Spendenaktion erfolgreich erstellt.",
+      "update_fail": "Aktualisierung der Spendenaktion fehlgeschlagen.",
+      "update_success": "Spendenaktion erfolgreich aktualisiert.",
+      "delete_fail": "Löschen der Spendenaktion fehlgeschlagen.",
+      "delete_success": "Spendenaktion erfolgreich gelöscht.",
+      "get_statuses_fail": "Abrufen der Statusoptionen fehlgeschlagen.",
+      "get_all_status": "Status der Spendenaktion erfolgreich abgerufen."
     }
   },
   "label": {

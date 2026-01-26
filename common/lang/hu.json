@@ -170,6 +170,18 @@
       "update_fail": "Esemény frissítése sikertelen",
       "delete_success": "Esemény sikeresen törölve",
       "delete_fail": "Esemény törlése sikertelen"
+    },
+    "fundraiser": {
+      "found_by_id_fail": "Az adománygyűjtés nem található.",
+      "found_by_id_success": "Az adománygyűjtés sikeresen lekérve.",
+      "create_fail": "Nem sikerült létrehozni az adománygyűjtést.",
+      "create_success": "Az adománygyűjtés sikeresen létrehozva.",
+      "update_fail": "Nem sikerült frissíteni az adománygyűjtést.",
+      "update_success": "Az adománygyűjtés sikeresen frissítve.",
+      "delete_fail": "Nem sikerült törölni az adománygyűjtést.",
+      "delete_success": "Az adománygyűjtés sikeresen törölve.",
+      "get_statuses_fail": "Nem sikerült lekérni az állapotlehetőségeket.",
+      "get_all_status": "Az adománygyűjtés állapotai sikeresen lekérve."
     }
   },
   "label": {
