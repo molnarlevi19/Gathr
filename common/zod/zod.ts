@@ -5,13 +5,18 @@ type ZodIssue = {
     message: string;
 }
 
-export type EventSearch = z.infer<typeof eventSearchSchema>;
-
 export const eventSearchSchema = z.object({
     page: z.coerce.number().catch(1),
     title: z.string().optional().catch(''),
     category: z.string().optional().catch(''),
     location: z.string().optional().catch(''),
+    start_date: z.string().optional().catch(''),
+    end_date: z.string().optional().catch(''),
+});
+
+export const fundraiserSearchSchema = z.object({
+    page: z.coerce.number().catch(1),
+    title: z.string().optional().catch(''),
     start_date: z.string().optional().catch(''),
     end_date: z.string().optional().catch(''),
 });
@@ -127,6 +132,8 @@ const zodSchemas = (t: (key: string) => string) => {
 export type ZodSchemas = ReturnType<typeof zodSchemas>;
 export type UpdateEventInput = z.infer<ZodSchemas['updateEventSchema']>;
 export type UpdateFundraiserInput = z.infer<ZodSchemas['updateFundraiserSchema']>;
+export type EventSearch = z.infer<typeof eventSearchSchema>;
+export type FundraiserSearch = z.infer<typeof fundraiserSearchSchema>;
 
 export default zodSchemas;
 export type {ZodIssue};

@@ -1,5 +1,5 @@
 import type {Event} from '@/client/src/types/Event.ts';
-import {createFileRoute, Link, useNavigate} from '@tanstack/react-router';
+import {createFileRoute, Link} from '@tanstack/react-router';
 import {useQuery} from '@tanstack/react-query';
 import EventCard from '@/client/src/components/ui/EventCard.tsx';
 import Pagination from '@/client/src/components/Pagination.tsx';
@@ -7,10 +7,15 @@ import FilterBar from '@/client/src/components/FilterBar.tsx';
 import createEventQueryOptions from '@/client/src/queryOptions/createEventQueryOptions.ts';
 import {LoaderCircle} from 'lucide-react';
 import {EVENT_ID_ROUTE} from '@common/constants/routeNames.ts';
-import {eventSearchSchema} from "@common/zod/zod.ts";
-import NoContentEvents from "@/client/src/components/ui/NoContentEvents.tsx";
-import {DEFAULT_PER_PAGE, DEFAULT_START_PAGE} from "@common/constants/constants.ts";
-import {useTranslation} from "react-i18next";
+import {type EventSearch, eventSearchSchema} from '@common/zod/zod.ts';
+import {DEFAULT_PER_PAGE} from '@common/constants/constants.ts';
+import {useTranslation} from 'react-i18next';
+import {useFilterUpdate} from '@/client/src/hooks/useFilterUpdate.ts';
+import {eventFilterFields} from '@/client/src/config/SearchFilterConfigs.ts';
+import createEventCategoryQueryOptions from '@/client/src/queryOptions/createEventCategoryQueryOptions.ts';
+import createEventLocationQueryOptions from '@/client/src/queryOptions/createEventLocationQueryOptions.ts';
+import {useMemo} from 'react';
+import NoContent from '@/client/src/components/NoContent.tsx';
 
 export const Route = createFileRoute('/event/')({
     validateSearch: (search) => eventSearchSchema.parse(search),
@@ -19,39 +24,43 @@ export const Route = createFileRoute('/event/')({
 
 function RouteComponent() {
     const {t} = useTranslation();
-    const searchParams = Route.useSearch();
-    const navigate = useNavigate({from: Route.fullPath});
+    const searchParams: EventSearch = Route.useSearch();
 
     const {data, isPending, isError} = useQuery(createEventQueryOptions(searchParams));
+    const {data: categories} = useQuery(createEventCategoryQueryOptions());
+    const {data: locations} = useQuery(createEventLocationQueryOptions());
 
-    const handleFilterUpdate = async (updates: Partial<typeof searchParams>) => {
-        await navigate({
-            search: (prev) => ({
-                ...prev,
-                ...updates,
-                page: updates.page ?? DEFAULT_START_PAGE
-            }),
-            replace: true,
+    const handleFilterUpdate: (updates: Partial<EventSearch>) => Promise<void> = useFilterUpdate<EventSearch>();
+
+    const populatedFilterFields = useMemo(() => {
+        return eventFilterFields.map((field) => {
+            if (field.name === 'category') {
+                return {...field, options: categories || []};
+            }
+            if (field.name === 'location') {
+                return {...field, options: locations || []};
+            }
+            return field;
         });
-    };
+    }, [categories, locations]);
 
     if (isPending) {
         return (
             <div className="flex items-center justify-center h-screen">
-                <LoaderCircle className="animate-spin text-cyan-500" size={48}/>
+                <LoaderCircle className="animate-spin text-cyan-500" size={48} />
             </div>
         );
     }
     if (isError) return <span className="text-black">Error fetching events!</span>;
 
-    const hasEvents = data && data.data.length > 0;
+    const hasEvents: boolean = data && data.data.length > 0;
     return (
         <>
             <div className="bg-gray-200 min-h-screen">
-                <div
-                    className="flex justify-center items-center text-black bg-linear-to-b from-cyan-500 to-transparent p-8">
+                <div className="flex justify-center items-center text-black bg-linear-to-b from-cyan-500 to-transparent p-8">
                     <FilterBar
                         filters={searchParams}
+                        fields={populatedFilterFields}
                         onUpdate={handleFilterUpdate}
                     />
                 </div>
@@ -85,20 +94,22 @@ function RouteComponent() {
                                     perPage={DEFAULT_PER_PAGE}
                                     total={data?.total || 0}
                                     currentPage={searchParams.page}
-                                    setCurrentPage={(p: number) => handleFilterUpdate({page: p})}
+                                    setCurrentPage={(page: number): Promise<void> => handleFilterUpdate({page: page})}
                                 />
                             </div>
                         </div>
                     </div>
                 ) : (
-                    <NoContentEvents
-                        onClearFilters={() => handleFilterUpdate({
-                            title: '',
-                            category: '',
-                            location: '',
-                            start_date: '',
-                            end_date: ''
-                        })}
+                    <NoContent
+                        title={'ui.page.event.no_content_title'}
+                        description={'ui.page.event.no_content_desc'}
+                        onClearFilters={(): Promise<void> =>
+                            handleFilterUpdate({
+                                title: '',
+                                start_date: '',
+                                end_date: '',
+                            })
+                        }
                     />
                 )}
             </div>
