@@ -6,10 +6,10 @@ import {
     MEMBERSHIP_ROUTE,
     ROOT,
 } from '@common/constants/routeNames.ts';
-import AutoPlay from '@/client/src/components/ui/AutoplaySlider.tsx';
+import AutoPlay from '@/client/src/components/ui/index/AutoplaySlider.tsx';
 import noImage from '@/client/src/assets/images/no-image.png';
 import EventCard from '@/client/src/components/ui/EventCard.tsx';
-import DiscoverCategories from '@/client/src/components/DiscoverCategories.tsx';
+import DiscoverCategories from '@/client/src/components/ui/index/DiscoverCategories.tsx';
 import NavigateButton from '@/client/src/components/NavigateButton.tsx';
 import {useTranslation} from 'react-i18next';
 
