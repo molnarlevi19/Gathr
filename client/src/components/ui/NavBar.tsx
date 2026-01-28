@@ -98,7 +98,7 @@ function NavBar() {
                     <Link to={EVENT_ROUTE} search={{ page: 1 }} className="hover:text-cyan-200 transition-colors">
                         {t('label.events')}
                     </Link>
-                    <Link to={FUNDRAISER_ROUTE} className="hover:text-cyan-200 transition-colors">
+                    <Link to={FUNDRAISER_ROUTE} search={{ page: 1 }} className="hover:text-cyan-200 transition-colors">
                         {t('label.fundraising')}
                     </Link>
                     <Link to={MEMBERSHIP_ROUTE} className="hover:text-cyan-200 transition-colors">
@@ -112,14 +112,14 @@ function NavBar() {
                     <button
                         onClick={logout}
                         disabled={!isAuthenticated}
-                        className="btn bg-cyan-400 hover:bg-cyan-500 border-none text-white text-lg font-normal px-8 h-12 min-h-[3rem] rounded shadow-sm ml-4"
+                        className="btn bg-cyan-400 hover:bg-cyan-500 border-none text-white text-lg font-normal px-8 h-12 min-h-12 rounded shadow-sm ml-4"
                     >
                         {isAuthenticated ? t('label.logout') : t('label.logout_loading')}
                     </button>
                 ) : (
                     <Link
                         to={LOGIN}
-                        className="btn bg-cyan-400 hover:bg-cyan-500 border-none text-white text-lg font-normal px-8 h-12 min-h-[3rem] rounded shadow-sm ml-4"
+                        className="btn bg-cyan-400 hover:bg-cyan-500 border-none text-white text-lg font-normal px-8 h-12 min-h-12 rounded shadow-sm ml-4"
                     >
                         {t('label.login')}
                     </Link>

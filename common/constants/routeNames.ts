@@ -12,6 +12,7 @@ export const LOGIN_PROFILE_API = '/api/user/login';
 export const LOGOUT_PROFILE_API = '/api/user/logout';
 export const LANGUAGE_API = '/api/language';
 export const EVENT_PAGINATE_API = 'api/event';
+export const FUNDRAISER_PAGINATE_API = 'api/fundraiser';
 export const EVENT_CATEGORIES_API = 'api/event/categories';
 export const EVENT_LOCATIONS_API = 'api/event/locations';
 export const LANGUAGE = '/language';

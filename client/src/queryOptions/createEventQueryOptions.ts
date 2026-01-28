@@ -4,22 +4,17 @@ import {queryOptions} from '@tanstack/react-query';
 import {EVENT_PAGINATE_API} from '@common/constants/routeNames.ts';
 import type {LengthAwarePaginator} from '@/client/src/types/LengthAwarePaginator.ts';
 import type {Event} from '@/client/src/types/Event.ts';
-import type {EventSearch} from "@common/zod/zod.ts";
+import type {EventSearch} from '@common/zod/zod.ts';
 
-export default function createEventQueryOptions(
-    filters: EventSearch
-) {
+export default function createEventQueryOptions(filters: EventSearch) {
     return queryOptions({
         queryKey: [QUERY_KEY_EVENTS, filters],
-        queryFn: (): Promise<LengthAwarePaginator<Event>> =>
-            fetchEvents(filters),
+        queryFn: (): Promise<LengthAwarePaginator<Event>> => fetchEvents(filters),
     });
 }
 
-async function fetchEvents(
-    filters: EventSearch
-): Promise<LengthAwarePaginator<Event>> {
-    const params: Record<string, string> = { page: filters.page.toString() };
+async function fetchEvents(filters: EventSearch): Promise<LengthAwarePaginator<Event>> {
+    const params: Record<string, string> = {page: filters.page.toString()};
     if (filters.title) params.title = filters.title;
     if (filters.category) params.category = filters.category;
     if (filters.location) params.location = filters.location;
