@@ -10,7 +10,9 @@
     "get_all_location": "Event location retrieved successfully",
     "get_all_location_fail": "Event location failed to retrieve",
     "search": "Search",
-    "clear": "Clear"
+    "clear": "Clear",
+    "no_content_clear": "Clear all filters",
+    "whats_happening": "What’s Happening in"
   },
   "ui": {
     "page": {
@@ -29,13 +31,7 @@
         "fundraisers": "Fundraisers",
         "education": "Education",
         "entertainment": "Entertainment",
-        "get_ticket": "Buy ticket",
-        "whats_happening": "What’s Happening in",
-        "all_location": "All Locations",
-        "all_categories": "All Categories",
-        "no_content_title": "No events found",
-        "no_content_desc": "We couldn't find any events matching your current search criteria. Try adjusting your filters or browsing all upcoming events.",
-        "no_content_clear": "Clear all filters"
+        "get_ticket": "Buy ticket"
       },
       "membership": {
         "main_tag": "Pricing that grows with your team",
@@ -73,6 +69,21 @@
         "values_section_sub_06": "Recharging is essential to creativity. We respect everyone’s time and boundaries outside of work.",
         "team_main": "Our team",
         "team_sub": "Meet the dedicated dreamers and builders behind the scenes who make our vision a reality every day."
+      },
+      "event": {
+        "event_name": "Event name",
+        "all_location": "All Locations",
+        "all_categories": "All Categories",
+        "no_content_title": "No events found",
+        "no_content_desc": "We couldn't find any events matching your current search criteria. Try adjusting your filters or browsing all upcoming events."
+      },
+      "fundraiser": {
+        "current_total": "Current total",
+        "goal_amount": "Goal amount",
+        "reached": "reached",
+        "fundraiser_name": "Fundraiser name",
+        "no_content_title": "No fundraiser found",
+        "no_content_desc": "We couldn't find any fundraiser matching your current search criteria. Try adjusting your filters or browsing all fundraisers."
       }
     }
   },

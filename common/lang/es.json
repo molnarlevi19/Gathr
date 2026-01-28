@@ -10,7 +10,9 @@
     "get_all_location": "Ubicaciones de eventos recuperadas con éxito",
     "get_all_location_fail": "Las ubicaciones de eventos no pudieron recuperarse",
     "search": "Buscar",
-    "clear": "Borrar"
+    "clear": "Borrar",
+    "no_content_clear": "Borrar todos los filtros",
+    "whats_happening": "Qué está pasando en"
   },
   "ui": {
     "page": {
@@ -29,13 +31,7 @@
         "fundraisers": "Recaudaciones de fondos",
         "education": "Educación",
         "entertainment": "Entretenimiento",
-        "get_ticket": "Comprar entrada",
-        "whats_happening": "Qué está pasando en",
-        "all_location": "Todas las ubicaciones",
-        "all_categories": "Todas las categorías",
-        "no_content_title": "No se encontraron eventos",
-        "no_content_desc": "No pudimos encontrar ningún evento que coincida con tus criterios de búsqueda actuales. Intenta ajustar tus filtros o explora todos los próximos eventos.",
-        "no_content_clear": "Borrar todos los filtros"
+        "get_ticket": "Comprar entrada"
       },
       "membership": {
         "main_tag": "Precios que crecen con tu equipo",
@@ -73,6 +69,21 @@
         "values_section_sub_06": "Recargar energías es esencial para la creatividad. Respetamos el tiempo y los límites de cada persona fuera del trabajo.",
         "team_main": "Nuestro equipo",
         "team_sub": "Conoce a los soñadores y constructores dedicados tras escena que hacen realidad nuestra visión cada día."
+      },
+      "event": {
+        "event_name": "Nombre del evento",
+        "all_location": "Todas las ubicaciones",
+        "all_categories": "Todas las categorías",
+        "no_content_title": "No se encontraron eventos",
+        "no_content_desc": "No pudimos encontrar ningún evento que coincida con tus criterios de búsqueda actuales. Intenta ajustar tus filtros o explora todos los próximos eventos."
+      },
+      "fundraiser": {
+        "current_total": "Total actual",
+        "goal_amount": "Monto de la meta",
+        "reached": "alcanzado",
+        "fundraiser_name": "Nombre de la recaudación de fondos",
+        "no_content_title": "No se encontró la recaudación de fondos",
+        "no_content_desc": "No pudimos encontrar ninguna recaudación de fondos que coincida con tus criterios de búsqueda actuales. Intenta ajustar tus filtros o explora todas las recaudaciones de fondos."
       }
     }
   },

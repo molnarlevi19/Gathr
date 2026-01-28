@@ -10,7 +10,9 @@
     "get_all_location": "Esemény helyszínek sikeresen lekérve",
     "get_all_location_fail": "Esemény helyszínek lekérése sikertelen",
     "search": "Keresés",
-    "clear": "Törlés"
+    "clear": "Törlés",
+    "no_content_clear": "Összes szűrő törlése",
+    "whats_happening": "Mi történik itt:"
   },
   "ui": {
     "page": {
@@ -24,18 +26,12 @@
         "top_events": "Legnépszerűbb események",
         "let_discover": "Fedezz fel!",
         "sport": "Sport",
-        "concerts": "Koncertek",
+        "concerts": "Konzertek",
         "corporate": "Vállalati",
         "fundraisers": "Adománygyűjtők",
         "education": "Oktatás",
         "entertainment": "Szórakozás",
-        "get_ticket": "Jegyvásárlás",
-        "whats_happening": "Mi történik itt:",
-        "all_location": "Minden helyszín",
-        "all_categories": "Minden kategória",
-        "no_content_title": "Nem található esemény",
-        "no_content_desc": "Nem találtunk a keresési feltételeknek megfelelő eseményt. Próbálja módosítani a szűrőket, vagy böngésszen az összes közelgő esemény között.",
-        "no_content_clear": "Összes szűrő törlése"
+        "get_ticket": "Jegyvásárlás"
       },
       "membership": {
         "main_tag": "Árazás, amely együtt nő a csapatoddal",
@@ -52,7 +48,7 @@
         "main_sub_1": "A Gathr azért jött létre, hogy lebontsa a korlátokat az események szervezői és közönségük között. Hiszünk abban, hogy egy esemény kezelése ugyanolyan hálát adó feladat kellene, hogy legyen, mint a részvétel.",
         "main_sub_2": "Találd meg a közösséged: Dinamikus felfedező eszközeinkkel soha nem maradsz le semmiről. Egyszerűen szűrj kategóriák és helyszínek szerint, hogy megtaláld, hová tartozol ezen a hétvégén.",
         "main_sub_3": "Csatlakozz az ügyhöz: Egyszerű jegyvásárlás. A belépésen túl a Gathr támogatja az adománygyűjtéseket és a többhelyszínes élményeket is, így minden eddiginél könnyebb egy nagyobb cél részévé válni.",
-        "main_sub_4": "Alkotóknak tervezve: A szervezői műszerfal egy professzionális produkciós csapat erejét adja a zsebedbe. A létrehozástól a befejezésig teljes CRUD (kezelési) jogosultságod van a magabiztos vezetéshez.",
+        "main_sub_4": "Alkotóknak tervezve: A szervezői műszerfal egy professzionális produkciós csapat erejét adja a zöbedbe. A létrehozástól a befejezésig teljes CRUD (kezelési) jogosultságod van a magabiztos vezetéshez.",
         "second_section_main": "Megváltoztatjuk az emberek kapcsolódási módját",
         "second_section_sub": "Platformunk közös élményeken és jelentőségteljes interakciókon keresztül hozza össze az embereket világszerte.",
         "third_section_main": "Küldetésünk",
@@ -73,6 +69,21 @@
         "values_section_sub_06": "A feltöltődés elengedhetetlen a kreativitáshoz. Tiszteletben tartjuk mindenki idejét és határait a munkán kívül.",
         "team_main": "Csapatunk",
         "team_sub": "Ismerd meg a színfalak mögötti elkötelezett álmodozókat és építőket, akik nap mint nap valóra váltják víziónkat."
+      },
+      "event": {
+        "event_name": "Esemény neve",
+        "all_location": "Minden helyszín",
+        "all_categories": "Minden kategória",
+        "no_content_title": "Nem található esemény",
+        "no_content_desc": "Nem találtunk a keresési feltételeknek megfelelő eseményt. Próbálja módosítani a szűrőket, vagy böngésszen az összes közelgő esemény között."
+      },
+      "fundraiser": {
+        "current_total": "Jelenlegi összeg",
+        "goal_amount": "Célösszeg",
+        "reached": "elérve",
+        "fundraiser_name": "Adománygyűjtés neve",
+        "no_content_title": "Nem található adománygyűjtés",
+        "no_content_desc": "Nem találtunk a keresési feltételeknek megfelelő adománygyűjtést. Próbálja módosítani a szűrőket, vagy böngésszen az összes adománygyűjtés között."
       }
     }
   },

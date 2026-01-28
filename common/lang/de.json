@@ -10,7 +10,9 @@
     "get_all_location": "Veranstaltungsorte erfolgreich abgerufen",
     "get_all_location_fail": "Abrufen der Veranstaltungsorte fehlgeschlagen",
     "search": "Suchen",
-    "clear": "Leeren"
+    "clear": "Leeren",
+    "no_content_clear": "Alle Filter löschen",
+    "whats_happening": "Was passiert in"
   },
   "ui": {
     "page": {
@@ -29,13 +31,7 @@
         "fundraisers": "Spendenaktionen",
         "education": "Bildung",
         "entertainment": "Unterhaltung",
-        "get_ticket": "Ticket kaufen",
-        "whats_happening": "Was passiert in",
-        "all_location": "Alle Orte",
-        "all_categories": "Alle Kategorien",
-        "no_content_title": "Keine Events gefunden",
-        "no_content_desc": "Wir konnten keine Events finden, die Ihren aktuellen Suchkriterien entsprechen. Versuchen Sie, Ihre Filter anzupassen oder alle bevorstehenden Events zu durchsuchen.",
-        "no_content_clear": "Alle Filter löschen"
+        "get_ticket": "Ticket kaufen"
       },
       "membership": {
         "main_tag": "Preise, die mit Ihrem Team wachsen",
@@ -73,6 +69,21 @@
         "values_section_sub_06": "Auftanken ist wichtig für die Kreativität. Wir respektieren die Zeit und die Grenzen jedes Einzelnen außerhalb der Arbeit.",
         "team_main": "Unser Team",
         "team_sub": "Lerne die engagierten Träumer und Macher hinter den Kulissen kennen, die unsere Vision jeden Tag Wirklichkeit werden lassen."
+      },
+      "event": {
+        "event_name": "Event-Name",
+        "all_location": "Alle Standorte",
+        "all_categories": "Alle Kategorien",
+        "no_content_title": "Keine Events gefunden",
+        "no_content_desc": "Wir konnten keine Events finden, die Ihren aktuellen Suchkriterien entsprechen. Versuchen Sie, Ihre Filter anzupassen oder alle bevorstehenden Events zu durchsuchen."
+      },
+      "fundraiser": {
+        "current_total": "Aktueller Stand",
+        "goal_amount": "Spendenziel",
+        "reached": "erreicht",
+        "fundraiser_name": "Name der Spendenaktion",
+        "no_content_title": "Keine Spendenaktion gefunden",
+        "no_content_desc": "Wir konnten keine Spendenaktion finden, die Ihren aktuellen Suchkriterien entsprechen. Versuchen Sie, Ihre Filter anzupassen oder alle Spendenaktionen zu durchsuchen."
       }
     }
   },

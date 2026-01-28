@@ -10,7 +10,9 @@
     "get_all_location": "Lieux de l'événement récupérés avec succès",
     "get_all_location_fail": "Échec de la récupération des lieux de l'événement",
     "search": "Rechercher",
-    "clear": "Effacer"
+    "clear": "Effacer",
+    "no_content_clear": "Effacer tous les filtres",
+    "whats_happening": "Ce qui se passe à"
   },
   "ui": {
     "page": {
@@ -29,13 +31,7 @@
         "fundraisers": "Collectes de fonds",
         "education": "Éducation",
         "entertainment": "Divertissement",
-        "get_ticket": "Acheter un billet",
-        "whats_happening": "Ce qui se passe à",
-        "all_location": "Tous les lieux",
-        "all_categories": "Toutes les catégories",
-        "no_content_title": "Aucun événement trouvé",
-        "no_content_desc": "Nous n'avons trouvé aucun événement correspondant à vos critères de recherche actuels. Essayez d'ajuster vos filtres ou de parcourir tous les événements à venir.",
-        "no_content_clear": "Effacer tous les filtres"
+        "get_ticket": "Acheter un billet"
       },
       "membership": {
         "main_tag": "Une tarification qui évolue avec votre équipe",
@@ -60,7 +56,7 @@
         "fourth_section_main": "Nos valeurs",
         "fourth_section_sub": "Nous pensons que le meilleur travail est accompli lorsque nous donnons la priorité aux personnes, à la transparence et à la croissance constante.",
         "values_section_main_01": "Visez l'excellence",
-        "values_section_sub_01": "Nous sommes obsédés par la qualité et le détail, garantissant que tout ce que nous construisons répond aux normes les plus élevées.",
+        "values_section_sub_01": "Nous sommes obsédés par la qualité et le détail, garantissant que tout ce que nous construisons répond aux normes plus élevées.",
         "values_section_main_02": "Partagez tout ce que vous savez",
         "values_section_sub_02": "Visez l'excellence",
         "values_section_main_03": "Apprendre toujours",
@@ -73,6 +69,21 @@
         "values_section_sub_06": "Se ressourcer est essentiel à la créativité. Nous respectons le temps et les limites de chacun en dehors du travail.",
         "team_main": "Notre équipe",
         "team_sub": "Rencontrez les rêveurs et les bâtisseurs passionnés qui, en coulisses, font de notre vision une réalité chaque jour."
+      },
+      "event": {
+        "event_name": "Nom de l'événement",
+        "all_location": "Tous les lieux",
+        "all_categories": "Toutes les catégories",
+        "no_content_title": "Aucun événement trouvé",
+        "no_content_desc": "Nous n'avons trouvé aucun événement correspondant à vos critères de recherche actuels. Essayez d'ajuster vos filtres ou de parcourir tous les événements à venir."
+      },
+      "fundraiser": {
+        "current_total": "Total actuel",
+        "goal_amount": "Objectif",
+        "reached": "atteint",
+        "fundraiser_name": "Nom de la collecte de fonds",
+        "no_content_title": "Aucune collecte de fonds trouvée",
+        "no_content_desc": "Nous n'avons trouvé aucune collecte de fonds correspondant à vos critères de recherche actuels. Essayez d'ajuster vos filtres ou de parcourir toutes les collectes de fonds."
       }
     }
   },
