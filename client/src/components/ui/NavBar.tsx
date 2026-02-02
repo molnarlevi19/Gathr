@@ -95,10 +95,18 @@ function NavBar() {
             </div>
             <div className="flex items-center gap-8">
                 <div className="hidden md:flex gap-8 text-xl font-medium text-white">
-                    <Link to={EVENT_ROUTE} search={{ page: 1 }} className="hover:text-cyan-200 transition-colors">
+                    <Link
+                        to={EVENT_ROUTE}
+                        search={{page: 1}}
+                        className="hover:text-cyan-200 transition-colors"
+                    >
                         {t('label.events')}
                     </Link>
-                    <Link to={FUNDRAISER_ROUTE} search={{ page: 1 }} className="hover:text-cyan-200 transition-colors">
+                    <Link
+                        to={FUNDRAISER_ROUTE}
+                        search={{page: 1}}
+                        className="hover:text-cyan-200 transition-colors"
+                    >
                         {t('label.fundraising')}
                     </Link>
                     <Link to={MEMBERSHIP_ROUTE} className="hover:text-cyan-200 transition-colors">

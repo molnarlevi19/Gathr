@@ -30,7 +30,8 @@ function RouteComponent() {
     const {data: categories} = useQuery(createEventCategoryQueryOptions());
     const {data: locations} = useQuery(createEventLocationQueryOptions());
 
-    const handleFilterUpdate: (updates: Partial<EventSearch>) => Promise<void> = useFilterUpdate<EventSearch>();
+    const handleFilterUpdate: (updates: Partial<EventSearch>) => Promise<void> =
+        useFilterUpdate<EventSearch>();
 
     const populatedFilterFields = useMemo(() => {
         return eventFilterFields.map((field) => {
@@ -94,7 +95,9 @@ function RouteComponent() {
                                     perPage={DEFAULT_PER_PAGE}
                                     total={data?.total || 0}
                                     currentPage={searchParams.page}
-                                    setCurrentPage={(page: number): Promise<void> => handleFilterUpdate({page: page})}
+                                    setCurrentPage={(page: number): Promise<void> =>
+                                        handleFilterUpdate({page: page})
+                                    }
                                 />
                             </div>
                         </div>

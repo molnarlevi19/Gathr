@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SuccessRouteImport } from './routes/success'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as GuestRouteImport } from './routes/_guest'
@@ -33,6 +34,11 @@ import { Route as AuthenticatedOrganizationCreateRouteImport } from './routes/_a
 import { Route as AuthenticatedFundraiserCreateRouteImport } from './routes/_authenticated/fundraiser.create'
 import { Route as AuthenticatedEventCreateRouteImport } from './routes/_authenticated/event.create'
 
+const SuccessRoute = SuccessRouteImport.update({
+  id: '/success',
+  path: '/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
@@ -161,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/membership': typeof MembershipRoute
+  '/success': typeof SuccessRoute
   '/profile': typeof AuthenticatedProfileRouteWithChildren
   '/login': typeof GuestLoginRoute
   '/register': typeof GuestRegisterRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/membership': typeof MembershipRoute
+  '/success': typeof SuccessRoute
   '/login': typeof GuestLoginRoute
   '/register': typeof GuestRegisterRoute
   '/event/$eventId': typeof EventEventIdRoute
@@ -209,6 +217,7 @@ export interface FileRoutesById {
   '/_guest': typeof GuestRouteWithChildren
   '/about': typeof AboutRoute
   '/membership': typeof MembershipRoute
+  '/success': typeof SuccessRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRouteWithChildren
   '/_guest/login': typeof GuestLoginRoute
   '/_guest/register': typeof GuestRegisterRoute
@@ -234,6 +243,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/membership'
+    | '/success'
     | '/profile'
     | '/login'
     | '/register'
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/membership'
+    | '/success'
     | '/login'
     | '/register'
     | '/event/$eventId'
@@ -281,6 +292,7 @@ export interface FileRouteTypes {
     | '/_guest'
     | '/about'
     | '/membership'
+    | '/success'
     | '/_authenticated/profile'
     | '/_guest/login'
     | '/_guest/register'
@@ -307,6 +319,7 @@ export interface RootRouteChildren {
   GuestRoute: typeof GuestRouteWithChildren
   AboutRoute: typeof AboutRoute
   MembershipRoute: typeof MembershipRoute
+  SuccessRoute: typeof SuccessRoute
   EventEventIdRoute: typeof EventEventIdRoute
   FundraiserFundraiserIdRoute: typeof FundraiserFundraiserIdRoute
   OrganizationOrganizationIdRoute: typeof OrganizationOrganizationIdRoute
@@ -317,6 +330,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/success': {
+      id: '/success'
+      path: '/success'
+      fullPath: '/success'
+      preLoaderRoute: typeof SuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/membership': {
       id: '/membership'
       path: '/membership'
@@ -538,6 +558,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuestRoute: GuestRouteWithChildren,
   AboutRoute: AboutRoute,
   MembershipRoute: MembershipRoute,
+  SuccessRoute: SuccessRoute,
   EventEventIdRoute: EventEventIdRoute,
   FundraiserFundraiserIdRoute: FundraiserFundraiserIdRoute,
   OrganizationOrganizationIdRoute: OrganizationOrganizationIdRoute,
