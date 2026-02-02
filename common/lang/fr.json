@@ -12,7 +12,9 @@
     "search": "Rechercher",
     "clear": "Effacer",
     "no_content_clear": "Effacer tous les filtres",
-    "whats_happening": "Ce qui se passe à"
+    "whats_happening": "Ce qui se passe à",
+    "payment_fail": "Le paiement a échoué. Veuillez vérifier les détails de votre carte et réessayer.",
+    "payment_success": "Paiement réussi !"
   },
   "ui": {
     "page": {
@@ -38,10 +40,22 @@
         "secondary_tag": "Choisissez un forfait abordable, doté des meilleures fonctionnalités pour engager votre public et stimuler vos ventes.",
         "starter_title": "Starter",
         "starter_desc": "Conçu pour les particuliers. Découvrez les événements et collectes de fonds à venir, trouvez ce qui vous passionne et inscrivez-vous pour réserver vos billets instantanément.",
-        "pro_title": "Pro",
+        "premium_title": "prime",
         "pro_desc": "Conçu pour les équipes en croissance et les organisateurs locaux. Organisez vos propres événements et collectes de fonds, engagez votre communauté avec des outils de gestion puissants et suivez vos ventes de billets en temps réel.",
         "enterprise_title": "Enterprise",
-        "enterprise_desc": "Conçu pour les organisations et entreprises à fort volume. Développez vos opérations avec une collaboration avancée, accédez à des analyses de performance approfondies et débloquez des outils personnalisés pour maximiser votre portée."
+        "enterprise_desc": "Conçu pour les organisations et entreprises à fort volume. Développez vos opérations avec une collaboration avancée, accédez à des analyses de performance approfondies et débloquez des outils personnalisés pour maximiser votre portée.",
+        "go_main_page": "Aller à la page principale",
+        "upgrade": "Merci pour votre achat. Votre adhésion a été mise à niveau.",
+        "cancel_button": "Annuler l'abonnement",
+        "subscription_end": "Se termine le {{- cancelDate}}",
+        "current_selection": "Sélection actuelle",
+        "cancel_fail": "Échec de l'annulation",
+        "cancel_success": "Abonnement annulé. La période se termine le {{- dateStr}}",
+        "session_created": "La session de paiement est créée",
+        "session_failed": "Échec de la création de la session de paiement",
+        "no_signature_stripe": "Aucune signature trouvée",
+        "no_subscription_info": "Aucune information d'abonnement trouvée.",
+        "no_active_subscription": "Aucun abonnement actif à annuler."
       },
       "about": {
         "main_tag": "Chaque belle rencontre commence par un lieu de rassemblement.",

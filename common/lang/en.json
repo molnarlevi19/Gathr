@@ -12,7 +12,9 @@
     "search": "Search",
     "clear": "Clear",
     "no_content_clear": "Clear all filters",
-    "whats_happening": "What’s Happening in"
+    "whats_happening": "What’s Happening in",
+    "payment_fail": "Payment failed. Please check your card details and try again.",
+    "payment_success": "Payment Successful!"
   },
   "ui": {
     "page": {
@@ -38,10 +40,22 @@
         "secondary_tag": "Choose an affordable plan that’s packed with the best features for engaging your audience and driving sales.",
         "starter_title": "Starter",
         "starter_desc": "Designed for individuals. Explore upcoming events and fundraisers, find what excites you, and register to start booking your tickets instantly.",
-        "pro_title": "Pro",
+        "premium_title": "Premium",
         "pro_desc": "Designed for growing teams and local organizers. Host your own events and fundraisers, engage your community with powerful management tools, and track your ticket sales in real-time.",
         "enterprise_title": "Enterprise",
-        "enterprise_desc": "Designed for high-volume organizations and enterprises. Scale your operations with advanced collaboration, access deep performance insights, and unlock custom tools to maximize your audience reach."
+        "enterprise_desc": "Designed for high-volume organizations and enterprises. Scale your operations with advanced collaboration, access deep performance insights, and unlock custom tools to maximize your audience reach.",
+        "go_main_page": "Go to the Main Page",
+        "upgrade": "Thank you for your purchase. Your membership has been upgraded.",
+        "cancel_button": "Cancel subscription",
+        "subscription_end": "Ends on {{- cancelDate}}",
+        "current_selection": "Current Selection",
+        "cancel_fail": "Cancellation failed",
+        "cancel_success": "Subscription cancelled. Period ends on {{- dateStr}}",
+        "session_created": "Checkout session is created",
+        "session_failed": "Checkout session creation failed",
+        "no_signature_stripe": "No signature found",
+        "no_subscription_info": "No subscription information found.",
+        "no_active_subscription": "No active subscription to cancel."
       },
       "about": {
         "main_tag": "Every great connection starts with a place to gather.",

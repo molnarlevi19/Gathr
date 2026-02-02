@@ -12,7 +12,9 @@
     "search": "Suchen",
     "clear": "Leeren",
     "no_content_clear": "Alle Filter löschen",
-    "whats_happening": "Was passiert in"
+    "whats_happening": "Was passiert in",
+    "payment_fail": "Zahlung fehlgeschlagen. Bitte überprüfen Sie Ihre Kartendaten und versuchen Sie es erneut.",
+    "payment_success": "Zahlung erfolgreich!"
   },
   "ui": {
     "page": {
@@ -38,10 +40,22 @@
         "secondary_tag": "Wählen Sie einen erschwinglichen Plan mit den besten Funktionen, um Ihr Publikum zu begeistern und den Umsatz zu steigern.",
         "starter_title": "Starter",
         "starter_desc": "Entwickelt für Einzelpersonen. Entdecken Sie kommende Veranstaltungen und Spendenaktionen, finden Sie, was Sie begeistert, und registrieren Sie sich, um sofort Tickets zu buchen.",
-        "pro_title": "Pro",
+        "premium_title": "Premium",
         "pro_desc": "Entwickelt für wachsende Teams und lokale Organisatoren. Veranstalten Sie eigene Events und Spendenaktionen, binden Sie Ihre Community mit leistungsstarken Management-Tools ein und verfolgen Sie Ticketverkäufe in Echtzeit.",
         "enterprise_title": "Enterprise",
-        "enterprise_desc": "Entwickelt für große Organisationen und Unternehmen. Skalieren Sie Ihre Abläufe mit fortschrittlicher Zusammenarbeit, greifen Sie auf tiefe Einblicke in die Performance zu und nutzen Sie maßgeschneiderte Tools für maximale Reichweite."
+        "enterprise_desc": "Entwickelt für große Organisationen und Unternehmen. Skalieren Sie Ihre Abläufe mit fortschrittlicher Zusammenarbeit, greifen Sie auf tiefe Einblicke in die Performance zu und nutzen Sie maßgeschneiderte Tools für maximale Reichweite.",
+        "go_main_page": "Zur Hauptseite",
+        "upgrade": "Vielen Dank für Ihren Kauf. Ihre Mitgliedschaft wurde aktualisiert.",
+        "cancel_button": "Abonnement kündigen",
+        "subscription_end": "Endet am {{- cancelDate}}",
+        "current_selection": "Aktuelle Auswahl",
+        "cancel_fail": "Kündigung fehlgeschlagen",
+        "cancel_success": "Abonnement gekündigt. Zeitraum endet am {{- dateStr}}",
+        "session_created": "Checkout-Sitzung wurde erstellt",
+        "session_failed": "Erstellung der Checkout-Sitzung fehlgeschlagen",
+        "no_signature_stripe": "Keine Signatur gefunden",
+        "no_subscription_info": "Keine Abonnementinformationen gefunden.",
+        "no_active_subscription": "Kein aktives Abonnement zum Kündigen."
       },
       "about": {
         "main_tag": "Jede große Verbindung beginnt mit einem Ort der Zusammenkunft.",

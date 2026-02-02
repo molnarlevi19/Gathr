@@ -12,7 +12,9 @@
     "search": "Buscar",
     "clear": "Borrar",
     "no_content_clear": "Borrar todos los filtros",
-    "whats_happening": "Qué está pasando en"
+    "whats_happening": "Qué está pasando en",
+    "payment_fail": "El pago ha fallado. Por favor, verifica los detalles de tu tarjeta e inténtalo de nuevo.",
+    "payment_success": "¡Pago exitoso!"
   },
   "ui": {
     "page": {
@@ -38,10 +40,22 @@
         "secondary_tag": "Elige un plan asequible con las mejores funciones para atraer a tu audiencia e impulsar las ventas.",
         "starter_title": "Starter",
         "starter_desc": "Diseñado para individuos. Explora próximos eventos y recaudaciones de fondos, encuentra lo que te apasiona y regístrate para reservar tus entradas al instante.",
-        "pro_title": "Pro",
+        "premium_title": "de primera calidad",
         "pro_desc": "Diseñado para equipos en crecimiento y organizadores locales. Organiza tus propios eventos y recaudaciones de fondos, involucra a tu comunidad con potentes herramientas de gestión y realiza un seguimiento de tus ventas en tiempo real.",
         "enterprise_title": "Enterprise",
-        "enterprise_desc": "Diseñado para organizaciones y empresas de gran volumen. Escala tus operaciones con colaboración avanzada, accede a análisis profundos de rendimiento y desbloquea herramientas personalizadas para maximizar tu alcance."
+        "enterprise_desc": "Diseñado para organizaciones y empresas de gran volumen. Escala tus operaciones con colaboración avanzada, accede a análisis profundos de rendimiento y desbloquea herramientas personalizadas para maximizar tu alcance.",
+        "go_main_page": "Ir a la página principal",
+        "upgrade": "Gracias por tu compra. Tu membresía ha sido actualizada.",
+        "cancel_button": "Cancelar suscripción",
+        "subscription_end": "Termina el {{- cancelDate}}",
+        "current_selection": "Selección actual",
+        "cancel_fail": "Error al cancelar",
+        "cancel_success": "Suscripción cancelada. El período termina el {{- dateStr}}",
+        "session_created": "Sesión de pago creada",
+        "session_failed": "Error al crear la sesión de pago",
+        "no_signature_stripe": "No se encontró firma",
+        "no_subscription_info": "No se encontró información de suscripción.",
+        "no_active_subscription": "No hay ninguna suscripción activa para cancelar."
       },
       "about": {
         "main_tag": "Toda gran conexión comienza con un lugar para reunirse.",
