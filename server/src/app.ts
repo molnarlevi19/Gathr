@@ -12,23 +12,30 @@ import {
     BASE_FUNDRAISER_API,
     BASE_ORG_API,
     BASE_USER_API,
+    WEBHOOK,
 } from '@common/constants/routeNames';
 import organizationRoutes from './routes/organizationRoutes';
 import eventRoutes from './routes/eventRoutes';
 import fundraiserRoutes from './routes/fundraiserRoutes';
+import stripeRoutes from './routes/stripeRoutes';
+import config from './config/config';
+import stripeController from './controllers/stripeController';
 
 const app: Express = express();
 
 const corsOptions = {
-    origin: 'http://localhost:5173',
+    origin: config.baseUrl,
     credentials: true,
 };
 
-app.use(express.json());
 app.use(cors(corsOptions));
 app.use(middleware.handle(i18next));
 app.use(passport.initialize());
 
+app.post(WEBHOOK, express.raw({type: 'application/json'}), stripeController.membershipWebhook);
+
+app.use(express.json());
+app.use(BASE_API, stripeRoutes);
 app.use(BASE_USER_API, authRoutes);
 app.use(BASE_API, languageRoutes);
 app.use(BASE_ORG_API, organizationRoutes);

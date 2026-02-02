@@ -33,6 +33,8 @@ const userRepository = {
                 bearer_token: true,
                 theme: true,
                 premium: true,
+                stripe_customer_id: true,
+                subscription_cancel_at: true,
                 email_verified: true,
                 app_language: true,
                 created_at: true,
@@ -82,6 +84,35 @@ const userRepository = {
                     organization_id: organizationId,
                     user_id: userId,
                 },
+            },
+        });
+    },
+
+    updateUserMembership: async (userId: number, stripedCustomerId: string) => {
+        return prisma.user.update({
+            where: {id: userId},
+            data: {
+                premium: true,
+                stripe_customer_id: stripedCustomerId,
+            },
+        });
+    },
+
+    revokeUserMembership: async (stripeCustomerId: string, cancelAt: Date) => {
+        return prisma.user.update({
+            where: {stripe_customer_id: stripeCustomerId},
+            data: {
+                premium: false,
+                subscription_cancel_at: cancelAt,
+            },
+        });
+    },
+
+    scheduleCancellation: async (stripeCustomerId: string, cancelDate: Date) => {
+        return prisma.user.update({
+            where: {stripe_customer_id: stripeCustomerId},
+            data: {
+                subscription_cancel_at: cancelDate,
             },
         });
     },

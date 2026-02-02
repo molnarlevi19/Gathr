@@ -22,3 +22,11 @@ export const COMPANY_NAME = 'Gathr';
 export const COMPANY_FULL_NAME = 'GATHR Industries Ltd.';
 export const DEFAULT_PER_PAGE = 9;
 export const DEFAULT_START_PAGE = 1;
+export const PREMIUM_PRICE = 8.99;
+
+export const STRIPE_SESSION_COMPLETED = 'checkout.session.completed';
+export const STRIPE_SUBSCRIPTION_DELETED = 'customer.subscription.deleted';
+export const STRIPE_BILLING_FAILED = 'invoice.payment_failed';
+export const STRIPE_PAYMENT_STATUS_PAID = 'paid';
+export const SUBSCRIPTION_TYPE = 'subscription';
+export const STRIPE_USER_STATUS_ACTIVE = 'active';
