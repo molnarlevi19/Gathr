@@ -29,6 +29,7 @@ import { Route as AuthenticatedProfileTicketsRouteImport } from './routes/_authe
 import { Route as AuthenticatedProfileMessagesRouteImport } from './routes/_authenticated/profile/messages'
 import { Route as AuthenticatedProfileMarkedRouteImport } from './routes/_authenticated/profile/marked'
 import { Route as AuthenticatedProfileFundraisersRouteImport } from './routes/_authenticated/profile/fundraisers'
+import { Route as AuthenticatedProfileEventsRouteImport } from './routes/_authenticated/profile/events'
 import { Route as AuthenticatedProfileDonatedRouteImport } from './routes/_authenticated/profile/donated'
 import { Route as AuthenticatedOrganizationCreateRouteImport } from './routes/_authenticated/organization.create'
 import { Route as AuthenticatedFundraiserCreateRouteImport } from './routes/_authenticated/fundraiser.create'
@@ -138,6 +139,12 @@ const AuthenticatedProfileFundraisersRoute =
     path: '/fundraisers',
     getParentRoute: () => AuthenticatedProfileRoute,
   } as any)
+const AuthenticatedProfileEventsRoute =
+  AuthenticatedProfileEventsRouteImport.update({
+    id: '/events',
+    path: '/events',
+    getParentRoute: () => AuthenticatedProfileRoute,
+  } as any)
 const AuthenticatedProfileDonatedRoute =
   AuthenticatedProfileDonatedRouteImport.update({
     id: '/donated',
@@ -181,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
   '/organization/create': typeof AuthenticatedOrganizationCreateRoute
   '/profile/donated': typeof AuthenticatedProfileDonatedRoute
+  '/profile/events': typeof AuthenticatedProfileEventsRoute
   '/profile/fundraisers': typeof AuthenticatedProfileFundraisersRoute
   '/profile/marked': typeof AuthenticatedProfileMarkedRoute
   '/profile/messages': typeof AuthenticatedProfileMessagesRoute
@@ -204,6 +212,7 @@ export interface FileRoutesByTo {
   '/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
   '/organization/create': typeof AuthenticatedOrganizationCreateRoute
   '/profile/donated': typeof AuthenticatedProfileDonatedRoute
+  '/profile/events': typeof AuthenticatedProfileEventsRoute
   '/profile/fundraisers': typeof AuthenticatedProfileFundraisersRoute
   '/profile/marked': typeof AuthenticatedProfileMarkedRoute
   '/profile/messages': typeof AuthenticatedProfileMessagesRoute
@@ -231,6 +240,7 @@ export interface FileRoutesById {
   '/_authenticated/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
   '/_authenticated/organization/create': typeof AuthenticatedOrganizationCreateRoute
   '/_authenticated/profile/donated': typeof AuthenticatedProfileDonatedRoute
+  '/_authenticated/profile/events': typeof AuthenticatedProfileEventsRoute
   '/_authenticated/profile/fundraisers': typeof AuthenticatedProfileFundraisersRoute
   '/_authenticated/profile/marked': typeof AuthenticatedProfileMarkedRoute
   '/_authenticated/profile/messages': typeof AuthenticatedProfileMessagesRoute
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
     | '/fundraiser/create'
     | '/organization/create'
     | '/profile/donated'
+    | '/profile/events'
     | '/profile/fundraisers'
     | '/profile/marked'
     | '/profile/messages'
@@ -280,6 +291,7 @@ export interface FileRouteTypes {
     | '/fundraiser/create'
     | '/organization/create'
     | '/profile/donated'
+    | '/profile/events'
     | '/profile/fundraisers'
     | '/profile/marked'
     | '/profile/messages'
@@ -306,6 +318,7 @@ export interface FileRouteTypes {
     | '/_authenticated/fundraiser/create'
     | '/_authenticated/organization/create'
     | '/_authenticated/profile/donated'
+    | '/_authenticated/profile/events'
     | '/_authenticated/profile/fundraisers'
     | '/_authenticated/profile/marked'
     | '/_authenticated/profile/messages'
@@ -470,6 +483,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileFundraisersRouteImport
       parentRoute: typeof AuthenticatedProfileRoute
     }
+    '/_authenticated/profile/events': {
+      id: '/_authenticated/profile/events'
+      path: '/events'
+      fullPath: '/profile/events'
+      preLoaderRoute: typeof AuthenticatedProfileEventsRouteImport
+      parentRoute: typeof AuthenticatedProfileRoute
+    }
     '/_authenticated/profile/donated': {
       id: '/_authenticated/profile/donated'
       path: '/donated'
@@ -503,6 +523,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedProfileRouteChildren {
   AuthenticatedProfileDonatedRoute: typeof AuthenticatedProfileDonatedRoute
+  AuthenticatedProfileEventsRoute: typeof AuthenticatedProfileEventsRoute
   AuthenticatedProfileFundraisersRoute: typeof AuthenticatedProfileFundraisersRoute
   AuthenticatedProfileMarkedRoute: typeof AuthenticatedProfileMarkedRoute
   AuthenticatedProfileMessagesRoute: typeof AuthenticatedProfileMessagesRoute
@@ -512,6 +533,7 @@ interface AuthenticatedProfileRouteChildren {
 
 const AuthenticatedProfileRouteChildren: AuthenticatedProfileRouteChildren = {
   AuthenticatedProfileDonatedRoute: AuthenticatedProfileDonatedRoute,
+  AuthenticatedProfileEventsRoute: AuthenticatedProfileEventsRoute,
   AuthenticatedProfileFundraisersRoute: AuthenticatedProfileFundraisersRoute,
   AuthenticatedProfileMarkedRoute: AuthenticatedProfileMarkedRoute,
   AuthenticatedProfileMessagesRoute: AuthenticatedProfileMessagesRoute,
