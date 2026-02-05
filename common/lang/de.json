@@ -98,6 +98,19 @@
         "fundraiser_name": "Name der Spendenaktion",
         "no_content_title": "Keine Spendenaktion gefunden",
         "no_content_desc": "Wir konnten keine Spendenaktion finden, die Ihren aktuellen Suchkriterien entsprechen. Versuchen Sie, Ihre Filter anzupassen oder alle Spendenaktionen zu durchsuchen."
+      },
+      "profile": {
+        "account": "Konto",
+        "profile_info": "Profilinfo",
+        "tickets": "Meine Tickets",
+        "donations": "Spenden",
+        "marked": "Markiert",
+        "events": "Meine Events",
+        "fundraisers": "Meine Spendenaktionen",
+        "financial_report_name": "finanzbericht.pdf",
+        "download_report_fail": "Herunterladen der Datei fehlgeschlagen",
+        "download_report_title": "Finanzbericht herunterladen",
+        "report_generate": "Wird erstellt..."
       }
     }
   },
@@ -119,6 +132,7 @@
     "user": {
       "set_language": "Sprache erfolgreich für Benutzer festgelegt",
       "set_language_fail": "Festlegen der Sprache fehlgeschlagen",
+      "download_report_fail": "Das Herunterladen des Benutzer-Finanzberichts ist fehlgeschlagen",
       "update_language_success": "Sprache erfolgreich aktualisiert",
       "update_language_fail": "Problem beim Ändern der Sprache"
     },
@@ -207,6 +221,21 @@
       "delete_success": "Spendenaktion erfolgreich gelöscht.",
       "get_statuses_fail": "Abrufen der Statusoptionen fehlgeschlagen.",
       "get_all_status": "Status der Spendenaktion erfolgreich abgerufen."
+    },
+    "financial_report": {
+      "report_for": "Finanzbericht für",
+      "generated_on": "Erstellt am: ",
+      "tickets_label": "Ihre Tickets",
+      "date": "Datum:",
+      "price": "Preis:",
+      "ticket_code": "Code:",
+      "donation_label": "Ihre Spenden",
+      "donated": "Gespendet",
+      "to": "an",
+      "fundraiser_label": "Ihre Spendenaktionen",
+      "goal": "Ziel:",
+      "raised": "Gesammelt:",
+      "recent_donations": "Kürzliche Beiträge zu dieser Spendenaktion:"
     }
   },
   "label": {
@@ -215,6 +244,7 @@
     "fundraising": "Fundraising",
     "membership": "Mitgliedschaft",
     "about_us": "Über uns",
+    "profile": "Profil",
     "logout": "Abmelden",
     "logout_loading": "Abmeldung läuft...",
     "login": "Anmelden"

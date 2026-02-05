@@ -40,7 +40,7 @@
         "secondary_tag": "Elige un plan asequible con las mejores funciones para atraer a tu audiencia e impulsar las ventas.",
         "starter_title": "Starter",
         "starter_desc": "Diseñado para individuos. Explora próximos eventos y recaudaciones de fondos, encuentra lo que te apasiona y regístrate para reservar tus entradas al instante.",
-        "premium_title": "de primera calidad",
+        "premium_title": "Premium",
         "pro_desc": "Diseñado para equipos en crecimiento y organizadores locales. Organiza tus propios eventos y recaudaciones de fondos, involucra a tu comunidad con potentes herramientas de gestión y realiza un seguimiento de tus ventas en tiempo real.",
         "enterprise_title": "Enterprise",
         "enterprise_desc": "Diseñado para organizaciones y empresas de gran volumen. Escala tus operaciones con colaboración avanzada, accede a análisis profundos de rendimiento y desbloquea herramientas personalizadas para maximizar tu alcance.",
@@ -98,6 +98,19 @@
         "fundraiser_name": "Nombre de la recaudación de fondos",
         "no_content_title": "No se encontró la recaudación de fondos",
         "no_content_desc": "No pudimos encontrar ninguna recaudación de fondos que coincida con tus criterios de búsqueda actuales. Intenta ajustar tus filtros o explora todas las recaudaciones de fondos."
+      },
+      "profile": {
+        "account": "Cuenta",
+        "profile_info": "Información del perfil",
+        "tickets": "Mis entradas",
+        "donations": "Donaciones",
+        "marked": "Marcado",
+        "events": "Mis eventos",
+        "fundraisers": "Mis recaudaciones de fondos",
+        "financial_report_name": "informe-financiero.pdf",
+        "download_report_fail": "Error al descargar el archivo",
+        "download_report_title": "Descargar informe financiero",
+        "report_generate": "Generando..."
       }
     }
   },
@@ -119,6 +132,7 @@
     "user": {
       "set_language": "Idioma establecido correctamente para el usuario",
       "set_language_fail": "Error al establecer el idioma para el usuario",
+      "download_report_fail": "La descarga del informe financiero del usuario falló",
       "update_language_success": "Idioma actualizado correctamente",
       "update_language_fail": "Problema al cambiar el idioma"
     },
@@ -207,17 +221,33 @@
       "delete_success": "Recaudación de fondos eliminada con éxito.",
       "get_statuses_fail": "Error al recuperar las opciones de estado.",
       "get_all_status": "Estados de la recaudación de fondos recuperados con éxito."
+    },
+    "financial_report": {
+      "report_for": "Informe financiero para",
+      "generated_on": "Generado el: ",
+      "tickets_label": "Tus entradas",
+      "date": "Fecha:",
+      "price": "Precio:",
+      "ticket_code": "Código:",
+      "donation_label": "Tus donaciones",
+      "donated": "Donado",
+      "to": "a",
+      "fundraiser_label": "Tus recaudaciones de fondos",
+      "goal": "Meta:",
+      "raised": "Recaudado:",
+      "recent_donations": "Contribuciones recientes a esta recaudación de fondos:"
     }
   },
   "label": {
-    "events": "Eventos",
+    "events": "eventos",
     "events_upper": "Eventos",
-    "fundraising": "Recaudación de fondos",
-    "membership": "Membresía",
-    "about_us": "Sobre nosotros",
-    "logout": "Cerrar sesión",
-    "logout_loading": "Cerrando sesión...",
-    "login": "Iniciar sesión"
+    "fundraising": "recaudación de fondos",
+    "membership": "membresía",
+    "about_us": "sobre nosotros",
+    "profile": "Perfil",
+    "logout": "cerrar sesión",
+    "logout_loading": "cerrando sesión...",
+    "login": "iniciar sesión"
   },
   "footer": {
     "services": "Servicios",

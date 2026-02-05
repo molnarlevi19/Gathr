@@ -40,7 +40,7 @@
         "secondary_tag": "Choisissez un forfait abordable, doté des meilleures fonctionnalités pour engager votre public et stimuler vos ventes.",
         "starter_title": "Starter",
         "starter_desc": "Conçu pour les particuliers. Découvrez les événements et collectes de fonds à venir, trouvez ce qui vous passionne et inscrivez-vous pour réserver vos billets instantanément.",
-        "premium_title": "prime",
+        "premium_title": "Premium",
         "pro_desc": "Conçu pour les équipes en croissance et les organisateurs locaux. Organisez vos propres événements et collectes de fonds, engagez votre communauté avec des outils de gestion puissants et suivez vos ventes de billets en temps réel.",
         "enterprise_title": "Enterprise",
         "enterprise_desc": "Conçu pour les organisations et entreprises à fort volume. Développez vos opérations avec une collaboration avancée, accédez à des analyses de performance approfondies et débloquez des outils personnalisés pour maximiser votre portée.",
@@ -70,7 +70,7 @@
         "fourth_section_main": "Nos valeurs",
         "fourth_section_sub": "Nous pensons que le meilleur travail est accompli lorsque nous donnons la priorité aux personnes, à la transparence et à la croissance constante.",
         "values_section_main_01": "Visez l'excellence",
-        "values_section_sub_01": "Nous sommes obsédés par la qualité et le détail, garantissant que tout ce que nous construisons répond aux normes plus élevées.",
+        "values_section_sub_01": "Nous sommes obsédés par la qualité et le détail, garantissant que tout ce que nous construisons répond aux normes les plus élevées.",
         "values_section_main_02": "Partagez tout ce que vous savez",
         "values_section_sub_02": "Visez l'excellence",
         "values_section_main_03": "Apprendre toujours",
@@ -98,6 +98,19 @@
         "fundraiser_name": "Nom de la collecte de fonds",
         "no_content_title": "Aucune collecte de fonds trouvée",
         "no_content_desc": "Nous n'avons trouvé aucune collecte de fonds correspondant à vos critères de recherche actuels. Essayez d'ajuster vos filtres ou de parcourir toutes les collectes de fonds."
+      },
+      "profile": {
+        "account": "Compte",
+        "profile_info": "Informations du profil",
+        "tickets": "Mes billets",
+        "donations": "Dons",
+        "marked": "Marqué",
+        "events": "Mes événements",
+        "fundraisers": "Mes collectes de fonds",
+        "financial_report_name": "rapport-financier.pdf",
+        "download_report_fail": "Échec du téléchargement du fichier",
+        "download_report_title": "Télécharger le rapport financier",
+        "report_generate": "Génération en cours..."
       }
     }
   },
@@ -119,6 +132,7 @@
     "user": {
       "set_language": "Langue définie avec succès pour l'utilisateur",
       "set_language_fail": "Échec de la définition de la langue pour l'utilisateur",
+      "download_report_fail": "Le téléchargement du rapport financier de l'utilisateur a échoué",
       "update_language_success": "Langue mise à jour avec succès",
       "update_language_fail": "Problème lors du changement de langue"
     },
@@ -207,17 +221,33 @@
       "delete_success": "Collecte de fonds supprimée avec succès.",
       "get_statuses_fail": "Échec de la récupération des options de statut.",
       "get_all_status": "Statuts de la collecte de fonds récupérés avec succès."
+    },
+    "financial_report": {
+      "report_for": "Rapport financier pour",
+      "generated_on": "Généré le : ",
+      "tickets_label": "Vos billets",
+      "date": "Date :",
+      "price": "Prix :",
+      "ticket_code": "Code :",
+      "donation_label": "Vos dons",
+      "donated": "Don fait",
+      "to": "à",
+      "fundraiser_label": "Vos collectes de fonds",
+      "goal": "Objectif :",
+      "raised": "Collecté :",
+      "recent_donations": "Contributions récentes à cette collecte de fonds :"
     }
   },
   "label": {
-    "events": "Événements",
+    "events": "événements",
     "events_upper": "Événements",
-    "fundraising": "Collecte de fonds",
-    "membership": "Adhésion",
-    "about_us": "À propos",
-    "logout": "Déconnexion",
-    "logout_loading": "Déconnexion en cours...",
-    "login": "Connexion"
+    "fundraising": "collecte de fonds",
+    "membership": "adhésion",
+    "about_us": "à propos",
+    "profile": "Profil",
+    "logout": "déconnexion",
+    "logout_loading": "déconnexion en cours...",
+    "login": "connexion"
   },
   "footer": {
     "services": "Services",

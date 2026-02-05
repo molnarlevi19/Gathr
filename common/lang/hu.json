@@ -62,7 +62,7 @@
         "main_sub_1": "A Gathr azért jött létre, hogy lebontsa a korlátokat az események szervezői és közönségük között. Hiszünk abban, hogy egy esemény kezelése ugyanolyan hálát adó feladat kellene, hogy legyen, mint a részvétel.",
         "main_sub_2": "Találd meg a közösséged: Dinamikus felfedező eszközeinkkel soha nem maradsz le semmiről. Egyszerűen szűrj kategóriák és helyszínek szerint, hogy megtaláld, hová tartozol ezen a hétvégén.",
         "main_sub_3": "Csatlakozz az ügyhöz: Egyszerű jegyvásárlás. A belépésen túl a Gathr támogatja az adománygyűjtéseket és a többhelyszínes élményeket is, így minden eddiginél könnyebb egy nagyobb cél részévé válni.",
-        "main_sub_4": "Alkotóknak tervezve: A szervezői műszerfal egy professzionális produkciós csapat erejét adja a zöbedbe. A létrehozástól a befejezésig teljes CRUD (kezelési) jogosultságod van a magabiztos vezetéshez.",
+        "main_sub_4": "Alkotóknak tervezve: A szervezői műszerfal egy professzionális produkciós csapat erejét adja a zsebedbe. A létrehozástól a befejezésig teljes CRUD (kezelési) jogosultságod van a magabiztos vezetéshez.",
         "second_section_main": "Megváltoztatjuk az emberek kapcsolódási módját",
         "second_section_sub": "Platformunk közös élményeken és jelentőségteljes interakciókon keresztül hozza össze az embereket világszerte.",
         "third_section_main": "Küldetésünk",
@@ -98,6 +98,19 @@
         "fundraiser_name": "Adománygyűjtés neve",
         "no_content_title": "Nem található adománygyűjtés",
         "no_content_desc": "Nem találtunk a keresési feltételeknek megfelelő adománygyűjtést. Próbálja módosítani a szűrőket, vagy böngésszen az összes adománygyűjtés között."
+      },
+      "profile": {
+        "account": "Fiók",
+        "profile_info": "Profil információk",
+        "tickets": "Jegyeim",
+        "donations": "Adományok",
+        "marked": "Megjelölt",
+        "events": "Eseményeim",
+        "fundraisers": "Adománygyűjtéseim",
+        "financial_report_name": "penzugyi-jelentes.pdf",
+        "download_report_fail": "A fájl letöltése sikertelen",
+        "download_report_title": "Pénzügyi jelentés letöltése",
+        "report_generate": "Generálás folyamatban..."
       }
     }
   },
@@ -119,6 +132,7 @@
     "user": {
       "set_language": "Nyelv sikeresen beállítva a felhasználónak",
       "set_language_fail": "Nyelv beállítása sikertelen",
+      "download_report_fail": "A felhasználói pénzügyi jelentés letöltése sikertelen",
       "update_language_success": "Nyelv sikeresen frissítve",
       "update_language_fail": "Hiba történt a nyelv módosításakor"
     },
@@ -207,6 +221,21 @@
       "delete_success": "Az adománygyűjtés sikeresen törölve.",
       "get_statuses_fail": "Nem sikerült lekérni az állapotlehetőségeket.",
       "get_all_status": "Az adománygyűjtés állapotai sikeresen lekérve."
+    },
+    "financial_report": {
+      "report_for": "Pénzügyi jelentés:",
+      "generated_on": "Létrehozva: ",
+      "tickets_label": "Az Ön jegyei",
+      "date": "Dátum:",
+      "price": "Ár:",
+      "ticket_code": "Kód:",
+      "donation_label": "Az Ön adományai",
+      "donated": "Adomány",
+      "to": "=>",
+      "fundraiser_label": "Az Ön adománygyűjtései",
+      "goal": "Cél:",
+      "raised": "Összegyűjtve:",
+      "recent_donations": "Legutóbbi hozzájárulások ehhez az adománygyűjtéshez:"
     }
   },
   "label": {
@@ -215,6 +244,7 @@
     "fundraising": "adománygyűjtés",
     "membership": "tagság",
     "about_us": "rólunk",
+    "profile": "Profil",
     "logout": "kijelentkezés",
     "logout_loading": "kijelentkezés...",
     "login": "bejelentkezés"

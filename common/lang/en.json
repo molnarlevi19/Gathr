@@ -98,6 +98,19 @@
         "fundraiser_name": "Fundraiser name",
         "no_content_title": "No fundraiser found",
         "no_content_desc": "We couldn't find any fundraiser matching your current search criteria. Try adjusting your filters or browsing all fundraisers."
+      },
+      "profile": {
+        "account": "Account",
+        "profile_info": "Profile Info",
+        "tickets": "My Tickets",
+        "donations": "Donations",
+        "marked": "Marked",
+        "events": "My Events",
+        "fundraisers": "My fundraisers",
+        "financial_report_name": "financial-report.pdf",
+        "download_report_fail": "Failed to download file",
+        "download_report_title": "Download financial report",
+        "report_generate": "Generating..."
       }
     }
   },
@@ -119,6 +132,7 @@
     "user": {
       "set_language": "Language set successfully for user",
       "set_language_fail": "Language set failed for user",
+      "download_report_fail": "The user financial report downloading failed",
       "update_language_success": "Language updated successfully",
       "update_language_fail": "Problem changing the language"
     },
@@ -207,6 +221,21 @@
       "delete_success": "Fundraiser deleted successfully.",
       "get_statuses_fail": "Failed to retrieve status options.",
       "get_all_status": "Fundraiser statuses retrieved successfully."
+    },
+    "financial_report": {
+      "report_for": "Financial Report for",
+      "generated_on": "Generated on: ",
+      "tickets_label": "Your Tickets",
+      "date": "Date:",
+      "price": "Price:",
+      "ticket_code": "Code:",
+      "donation_label": "Your Donations",
+      "donated": "Donated",
+      "to": "to",
+      "fundraiser_label": "Your Fundraisers",
+      "goal": "Goal:",
+      "raised": "Raised:",
+      "recent_donations": "Recent contributions to this fundraiser:"
     }
   },
   "label": {
@@ -215,6 +244,7 @@
     "fundraising": "fundraising",
     "membership": "membership",
     "about_us": "about us",
+    "profile": "Profile",
     "logout": "logout",
     "logout_loading": "logging out...",
     "login": "login"
