@@ -116,6 +116,69 @@ const userRepository = {
             },
         });
     },
+
+    getUserFinancialReport: async (userId: number) => {
+        return prisma.user.findUnique({
+            where: {id: userId},
+            select: {
+                last_name: true,
+                first_name: true,
+
+                tickets: {
+                    select: {
+                        price: true,
+                        ticket_code: true,
+                        purchase_date: true,
+                        currency_code: true,
+                        event_occurrence: {
+                            select: {
+                                title: true,
+                                location: true,
+                                event_start: true,
+                                event_end: true,
+                            },
+                        },
+                    },
+                },
+
+                donations: {
+                    select: {
+                        amount: true,
+                        message: true,
+                        is_anonymous: true,
+                        currency_code: true,
+                        donated_at: true,
+                        fundraiser: {
+                            select: {
+                                title: true,
+                            },
+                        },
+                    },
+                },
+
+                fundraisers: {
+                    select: {
+                        title: true,
+                        current_total: true,
+                        goal_amount: true,
+                        status: true,
+                        start_date: true,
+                        end_date: true,
+                        currency_code: true,
+                        donations: {
+                            where: {status: 'COMPLETED'},
+                            select: {
+                                amount: true,
+                                donated_at: true,
+                                currency_code: true,
+                                message: true,
+                            },
+                        },
+                    },
+                },
+            },
+        });
+    },
 };
 
 export default userRepository;

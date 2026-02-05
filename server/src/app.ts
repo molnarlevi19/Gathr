@@ -19,6 +19,7 @@ import eventRoutes from './routes/eventRoutes';
 import fundraiserRoutes from './routes/fundraiserRoutes';
 import stripeRoutes from './routes/stripeRoutes';
 import config from './config/config';
+import userRoutes from './routes/userRoutes';
 import stripeController from './controllers/stripeController';
 
 const app: Express = express();
@@ -37,6 +38,7 @@ app.post(WEBHOOK, express.raw({type: 'application/json'}), stripeController.memb
 app.use(express.json());
 app.use(BASE_API, stripeRoutes);
 app.use(BASE_USER_API, authRoutes);
+app.use(BASE_USER_API, userRoutes);
 app.use(BASE_API, languageRoutes);
 app.use(BASE_ORG_API, organizationRoutes);
 app.use(BASE_EVENT_API, eventRoutes);

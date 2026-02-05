@@ -15,6 +15,7 @@ export const EVENT_PAGINATE_API = 'api/event';
 export const FUNDRAISER_PAGINATE_API = 'api/fundraiser';
 export const EVENT_CATEGORIES_API = 'api/event/categories';
 export const EVENT_LOCATIONS_API = 'api/event/locations';
+export const REPORT_DOWNLOAD_API = 'api/user/financial-report';
 export const LANGUAGE = '/language';
 export const LOGOUT = '/logout';
 export const ROOT = '/';
@@ -34,6 +35,13 @@ export const STRIPE_CHECKOUT_ROUTE = '/checkout-premium';
 export const VERIFY_SESSION_API_ROUTE = '/api/verify-session';
 export const STRIPE_VERIFY_SESSION_ROUTE = '/verify-session';
 export const STRIPE_CANCEL_ROUTE = '/cancel-subscription';
+export const REPORT_DOWNLOAD_ROUTE = '/financial-report';
+
+export const ROUTE_PROFILE_TICKETS = '/profile/tickets';
+export const ROUTE_PROFILE_DONATED = '/profile/donated';
+export const ROUTE_PROFILE_MARKED = '/profile/marked';
+export const ROUTE_PROFILE_EVENTS = '/profile/events';
+export const ROUTE_PROFILE_FUNDRAISERS = '/profile/fundraisers';
 
 export const LOCAL_STRATEGY = 'local';
 export const BEARER_STRATEGY = 'bearer';
