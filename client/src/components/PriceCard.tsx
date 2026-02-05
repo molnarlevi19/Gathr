@@ -70,7 +70,7 @@ function PriceCard({title, description, price, isPushed = false, isFree = false}
             if (user) {
                 setUser({
                     ...user,
-                    subscription_cancel_at: data.ends_at
+                    subscription_cancel_at: data.ends_at,
                 });
             }
             const dateStr = new Date(data.ends_at).toLocaleDateString();

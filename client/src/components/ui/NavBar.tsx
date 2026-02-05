@@ -1,4 +1,4 @@
-import {Link, useNavigate} from '@tanstack/react-router';
+import {Link} from '@tanstack/react-router';
 import {useAuthStore} from '@/client/src/stores/authStore.ts';
 import {
     LOGIN,
@@ -17,10 +17,10 @@ import {useTranslation} from 'react-i18next';
 import * as React from 'react';
 import {useEffect, useMemo} from 'react';
 import {toast} from 'react-toastify';
+import Avatar from '@/client/src/components/ui/Avatar.tsx';
 
 function NavBar() {
     const {t, i18n} = useTranslation();
-    const navigate = useNavigate();
     const {isAuthenticated, user, actions: authActions} = useAuthStore();
     const currentLang: string = i18n.language?.toLowerCase();
 
@@ -32,16 +32,6 @@ function NavBar() {
             }
         }
     }, [user?.id]);
-
-    const logout = async (): Promise<void> => {
-        try {
-            await authActions.logout();
-
-            await navigate({to: ROOT});
-        } catch (err: unknown) {
-            console.error(err);
-        }
-    };
 
     const availableLanguages = useMemo(() => {
         const rawData = localStorage.getItem(LANGUAGES_STORAGE_NAME);
@@ -117,13 +107,7 @@ function NavBar() {
                     </Link>
                 </div>
                 {isAuthenticated ? (
-                    <button
-                        onClick={logout}
-                        disabled={!isAuthenticated}
-                        className="btn bg-cyan-400 hover:bg-cyan-500 border-none text-white text-lg font-normal px-8 h-12 min-h-12 rounded shadow-sm ml-4"
-                    >
-                        {isAuthenticated ? t('label.logout') : t('label.logout_loading')}
-                    </button>
+                    <Avatar />
                 ) : (
                     <Link
                         to={LOGIN}
