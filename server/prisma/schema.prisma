@@ -69,32 +69,42 @@ enum DonationStatus {
 }
 
 model User {
-  id                     Int                  @id @db.UnsignedInt @default(autoincrement())
-  first_name             String?              @db.VarChar(20)
-  last_name              String?              @db.VarChar(20)
-  email                  String               @unique @db.VarChar(50)
-  password               String
-  role                   UserRole
-  created_organizations  Organization[]       @relation("OrganizationCreator")
-  fundraisers            Fundraiser[]
-  tickets                Ticket[]
-  donations              Donation[]           @relation("UserDonations")
-  messages_sent          Message[]            @relation("MessageSender")
-  messages_received      Message[]            @relation("MessageReceiver")
-  event_responses        EventUserResponse[]
-  bearer_token           String?              @db.VarChar(255)
-  theme                  String?              @db.VarChar(50)
-  organization_members   OrganizationMember[]
-  premium                Boolean              @default(false)
-  stripe_customer_id     String?              @unique
-  subscription_cancel_at DateTime?
-  email_verified         DateTime?
-  app_language           AppLanguage          @default(EN)
-  user_image             UserImage[]
-  created_at             DateTime             @default(now())
-  updated_at             DateTime             @updatedAt
+  id                       Int                      @id @db.UnsignedInt @default(autoincrement())
+  first_name               String?                  @db.VarChar(20)
+  last_name                String?                  @db.VarChar(20)
+  email                    String                   @unique @db.VarChar(50)
+  password                 String
+  role                     UserRole
+  created_organizations    Organization[]           @relation("OrganizationCreator")
+  fundraisers              Fundraiser[]
+  tickets                  Ticket[]
+  donations                Donation[]               @relation("UserDonations")
+  messages_sent            Message[]                @relation("MessageSender")
+  messages_received        Message[]                @relation("MessageReceiver")
+  event_responses          EventUserResponse[]
+  bearer_token             String?                  @db.VarChar(255)
+  theme                    String?                  @db.VarChar(50)
+  organization_members     OrganizationMember[]
+  premium                  Boolean                  @default(false)
+  stripe_customer_id       String?                  @unique
+  subscription_cancel_at   DateTime?
+  email_verified           DateTime?
+  app_language             AppLanguage              @default(EN)
+  user_image               UserImage[]
+  email_verification_token EmailVerificationToken[]
+  created_at               DateTime                 @default(now())
+  updated_at               DateTime                 @updatedAt
 
   @@index([bearer_token])
+}
+
+model EmailVerificationToken {
+  id          Int      @id @db.UnsignedInt @default(autoincrement())
+  token       String   @unique @db.VarChar(255)
+  user_id     Int      @db.UnsignedInt
+  user        User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  expire_date DateTime
+  created_at  DateTime @default(now())
 }
 
 model Message {
