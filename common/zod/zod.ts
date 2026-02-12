@@ -114,6 +114,10 @@ const zodSchemas = (t: (key: string) => string) => {
             password: passwordSchema,
         }),
 
+        email: z.object({
+            email: z.email().max(255, {message: t('auth.zod.errors.password_min_length')}),
+        }),
+
         organizationSchema: baseOrganizationSchema,
         updateOrganizationSchema: baseOrganizationSchema.partial(),
 
