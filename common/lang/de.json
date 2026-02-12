@@ -111,6 +111,17 @@
         "download_report_fail": "Herunterladen der Datei fehlgeschlagen",
         "download_report_title": "Finanzbericht herunterladen",
         "report_generate": "Wird erstellt..."
+      },
+      "verify_email": {
+        "label": "E-Mail verifizieren",
+        "submit_button": "E-Mail zur Verifizierung absenden",
+        "email_welcome": "Willkommen bei Gathr! Wir freuen uns, Sie bei uns zu haben. Bitte klicken Sie auf die Schaltfläche unten, um Ihre E-Mail-Adresse zu verifizieren und loszulegen.",
+        "verify_button": "E-Mail-Adresse verifizieren",
+        "security_disclaimer": "Wenn Sie kein Gathr-Konto erstellt haben, können Sie diese E-Mail ignorieren.",
+        "already_verified": "E-Mail bereits verifiziert",
+        "email_text": "Dies ist eine Verifizierung für Ihre E-Mail.",
+        "subject": "Gathr - E-Mail-Verifizierung",
+        "placeholder": "Gathr - E-Mail-Verifizierung"
       }
     }
   },
@@ -131,10 +142,13 @@
     "unauthorized": "Nicht autorisierter Zugriff",
     "user": {
       "set_language": "Sprache erfolgreich für Benutzer festgelegt",
-      "set_language_fail": "Festlegen der Sprache fehlgeschlagen",
-      "download_report_fail": "Das Herunterladen des Benutzer-Finanzberichts ist fehlgeschlagen",
+      "set_language_fail": "Spracheinstellung für Benutzer fehlgeschlagen",
+      "download_report_fail": "Das Herunterladen des Finanzberichts des Benutzers ist fehlgeschlagen",
       "update_language_success": "Sprache erfolgreich aktualisiert",
-      "update_language_fail": "Problem beim Ändern der Sprache"
+      "update_language_fail": "Problem beim Ändern der Sprache",
+      "verify_email_sent": "E-Mail-Verifizierung an {{- to}} gesendet",
+      "email_verified_success": "E-Mail ist verifiziert",
+      "send_email_fail": "Problem beim Senden der E-Mail"
     },
     "login": {
       "sign_in": "Anmelden",

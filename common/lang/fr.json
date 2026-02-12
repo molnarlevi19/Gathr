@@ -111,6 +111,17 @@
         "download_report_fail": "Échec du téléchargement du fichier",
         "download_report_title": "Télécharger le rapport financier",
         "report_generate": "Génération en cours..."
+      },
+      "verify_email": {
+        "label": "Vérifier l'e-mail",
+        "submit_button": "Soumettre l'e-mail pour vérification",
+        "email_welcome": "Bienvenue sur Gathr ! Nous sommes ravis de vous accueillir. Veuillez cliquer sur le bouton ci-dessous pour vérifier votre adresse e-mail et commencer.",
+        "verify_button": "Vérifier l'adresse e-mail",
+        "security_disclaimer": "Si vous n'avez pas créé de compte Gathr, vous pouvez ignorer cet e-mail en toute sécurité.",
+        "already_verified": "E-mail déjà vérifié",
+        "email_text": "Ceci est une vérification pour votre e-mail.",
+        "subject": "Gathr - Vérification de l'e-mail",
+        "placeholder": "Gathr - Vérification de l'e-mail"
       }
     }
   },
@@ -131,10 +142,13 @@
     "unauthorized": "Accès non autorisé",
     "user": {
       "set_language": "Langue définie avec succès pour l'utilisateur",
-      "set_language_fail": "Échec de la définition de la langue pour l'utilisateur",
+      "set_language_fail": "La définition de la langue a échoué pour l'utilisateur",
       "download_report_fail": "Le téléchargement du rapport financier de l'utilisateur a échoué",
       "update_language_success": "Langue mise à jour avec succès",
-      "update_language_fail": "Problème lors du changement de langue"
+      "update_language_fail": "Problème lors du changement de langue",
+      "verify_email_sent": "Vérification de l'e-mail envoyée à {{- to}}",
+      "email_verified_success": "L'e-mail est vérifié",
+      "send_email_fail": "Problème lors de l'envoi de l'e-mail"
     },
     "login": {
       "sign_in": "Se connecter",

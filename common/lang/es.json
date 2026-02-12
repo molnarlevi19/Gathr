@@ -111,6 +111,17 @@
         "download_report_fail": "Error al descargar el archivo",
         "download_report_title": "Descargar informe financiero",
         "report_generate": "Generando..."
+      },
+      "verify_email": {
+        "label": "Verificar correo electrónico",
+        "submit_button": "Enviar correo para verificación",
+        "email_welcome": "¡Bienvenido a Gathr! Estamos emocionados de tenerte. Por favor, haz clic en el botón de abajo para verificar tu dirección de correo electrónico y comenzar.",
+        "verify_button": "Verificar dirección de correo electrónico",
+        "security_disclaimer": "Si no creaste una cuenta de Gathr, puedes ignorar este correo de forma segura.",
+        "already_verified": "Correo electrónico ya verificado",
+        "email_text": "Esta es una verificación para tu correo electrónico.",
+        "subject": "Gathr - Verificación de correo electrónico",
+        "placeholder": "Gathr - Verificación de correo electrónico"
       }
     }
   },
@@ -130,11 +141,14 @@
     "get_language_fail": "Fallo al recuperar todos los idiomas de la aplicación",
     "unauthorized": "Acceso no autorizado",
     "user": {
-      "set_language": "Idioma establecido correctamente para el usuario",
+      "set_language": "Idioma establecido exitosamente para el usuario",
       "set_language_fail": "Error al establecer el idioma para el usuario",
       "download_report_fail": "La descarga del informe financiero del usuario falló",
-      "update_language_success": "Idioma actualizado correctamente",
-      "update_language_fail": "Problema al cambiar el idioma"
+      "update_language_success": "Idioma actualizado exitosamente",
+      "update_language_fail": "Problema al cambiar el idioma",
+      "verify_email_sent": "Verificación de correo enviada a {{- to}}",
+      "email_verified_success": "El correo electrónico está verificado",
+      "send_email_fail": "Problema al enviar el correo electrónico"
     },
     "login": {
       "sign_in": "Iniciar sesión",

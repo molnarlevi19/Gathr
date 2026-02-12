@@ -111,6 +111,17 @@
         "download_report_fail": "A fájl letöltése sikertelen",
         "download_report_title": "Pénzügyi jelentés letöltése",
         "report_generate": "Generálás folyamatban..."
+      },
+      "verify_email": {
+        "label": "E-mail megerősítése",
+        "submit_button": "E-mail elküldése megerősítésre",
+        "email_welcome": "Üdvözlünk a Gathr-nél! Örülünk, hogy csatlakoztál hozzánk. Kérjük, kattints az alábbi gombra az e-mail címed megerősítéséhez és a kezdéshez.",
+        "verify_button": "E-mail cím megerősítése",
+        "security_disclaimer": "Ha nem hoztál létre Gathr fiókot, nyugodtan figyelmen kívül hagyhatod ezt az e-mailt.",
+        "already_verified": "E-mail már megerősítve",
+        "email_text": "Ez egy megerősítés az e-mail címedhez.",
+        "subject": "Gathr - E-mail megerősítés",
+        "placeholder": "Gathr - E-mail megerősítés"
       }
     }
   },
@@ -131,10 +142,13 @@
     "unauthorized": "Jogosulatlan hozzáférés",
     "user": {
       "set_language": "Nyelv sikeresen beállítva a felhasználónak",
-      "set_language_fail": "Nyelv beállítása sikertelen",
-      "download_report_fail": "A felhasználói pénzügyi jelentés letöltése sikertelen",
+      "set_language_fail": "A nyelvbeállítás sikertelen volt a felhasználónál",
+      "download_report_fail": "A felhasználó pénzügyi jelentésének letöltése sikertelen",
       "update_language_success": "Nyelv sikeresen frissítve",
-      "update_language_fail": "Hiba történt a nyelv módosításakor"
+      "update_language_fail": "Probléma a nyelv módosításakor",
+      "verify_email_sent": "E-mail megerősítés elküldve ide: {{- to}}",
+      "email_verified_success": "Az e-mail megerősítve",
+      "send_email_fail": "Probléma az e-mail küldésekor"
     },
     "login": {
       "sign_in": "Bejelentkezés",

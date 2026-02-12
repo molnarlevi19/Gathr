@@ -111,6 +111,17 @@
         "download_report_fail": "Failed to download file",
         "download_report_title": "Download financial report",
         "report_generate": "Generating..."
+      },
+      "verify_email": {
+        "label": "Verify Email",
+        "submit_button": "Submit email for verification",
+        "email_welcome": "Welcome to Gathr! We're excited to have you. Please click the button below to verify your email address and get started.",
+        "verify_button": "Verify Email Address",
+        "security_disclaimer": "If you did not create a Gathr account, you can safely ignore this email.",
+        "already_verified": "Email already verified",
+        "email_text": "This is a verification for your email.",
+        "subject": "Gathr - Email Verification",
+        "placeholder": "Gathr - Email Verification"
       }
     }
   },
@@ -134,7 +145,10 @@
       "set_language_fail": "Language set failed for user",
       "download_report_fail": "The user financial report downloading failed",
       "update_language_success": "Language updated successfully",
-      "update_language_fail": "Problem changing the language"
+      "update_language_fail": "Problem changing the language",
+      "verify_email_sent": "Email verification sent to {{- to}}",
+      "email_verified_success": "Email is verified",
+      "send_email_fail": "Problem with sending email"
     },
     "login": {
       "sign_in": "Sign in",
