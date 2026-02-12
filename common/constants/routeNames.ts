@@ -37,6 +37,18 @@ export const STRIPE_VERIFY_SESSION_ROUTE = '/verify-session';
 export const STRIPE_CANCEL_ROUTE = '/cancel-subscription';
 export const REPORT_DOWNLOAD_ROUTE = '/financial-report';
 
+export const VERIFY_EMAIL_ROUTE = '/verify-email';
+export const VERIFY_EMAIL_API = '/verify';
+export const SEND_VERIFY_EMAIL_API = '/request-email-verification';
+export const VERIFICATION_URL_API = '/api/user/verify';
+export const VERIFY_EMAIL_SUCCESS_ROUTE = '/success';
+export const ALREADY_VERIFIED_ROUTE = '/error?reason=already_verified';
+export const INVALID_TOKEN_ROUTE = '/error?reason=invalid_token';
+export const USER_NOT_FOUND_ROUTE = '/error?reason=user_not_found';
+export const EXPIRED_TOKEN_ROUTE = '/error?reason=expired_token';
+export const UNKNOWN_ROUTE = '/error?reason=unknown';
+export const SERVER_ERROR_ROUTE = '/error?reason=server_error';
+
 export const ROUTE_PROFILE_TICKETS = '/profile/tickets';
 export const ROUTE_PROFILE_DONATED = '/profile/donated';
 export const ROUTE_PROFILE_MARKED = '/profile/marked';
@@ -45,3 +57,4 @@ export const ROUTE_PROFILE_FUNDRAISERS = '/profile/fundraisers';
 
 export const LOCAL_STRATEGY = 'local';
 export const BEARER_STRATEGY = 'bearer';
+export const FRONTEND_URL = 'http://localhost:5173';

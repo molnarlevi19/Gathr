@@ -8,8 +8,7 @@ import {
 } from '../types/Report';
 import {PdfState} from '../types/PdfState';
 import {PdfDocument} from '../types/PdfDocument';
-
-type TranslateFunc = (key: string, options?: unknown) => string;
+import {TranslateFunction} from '../types/TranslateFunction';
 
 const PAGE_BOTTOM = 700;
 const MARGIN: number = 50;
@@ -17,7 +16,7 @@ const SUB_INDENT = 10;
 const NESTED_LIST_INDENT = 20;
 const SECTION_SPACING = 20;
 const LINE_SPACING = 15;
-export function createUserPdf(data: UserFinancialReportData, t: TranslateFunc): PdfDocument {
+export function createUserPdf(data: UserFinancialReportData, t: TranslateFunction): PdfDocument {
     const doc = new PDFDocument({margin: MARGIN});
 
     const yState: PdfState = {y: MARGIN};
@@ -59,7 +58,7 @@ const drawTickets = (
     yState: PdfState,
     x: number,
     tickets: ReportTicket[],
-    t: TranslateFunc
+    t: TranslateFunction
 ) => {
     ensureSpace(doc, yState, 30);
     doc.fontSize(16)
@@ -103,7 +102,7 @@ const drawDonations = (
     yState: PdfState,
     x: number,
     donations: ReportDonation[],
-    t: TranslateFunc
+    t: TranslateFunction
 ) => {
     yState.y += SECTION_SPACING;
     ensureSpace(doc, yState, 30);
@@ -133,7 +132,7 @@ const drawFundraisers = (
     yState: PdfState,
     x: number,
     fundraisers: ReportFundraiser[],
-    t: TranslateFunc
+    t: TranslateFunction
 ) => {
     yState.y += SECTION_SPACING;
     ensureSpace(doc, yState, 30);

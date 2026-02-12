@@ -24,6 +24,16 @@ export const DEFAULT_PER_PAGE = 9;
 export const DEFAULT_START_PAGE = 1;
 export const PREMIUM_PRICE = 8.99;
 
+export const EMAIL_USER_NOT_FOUND = 'USER_NOT_FOUND';
+export const EMAIL_ALREADY_VERIFIED = 'ALREADY_VERIFIED';
+export const EMAIL_INVALID_TOKEN = 'INVALID_TOKEN';
+export const EMAIL_EXPIRED_TOKEN = 'EXPIRED_TOKEN';
+export const EMAIL_SUCCESS = 'SUCCESS';
+export const EMAIL_SERVER_ERROR = 'SERVER_ERROR';
+export const EMAIL_COOKIE_NAME = 'verification_status';
+export const VERIFICATION_TOKEN_PARAMETER = 'token';
+export const VERIFICATION_USER_ID_PARAMETER = 'userId';
+
 export const STRIPE_SESSION_COMPLETED = 'checkout.session.completed';
 export const STRIPE_SUBSCRIPTION_DELETED = 'customer.subscription.deleted';
 export const STRIPE_BILLING_FAILED = 'invoice.payment_failed';
