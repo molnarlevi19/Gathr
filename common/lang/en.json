@@ -121,7 +121,34 @@
         "already_verified": "Email already verified",
         "email_text": "This is a verification for your email.",
         "subject": "Gathr - Email Verification",
-        "placeholder": "Gathr - Email Verification"
+        "placeholder": "Gathr - Email Verification",
+        "resend_button": "Resend email verification code",
+        "verified": "Email verified",
+        "error_send": "Failed to send verification email. Please try again.",
+        "error": {
+          "verified_title": "Already Verified",
+          "verified_desc": "Your email has already been confirmed. You can go ahead and log in!",
+          "link_expired_title": "Link Expired",
+          "link_expired_desc": "This verification link is invalid or has expired. Please request a new one.",
+          "not_found_title": "Account Not Found",
+          "not_found_desc": "We could not find an account associated with this verification link.",
+          "token_expired_title": "Token Expired",
+          "token_expired_desc": "Something went wrong on our end. Please try again later.",
+          "system_error_title": "System Error",
+          "system_error_desc": "Something went wrong on our end. Please try again later.",
+          "token_exp_title": "Token Expired",
+          "token_exp_desc": "For security, verification links only last 2 hours. Please request a new one.",
+          "verification_fail_title": "Verification Failed",
+          "verification_fail_desc": "We could not verify your email at this time."
+        },
+        "success": {
+          "email_verified": "Email verification successful",
+          "title": "Email Verified!",
+          "desc": "Your email has been successfully confirmed. You can now access all the features of your account.",
+          "go_dashboard": "Go to Dashboard",
+          "go_login": "Sign in to continue",
+          "other_tab": "You can head back now to your other open tab."
+        }
       }
     }
   },

@@ -113,15 +113,42 @@
         "report_generate": "Generálás folyamatban..."
       },
       "verify_email": {
-        "label": "E-mail megerősítése",
-        "submit_button": "E-mail elküldése megerősítésre",
-        "email_welcome": "Üdvözlünk a Gathr-nél! Örülünk, hogy csatlakoztál hozzánk. Kérjük, kattints az alábbi gombra az e-mail címed megerősítéséhez és a kezdéshez.",
-        "verify_button": "E-mail cím megerősítése",
+        "label": "E-mail cím ellenőrzése",
+        "submit_button": "E-mail elküldése ellenőrzésre",
+        "email_welcome": "Üdvözlünk a Gathr-nél! Örülünk, hogy csatlakoztál hozzánk. Kérjük, kattints az alábbi gombra az e-mail címed ellenőrzéséhez és a kezdéshez.",
+        "verify_button": "E-mail cím ellenőrzése",
         "security_disclaimer": "Ha nem hoztál létre Gathr fiókot, nyugodtan figyelmen kívül hagyhatod ezt az e-mailt.",
-        "already_verified": "E-mail már megerősítve",
-        "email_text": "Ez egy megerősítés az e-mail címedhez.",
-        "subject": "Gathr - E-mail megerősítés",
-        "placeholder": "Gathr - E-mail megerősítés"
+        "already_verified": "E-mail cím már ellenőrizve",
+        "email_text": "Ez egy ellenőrzés az e-mail címedhez.",
+        "subject": "Gathr - E-mail ellenőrzés",
+        "placeholder": "Gathr - E-mail ellenőrzés",
+        "resend_button": "E-mail ellenőrző kód újraküldése",
+        "verified": "E-mail cím ellenőrizve",
+        "error_send": "Nem sikerült elküldeni az ellenőrző e-mailt. Kérjük, próbáld újra.",
+        "error": {
+          "verified_title": "Már ellenőrizve",
+          "verified_desc": "Az e-mail címed már megerősítésre került. Bejelentkezhetsz!",
+          "link_expired_title": "Link lejárt",
+          "link_expired_desc": "Ez az ellenőrző link érvénytelen vagy lejárt. Kérjük, igényelj egy újat.",
+          "not_found_title": "Fiók nem található",
+          "not_found_desc": "Nem találtunk ehhez az ellenőrző linkhez tartozó fiókot.",
+          "token_expired_title": "Token lejárt",
+          "token_expired_desc": "Valami hiba történt a mi oldalunkon. Kérjük, próbáld újra később.",
+          "system_error_title": "Rendszerhiba",
+          "system_error_desc": "Valami hiba történt a mi oldalunkon. Kérjük, próbáld újra később.",
+          "token_exp_title": "Token lejárt",
+          "token_exp_desc": "Biztonsági okokból az ellenőrző linkek csak 2 óráig érvényesek. Kérjük, igényelj egy újat.",
+          "verification_fail_title": "Ellenőrzés sikertelen",
+          "verification_fail_desc": "Jelenleg nem tudtuk ellenőrizni az e-mail címedet."
+        },
+        "success": {
+          "email_verified": "E-mail ellenőrzés sikeres",
+          "title": "E-mail cím ellenőrizve!",
+          "desc": "Az e-mail címed sikeresen megerősítésre került. Most már hozzáférhetsz a fiókod összes funkciójához.",
+          "go_dashboard": "Irány a vezérlőpult",
+          "go_login": "Jelentkezz be a folytatáshoz",
+          "other_tab": "Most visszatérhetsz a másik megnyitott fülhöz."
+        }
       }
     }
   },

@@ -113,7 +113,7 @@
         "report_generate": "Génération en cours..."
       },
       "verify_email": {
-        "label": "Vérifier l'e-mail",
+        "label": "Vérifier l'adresse e-mail",
         "submit_button": "Soumettre l'e-mail pour vérification",
         "email_welcome": "Bienvenue sur Gathr ! Nous sommes ravis de vous accueillir. Veuillez cliquer sur le bouton ci-dessous pour vérifier votre adresse e-mail et commencer.",
         "verify_button": "Vérifier l'adresse e-mail",
@@ -121,7 +121,34 @@
         "already_verified": "E-mail déjà vérifié",
         "email_text": "Ceci est une vérification pour votre e-mail.",
         "subject": "Gathr - Vérification de l'e-mail",
-        "placeholder": "Gathr - Vérification de l'e-mail"
+        "placeholder": "Gathr - Vérification de l'e-mail",
+        "resend_button": "Renvoyer le code de vérification de l'e-mail",
+        "verified": "E-mail vérifié",
+        "error_send": "Échec de l'envoi de l'e-mail de vérification. Veuillez réessayer.",
+        "error": {
+          "verified_title": "Déjà vérifié",
+          "verified_desc": "Votre e-mail a déjà été confirmé. Vous pouvez vous connecter !",
+          "link_expired_title": "Lien expiré",
+          "link_expired_desc": "Ce lien de vérification est invalide ou a expiré. Veuillez en demander un nouveau.",
+          "not_found_title": "Compte introuvable",
+          "not_found_desc": "Nous n'avons pas pu trouver de compte associé à ce lien de vérification.",
+          "token_expired_title": "Jeton expiré",
+          "token_expired_desc": "Une erreur s'est produite de notre côté. Veuillez réessayer plus tard.",
+          "system_error_title": "Erreur système",
+          "system_error_desc": "Une erreur s'est produite de notre côté. Veuillez réessayer plus tard.",
+          "token_exp_title": "Jeton expiré",
+          "token_exp_desc": "Pour des raisons de sécurité, les liens de vérification ne durent que 2 heures. Veuillez en demander un nouveau.",
+          "verification_fail_title": "Échec de la vérification",
+          "verification_fail_desc": "Nous n'avons pas pu vérifier votre e-mail pour le moment."
+        },
+        "success": {
+          "email_verified": "Vérification de l'e-mail réussie",
+          "title": "E-mail vérifié !",
+          "desc": "Votre e-mail a été confirmé avec succès. Vous pouvez maintenant accéder à toutes les fonctionnalités de votre compte.",
+          "go_dashboard": "Aller au tableau de bord",
+          "go_login": "Se connecter pour continuer",
+          "other_tab": "Vous pouvez maintenant retourner à votre autre onglet ouvert."
+        }
       }
     }
   },

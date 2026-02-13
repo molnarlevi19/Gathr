@@ -114,14 +114,41 @@
       },
       "verify_email": {
         "label": "Verificar correo electrónico",
-        "submit_button": "Enviar correo para verificación",
+        "submit_button": "Enviar correo electrónico para verificación",
         "email_welcome": "¡Bienvenido a Gathr! Estamos emocionados de tenerte. Por favor, haz clic en el botón de abajo para verificar tu dirección de correo electrónico y comenzar.",
         "verify_button": "Verificar dirección de correo electrónico",
         "security_disclaimer": "Si no creaste una cuenta de Gathr, puedes ignorar este correo de forma segura.",
         "already_verified": "Correo electrónico ya verificado",
         "email_text": "Esta es una verificación para tu correo electrónico.",
         "subject": "Gathr - Verificación de correo electrónico",
-        "placeholder": "Gathr - Verificación de correo electrónico"
+        "placeholder": "Gathr - Verificación de correo electrónico",
+        "resend_button": "Reenviar código de verificación de correo electrónico",
+        "verified": "Correo electrónico verificado",
+        "error_send": "Error al enviar el correo de verificación. Por favor, inténtalo de nuevo.",
+        "error": {
+          "verified_title": "Ya verificado",
+          "verified_desc": "Tu correo electrónico ya ha sido confirmado. ¡Puedes iniciar sesión!",
+          "link_expired_title": "Enlace caducado",
+          "link_expired_desc": "Este enlace de verificación no es válido o ha caducado. Por favor, solicita uno nuevo.",
+          "not_found_title": "Cuenta no encontrada",
+          "not_found_desc": "No pudimos encontrar una cuenta asociada con este enlace de verificación.",
+          "token_expired_title": "Token caducado",
+          "token_expired_desc": "Algo salió mal de nuestra parte. Por favor, inténtalo de nuevo más tarde.",
+          "system_error_title": "Error del sistema",
+          "system_error_desc": "Algo salió mal de nuestra parte. Por favor, inténtalo de nuevo más tarde.",
+          "token_exp_title": "Token caducado",
+          "token_exp_desc": "Por seguridad, los enlaces de verificación solo duran 2 horas. Por favor, solicita uno nuevo.",
+          "verification_fail_title": "Verificación fallida",
+          "verification_fail_desc": "No pudimos verificar tu correo electrónico en este momento."
+        },
+        "success": {
+          "email_verified": "Verificación de correo electrónico exitosa",
+          "title": "¡Correo electrónico verificado!",
+          "desc": "Tu correo electrónico ha sido confirmado exitosamente. Ahora puedes acceder a todas las funciones de tu cuenta.",
+          "go_dashboard": "Ir al panel de control",
+          "go_login": "Iniciar sesión para continuar",
+          "other_tab": "Puedes volver ahora a tu otra pestaña abierta."
+        }
       }
     }
   },
