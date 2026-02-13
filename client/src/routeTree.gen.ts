@@ -15,9 +15,12 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as GuestRouteImport } from './routes/_guest'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VerifyEmailIndexRouteImport } from './routes/verify-email/index'
 import { Route as OrganizationIndexRouteImport } from './routes/organization/index'
 import { Route as FundraiserIndexRouteImport } from './routes/fundraiser/index'
 import { Route as EventIndexRouteImport } from './routes/event/index'
+import { Route as VerifyEmailSuccessRouteImport } from './routes/verify-email/success'
+import { Route as VerifyEmailErrorRouteImport } from './routes/verify-email/error'
 import { Route as OrganizationOrganizationIdRouteImport } from './routes/organization/$organizationId'
 import { Route as FundraiserFundraiserIdRouteImport } from './routes/fundraiser/$fundraiserId'
 import { Route as EventEventIdRouteImport } from './routes/event/$eventId'
@@ -63,6 +66,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerifyEmailIndexRoute = VerifyEmailIndexRouteImport.update({
+  id: '/verify-email/',
+  path: '/verify-email/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrganizationIndexRoute = OrganizationIndexRouteImport.update({
   id: '/organization/',
   path: '/organization/',
@@ -76,6 +84,16 @@ const FundraiserIndexRoute = FundraiserIndexRouteImport.update({
 const EventIndexRoute = EventIndexRouteImport.update({
   id: '/event/',
   path: '/event/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyEmailSuccessRoute = VerifyEmailSuccessRouteImport.update({
+  id: '/verify-email/success',
+  path: '/verify-email/success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyEmailErrorRoute = VerifyEmailErrorRouteImport.update({
+  id: '/verify-email/error',
+  path: '/verify-email/error',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrganizationOrganizationIdRoute =
@@ -181,9 +199,12 @@ export interface FileRoutesByFullPath {
   '/event/$eventId': typeof EventEventIdRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
+  '/verify-email/error': typeof VerifyEmailErrorRoute
+  '/verify-email/success': typeof VerifyEmailSuccessRoute
   '/event': typeof EventIndexRoute
   '/fundraiser': typeof FundraiserIndexRoute
   '/organization': typeof OrganizationIndexRoute
+  '/verify-email': typeof VerifyEmailIndexRoute
   '/event/create': typeof AuthenticatedEventCreateRoute
   '/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
   '/organization/create': typeof AuthenticatedOrganizationCreateRoute
@@ -205,9 +226,12 @@ export interface FileRoutesByTo {
   '/event/$eventId': typeof EventEventIdRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
+  '/verify-email/error': typeof VerifyEmailErrorRoute
+  '/verify-email/success': typeof VerifyEmailSuccessRoute
   '/event': typeof EventIndexRoute
   '/fundraiser': typeof FundraiserIndexRoute
   '/organization': typeof OrganizationIndexRoute
+  '/verify-email': typeof VerifyEmailIndexRoute
   '/event/create': typeof AuthenticatedEventCreateRoute
   '/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
   '/organization/create': typeof AuthenticatedOrganizationCreateRoute
@@ -233,9 +257,12 @@ export interface FileRoutesById {
   '/event/$eventId': typeof EventEventIdRoute
   '/fundraiser/$fundraiserId': typeof FundraiserFundraiserIdRoute
   '/organization/$organizationId': typeof OrganizationOrganizationIdRoute
+  '/verify-email/error': typeof VerifyEmailErrorRoute
+  '/verify-email/success': typeof VerifyEmailSuccessRoute
   '/event/': typeof EventIndexRoute
   '/fundraiser/': typeof FundraiserIndexRoute
   '/organization/': typeof OrganizationIndexRoute
+  '/verify-email/': typeof VerifyEmailIndexRoute
   '/_authenticated/event/create': typeof AuthenticatedEventCreateRoute
   '/_authenticated/fundraiser/create': typeof AuthenticatedFundraiserCreateRoute
   '/_authenticated/organization/create': typeof AuthenticatedOrganizationCreateRoute
@@ -260,9 +287,12 @@ export interface FileRouteTypes {
     | '/event/$eventId'
     | '/fundraiser/$fundraiserId'
     | '/organization/$organizationId'
+    | '/verify-email/error'
+    | '/verify-email/success'
     | '/event'
     | '/fundraiser'
     | '/organization'
+    | '/verify-email'
     | '/event/create'
     | '/fundraiser/create'
     | '/organization/create'
@@ -284,9 +314,12 @@ export interface FileRouteTypes {
     | '/event/$eventId'
     | '/fundraiser/$fundraiserId'
     | '/organization/$organizationId'
+    | '/verify-email/error'
+    | '/verify-email/success'
     | '/event'
     | '/fundraiser'
     | '/organization'
+    | '/verify-email'
     | '/event/create'
     | '/fundraiser/create'
     | '/organization/create'
@@ -311,9 +344,12 @@ export interface FileRouteTypes {
     | '/event/$eventId'
     | '/fundraiser/$fundraiserId'
     | '/organization/$organizationId'
+    | '/verify-email/error'
+    | '/verify-email/success'
     | '/event/'
     | '/fundraiser/'
     | '/organization/'
+    | '/verify-email/'
     | '/_authenticated/event/create'
     | '/_authenticated/fundraiser/create'
     | '/_authenticated/organization/create'
@@ -336,9 +372,12 @@ export interface RootRouteChildren {
   EventEventIdRoute: typeof EventEventIdRoute
   FundraiserFundraiserIdRoute: typeof FundraiserFundraiserIdRoute
   OrganizationOrganizationIdRoute: typeof OrganizationOrganizationIdRoute
+  VerifyEmailErrorRoute: typeof VerifyEmailErrorRoute
+  VerifyEmailSuccessRoute: typeof VerifyEmailSuccessRoute
   EventIndexRoute: typeof EventIndexRoute
   FundraiserIndexRoute: typeof FundraiserIndexRoute
   OrganizationIndexRoute: typeof OrganizationIndexRoute
+  VerifyEmailIndexRoute: typeof VerifyEmailIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -385,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verify-email/': {
+      id: '/verify-email/'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof VerifyEmailIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/organization/': {
       id: '/organization/'
       path: '/organization'
@@ -404,6 +450,20 @@ declare module '@tanstack/react-router' {
       path: '/event'
       fullPath: '/event'
       preLoaderRoute: typeof EventIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify-email/success': {
+      id: '/verify-email/success'
+      path: '/verify-email/success'
+      fullPath: '/verify-email/success'
+      preLoaderRoute: typeof VerifyEmailSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify-email/error': {
+      id: '/verify-email/error'
+      path: '/verify-email/error'
+      fullPath: '/verify-email/error'
+      preLoaderRoute: typeof VerifyEmailErrorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/organization/$organizationId': {
@@ -584,9 +644,12 @@ const rootRouteChildren: RootRouteChildren = {
   EventEventIdRoute: EventEventIdRoute,
   FundraiserFundraiserIdRoute: FundraiserFundraiserIdRoute,
   OrganizationOrganizationIdRoute: OrganizationOrganizationIdRoute,
+  VerifyEmailErrorRoute: VerifyEmailErrorRoute,
+  VerifyEmailSuccessRoute: VerifyEmailSuccessRoute,
   EventIndexRoute: EventIndexRoute,
   FundraiserIndexRoute: FundraiserIndexRoute,
   OrganizationIndexRoute: OrganizationIndexRoute,
+  VerifyEmailIndexRoute: VerifyEmailIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

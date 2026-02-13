@@ -10,7 +10,7 @@ import {
 import type {User} from '../types/User.ts';
 import type ApiResponse from '../types/ApiResponse';
 import {useAuthStore} from '../stores/authStore';
-import {AUTH_CHECK_ERROR, ERROR, UNKNOWN_ERROR} from '@common/constants/errors.ts';
+import {ERROR, UNKNOWN_ERROR} from '@common/constants/errors.ts';
 import {GET_CURRENT_PROFILE_API, LANGUAGE_API, ROOT} from '@common/constants/routeNames.ts';
 import type {AnyRouter} from '@tanstack/react-router';
 
@@ -45,6 +45,7 @@ export function fetchData<T>(route: string, body: T, params: Partial<RequestInit
 
 export async function verifyAuthAndLoadUser() {
     const token: string | null = localStorage.getItem(LOCALSTORAGE_BEARER_NAME);
+    const isVerificationPage = window.location.pathname.includes('/verify-email');
 
     if (!token) {
         useAuthStore.getState().setIsAuthenticated(false);
@@ -55,8 +56,12 @@ export async function verifyAuthAndLoadUser() {
         const response = await fetchData(GET_CURRENT_PROFILE_API, undefined, {method: 'GET'});
 
         if (!response.ok) {
-            localStorage.removeItem(LOCALSTORAGE_BEARER_NAME);
-            useAuthStore.getState().setIsAuthenticated(false);
+            if (!isVerificationPage) {
+                localStorage.removeItem(LOCALSTORAGE_BEARER_NAME);
+                useAuthStore.getState().setIsAuthenticated(false);
+            } else {
+                useAuthStore.getState().setIsAuthenticated(false);
+            }
             return;
         }
 
@@ -64,8 +69,9 @@ export async function verifyAuthAndLoadUser() {
         useAuthStore.getState().setUser(data.data ?? null);
         useAuthStore.getState().setIsAuthenticated(true);
     } catch (err) {
-        console.error(AUTH_CHECK_ERROR, err);
-        localStorage.removeItem(LOCALSTORAGE_BEARER_NAME);
+        if (!isVerificationPage) {
+            localStorage.removeItem(LOCALSTORAGE_BEARER_NAME);
+        }
         useAuthStore.getState().setIsAuthenticated(false);
     }
 }

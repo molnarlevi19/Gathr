@@ -8,4 +8,5 @@ export type User = {
     app_language?: string;
     premium?: boolean;
     subscription_cancel_at?: Date | null;
+    email_verified: Date | null;
 };

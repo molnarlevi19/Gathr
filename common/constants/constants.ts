@@ -33,6 +33,10 @@ export const EMAIL_SERVER_ERROR = 'SERVER_ERROR';
 export const EMAIL_COOKIE_NAME = 'verification_status';
 export const VERIFICATION_TOKEN_PARAMETER = 'token';
 export const VERIFICATION_USER_ID_PARAMETER = 'userId';
+export const BROADCAST_UPDATE = 'update';
+export const BROADCAST_NAME = 'email_verification';
+
+export const USEFORM_MODE_ONCHANGE = 'onChange';
 
 export const STRIPE_SESSION_COMPLETED = 'checkout.session.completed';
 export const STRIPE_SUBSCRIPTION_DELETED = 'customer.subscription.deleted';
